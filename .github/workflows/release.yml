@@ -1,0 +1,85 @@
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: "Publish to npm and create a GitHub release"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: npm
+    permissions:
+      contents: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 24
+          cache: pnpm
+          registry-url: https://registry.npmjs.org
+      - run: pnpm install --frozen-lockfile
+
+      - name: Check release readiness
+        env:
+          PUBLISH: ${{ inputs.publish }}
+        run: |
+          if [ "$PUBLISH" = "true" ]; then
+            pnpm check:release --release
+          else
+            pnpm check:release
+            pnpm check:release --release || echo "::warning::Resolve the release check errors before publishing."
+          fi
+          echo "VERSION=$(node -p "require('./package.json').version")" >> "$GITHUB_ENV"
+
+      - run: pnpm lint
+      - run: pnpm build
+      - run: pnpm typecheck
+      - run: pnpm test
+      - run: pnpm check:packages
+
+      - name: ${{ inputs.publish && 'Publish to npm' || 'Publish to npm (dry run)' }}
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          PUBLISH: ${{ inputs.publish }}
+        run: |
+          name=$(node -p "require('./package.json').name")
+          flags=(--access public --no-git-checks)
+          case "${VERSION%%+*}" in *-*) flags+=(--tag next) ;; esac
+          if [ "$PUBLISH" = "true" ]; then
+            if npm view "${name}@${VERSION}" version >/dev/null 2>&1; then
+              echo "Skipping ${name}@${VERSION}, already published."
+            else
+              pnpm publish "${flags[@]}" --provenance
+            fi
+          else
+            pnpm publish "${flags[@]}" --dry-run
+          fi
+
+      - name: Tag and create GitHub release
+        if: inputs.publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          notes="$RUNNER_TEMP/release-notes.md"
+          pnpm check:release --notes "$notes"
+          git tag "v$VERSION"
+          git push origin "refs/tags/v$VERSION"
+          flags=(--verify-tag --title "v$VERSION" --notes-file "$notes")
+          case "${VERSION%%+*}" in *-*) flags+=(--prerelease) ;; esac
+          gh release create "v$VERSION" "${flags[@]}"

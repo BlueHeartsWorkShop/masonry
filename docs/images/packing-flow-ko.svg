@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 517" role="img" aria-labelledby="title desc" xml:lang="ko">
+  <title id="title">1패스 세로 배치</title>
+  <desc id="desc">높이가 큰 A 카드가 C와 D의 rowTop을 정합니다. D는 60픽셀 위로 이동해 B의 colBottom에서 행 간격만큼 아래에 놓입니다. 오프셋은 항상 0 이하입니다.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#334155"/></marker>
+<marker id="blue-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#2563eb"/></marker>
+<marker id="teal-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#0d9488"/></marker>
+  </defs>
+  <style>
+    text { font-family: system-ui, "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; font-size: 16px; fill: #0f172a; }
+    .title { font-size: 30px; font-weight: 750; }
+    .heading { font-size: 20px; font-weight: 700; }
+    .muted { fill: #334155; }
+    .small { font-size: 14px; fill: #334155; }
+    .code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 15px; }
+    .blue { fill: #2563eb; }
+  </style>
+  <rect x="0" y="0" width="920" height="517" rx="18" fill="#f8fafc" stroke="none"/>
+  <text x="32" y="52" class="title">1패스 세로 배치</text>
+  <text x="32" y="82" class="muted">CSS Grid로 카드를 놓고 논리 속성 여백으로 열마다 남는 공간을 줄입니다.</text>
+  <rect x="32" y="108" width="414" height="304" rx="10" fill="white" stroke="#e2e8f0"/>
+  <text x="56" y="145" class="heading">기본 CSS Grid</text>
+  <rect x="474" y="108" width="414" height="304" rx="10" fill="white" stroke="#e2e8f0"/>
+  <text x="498" y="145" class="heading">세로로 채운 열</text>
+  <rect x="58" y="172" width="110" height="108" rx="6" fill="#e2e8f0" stroke="none"/>
+  <text x="113" y="232" text-anchor="middle" style="fill:#0f172a;font-weight:700">A</text>
+  <rect x="189" y="172" width="110" height="48" rx="6" fill="#e2e8f0" stroke="none"/>
+  <text x="244" y="202" text-anchor="middle" style="fill:#0f172a;font-weight:700">B</text>
+  <rect x="58" y="296" width="110" height="68" rx="6" fill="#2563eb" stroke="none"/>
+  <text x="113" y="336" text-anchor="middle" style="fill:#f8fafc;font-weight:700">C</text>
+  <rect x="189" y="296" width="110" height="56" rx="6" fill="#2563eb" stroke="none"/>
+  <text x="244" y="330" text-anchor="middle" style="fill:#f8fafc;font-weight:700">D</text>
+  <rect x="500" y="172" width="110" height="108" rx="6" fill="#e2e8f0" stroke="none"/>
+  <text x="555" y="232" text-anchor="middle" style="fill:#0f172a;font-weight:700">A</text>
+  <rect x="631" y="172" width="110" height="48" rx="6" fill="#e2e8f0" stroke="none"/>
+  <text x="686" y="202" text-anchor="middle" style="fill:#0f172a;font-weight:700">B</text>
+  <rect x="500" y="296" width="110" height="68" rx="6" fill="#2563eb" stroke="none"/>
+  <text x="555" y="336" text-anchor="middle" style="fill:#f8fafc;font-weight:700">C</text>
+  <rect x="631" y="236" width="110" height="56" rx="6" fill="#2563eb" stroke="none"/>
+  <text x="686" y="270" text-anchor="middle" style="fill:#f8fafc;font-weight:700">D</text>
+  <rect x="189" y="228" width="110" height="60" rx="5" fill="#f8fafc" stroke="#334155" stroke-dasharray="4 4"/>
+  <text x="244" y="263" class="small" text-anchor="middle">빈 공간</text>
+  <path d="M54 296H422 M496 296H860" fill="none" stroke="#334155" stroke-width="1.5" stroke-dasharray="5 5"/>
+  <text x="318" y="289" class="code">rowTop</text>
+  <text x="802" y="314" class="code">rowTop</text>
+  <path d="M742 220H857" fill="none" stroke="#0d9488" stroke-width="1.5" stroke-dasharray="5 5"/>
+  <text x="754" y="211" class="code">colBottom</text>
+  <path d="M769 295V237" fill="none" stroke="#0d9488" stroke-width="1.5" marker-end="url(#teal-arrow)"/>
+  <text x="780" y="268" class="code">−60 px</text>
+  <rect x="32" y="430" width="856" height="67" rx="10" fill="#e2e8f0" stroke="none"/>
+  <text x="52" y="457" class="code">offset = min(0, colBottom + rowGap − rowTop)  →  offset ≤ 0</text>
+  <text x="52" y="481" class="small">오프셋을 margin-block-start에 적용합니다. 열과 DOM 순서는 유지됩니다.</text>
+</svg>

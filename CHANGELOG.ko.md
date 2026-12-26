@@ -1,0 +1,28 @@
+# 변경 이력
+
+[English](./CHANGELOG.md)
+
+`svelte-masonry`의 주요 변경 사항을 이 문서에 기록합니다. 형식은 [Keep a Changelog 1.1.0](https://keepachangelog.com/ko/1.1.0/)을 따르며, 버전은 [유의적 버전](https://semver.org/lang/ko/)으로 관리합니다.
+
+## [Unreleased]
+
+## [0.1.0] - 2026-12-27
+
+### 추가
+
+- `svelte-masonry`의 첫 클린룸 구현 릴리스.
+- CSS Grid와 `margin-block-start`로 한 번에 세로 배치를 계산하는 프레임워크 독립형 `MasonryEngine`과 `computeMasonryOffsets`.
+- JavaScript 배치 중 창 또는 요소 스크롤 컨테이너에서 기준 카드를 고정하는 `ScrollPreserver`.
+- CSS Grid Lanes, CSS Masonry 순으로 지원을 확인하고 JavaScript로 폴백하는 네이티브 레이아웃 감지.
+- `observeLazyImage`를 통한 지연 이미지용 `IntersectionObserver` 공유.
+- 데이터 및 자식 스니펫을 지원하는 Svelte 5 `Masonry`와 종횡비 공간 확보, 즉시·지연 로딩, 스켈레톤에서 이미지로 전환되는 페이드 인을 지원하는 `MasonryImage`.
+- `@container masonry` 쿼리용 이름 있는 컨테이너와 RTL을 위한 논리 속성을 제공하는 독립 레이아웃 스타일시트.
+- Svelte 컴포넌트의 인터랙티브 예제와 문서를 제공하는 Storybook 11.
+- 인터랙티브 GitHub Pages Playground와 문서의 라이트·다크 모드, 한국어, RTL 스크린샷. Storybook도 같은 사이트에 함께 배포합니다.
+- Biome을 사용한 lint 및 포맷 검사.
+- `publint` 엄격 모드, `attw`, tarball 검증을 통한 패키지 검사와 버전·변경 이력 일치 및 배포 준비 상태를 확인하는 릴리스 검사.
+- v8 커버리지 보고서를 포함한 Vitest 단위·SSR 테스트.
+- Playwright Chromium E2E 테스트와 `@axe-core/playwright`를 사용한 데모 LTR·RTL 모드의 WCAG 2.1 A 및 AA 자동 검사.
+
+[Unreleased]: https://github.com/blueheart0/svelte-masonry/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/blueheart0/svelte-masonry/releases/tag/v0.1.0

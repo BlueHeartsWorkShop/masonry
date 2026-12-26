@@ -1,0 +1,36 @@
+.sm-masonry-wrapper {
+  container: masonry / inline-size;
+}
+
+.sm-masonry {
+  display: grid;
+  grid-template-columns: var(
+      --masonry-columns,
+      repeat(auto-fill, minmax(min(100%, var(--masonry-min-col-width, 16rem)), 1fr))
+    );
+  row-gap: var(--masonry-row-gap, var(--masonry-gap, 1rem));
+  column-gap: var(--masonry-col-gap, var(--masonry-gap, 1rem));
+}
+
+.sm-masonry > * {
+  align-self: start;
+  min-inline-size: 0;
+  overflow-anchor: auto;
+}
+
+@supports (display: grid-lanes) {
+  .sm-masonry[data-masonry-native="true"] {
+    display: grid-lanes;
+  }
+}
+
+@supports (grid-template-rows: masonry) and (not (display: grid-lanes)) {
+  .sm-masonry[data-masonry-native="true"] {
+    grid-template-rows: masonry;
+  }
+}
+
+.sm-masonry-sentinel {
+  min-block-size: 1px;
+  overflow-anchor: none;
+}

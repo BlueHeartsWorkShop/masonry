@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 481" role="img" aria-labelledby="title desc" xml:lang="ko">
+  <title id="title">네이티브 레이아웃 선택</title>
+  <desc id="desc">native="auto"는 display: grid-lanes, grid-template-rows: masonry 순으로 지원을 확인합니다. 둘 다 미지원이면 MasonryEngine이 기본 CSS Grid를 세로로 채웁니다.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#334155"/></marker>
+<marker id="blue-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#2563eb"/></marker>
+<marker id="teal-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#0d9488"/></marker>
+  </defs>
+  <style>
+    text { font-family: system-ui, "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; font-size: 16px; fill: #0f172a; }
+    .title { font-size: 30px; font-weight: 750; }
+    .heading { font-size: 20px; font-weight: 700; }
+    .muted { fill: #334155; }
+    .small { font-size: 14px; fill: #334155; }
+    .code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 15px; }
+    .blue { fill: #2563eb; }
+  </style>
+  <rect x="0" y="0" width="920" height="481" rx="18" fill="#f8fafc" stroke="none"/>
+  <text x="32" y="52" class="title">네이티브 레이아웃 선택</text>
+  <text x="32" y="82" class="muted">기능 감지와 CSS @supports 규칙은 같은 우선순위를 따릅니다.</text>
+  <rect x="44" y="109" width="339" height="44" rx="10" fill="#e2e8f0" stroke="none"/>
+  <text x="213" y="137" class="code" text-anchor="middle">native="auto"</text>
+  <path d="M213 153V179" fill="none" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="44" y="180" width="339" height="63" rx="10" fill="white" stroke="#e2e8f0"/>
+  <text x="213" y="217" class="code" text-anchor="middle">display: grid-lanes</text>
+  <path d="M383 212H532" fill="none" stroke="#0d9488" stroke-width="1.5" marker-end="url(#teal-arrow)"/>
+  <text x="458" y="201" class="small" text-anchor="middle">지원</text>
+  <rect x="539" y="180" width="337" height="63" rx="10" fill="white" stroke="#0d9488"/>
+  <text x="559" y="208" class="heading">CSS Grid Lanes</text>
+  <text x="559" y="230" class="small">브라우저가 레인을 배치합니다.</text>
+  <path d="M213 243V283" fill="none" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="226" y="268" class="small">미지원</text>
+  <rect x="44" y="285" width="339" height="63" rx="10" fill="white" stroke="#e2e8f0"/>
+  <text x="213" y="322" class="code" text-anchor="middle">grid-template-rows: masonry</text>
+  <path d="M383 317H532" fill="none" stroke="#0d9488" stroke-width="1.5" marker-end="url(#teal-arrow)"/>
+  <text x="458" y="306" class="small" text-anchor="middle">지원</text>
+  <rect x="539" y="285" width="337" height="63" rx="10" fill="white" stroke="#0d9488"/>
+  <text x="559" y="313" class="heading">CSS Masonry</text>
+  <text x="559" y="335" class="small">브라우저가 masonry 행을 배치합니다.</text>
+  <path d="M213 348V388" fill="none" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="226" y="373" class="small">미지원</text>
+  <rect x="44" y="390" width="339" height="63" rx="10" fill="white" stroke="#2563eb"/>
+  <text x="64" y="417" class="heading">JavaScript 폴백</text>
+  <text x="64" y="439" class="code">MasonryEngine</text>
+  <text x="406" y="427" class="small">CSS Grid에서 margin-block-start로 세로 배치합니다.</text>
+</svg>

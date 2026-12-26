@@ -1,0 +1,9 @@
+node_modules
+dist
+.svelte-kit
+playwright-report
+test-results
+coverage
+storybook-static
+site-dist
+.DS_Store

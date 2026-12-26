@@ -1,0 +1,137 @@
+:root {
+  color-scheme: light;
+  --sb-page: #f2f6f4;
+  --sb-panel: #e8efec;
+  --sb-card: #fff;
+  --sb-border: #cbd9d3;
+  --sb-text: #142c26;
+  --sb-muted: #465e56;
+  --sb-accent: #176855;
+  --sb-button: #185c4c;
+  --sb-button-hover: #104738;
+  --sb-button-text: #fff;
+  --sb-focus: #14816a;
+  --sb-font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+:root.dark {
+  color-scheme: dark;
+  --sb-page: #111b19;
+  --sb-panel: #182723;
+  --sb-card: #20322d;
+  --sb-border: #375149;
+  --sb-text: #e9f5ef;
+  --sb-muted: #b6cec4;
+  --sb-accent: #94ddc4;
+  --sb-button: #a1dec9;
+  --sb-button-hover: #c2eddd;
+  --sb-button-text: #132e25;
+  --sb-focus: #a1dec9;
+}
+
+body {
+  background: var(--sb-page);
+  color: var(--sb-text);
+}
+
+.story-shell {
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: var(--story-width, 72rem);
+  margin-inline: auto;
+  color: var(--sb-text);
+  font: 400 0.9375rem / 1.5 var(--sb-font);
+}
+
+.story-heading {
+  margin: 0 0 1rem;
+}
+
+.story-heading h2 {
+  margin: 0;
+  font-size: clamp(1.5rem, 3.5vw, 2.25rem);
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+}
+
+.story-heading p {
+  max-inline-size: 66ch;
+  margin: 0.4rem 0 0;
+  color: var(--sb-muted);
+}
+
+.story-panel,
+.story-card {
+  border: 1px solid var(--sb-border);
+  border-radius: 0.85rem;
+  background: var(--sb-panel);
+}
+
+.story-card {
+  overflow: hidden;
+  background: var(--sb-card);
+}
+
+.story-card-content {
+  padding: 0.75rem 0.9rem;
+  overflow-wrap: anywhere;
+}
+
+.story-card-content h3,
+.story-card-content p,
+.story-card-content figcaption {
+  margin: 0;
+}
+
+.story-card-content p {
+  margin-block-start: 0.3rem;
+  color: var(--sb-muted);
+}
+
+.story-button {
+  min-block-size: 2.5rem;
+  padding: 0.4rem 0.75rem;
+  border: 1px solid transparent;
+  border-radius: 0.5rem;
+  background: var(--sb-button);
+  color: var(--sb-button-text);
+  font: 650 0.875rem / 1.2 var(--sb-font);
+  cursor: pointer;
+}
+
+.story-button:focus-visible {
+  outline: 2px solid var(--sb-focus);
+  outline-offset: 3px;
+}
+
+.story-button:disabled {
+  opacity: 0.58;
+  cursor: default;
+}
+
+.story-button:hover:not(:disabled) {
+  background: var(--sb-button-hover);
+}
+
+.dark .sbdocs.sbdocs-wrapper {
+  background: var(--sb-page);
+  color: var(--sb-text);
+}
+
+.dark .sbdocs-content :is(h1, h2, h3, p, li) {
+  color: var(--sb-text);
+}
+
+.dark .sbdocs-content a {
+  color: var(--sb-accent);
+}
+
+.dark .sbdocs-content :not(pre) > code {
+  border-color: var(--sb-border);
+  background: var(--sb-panel);
+  color: var(--sb-text);
+}
+
+.dark .sbdocs-content .docs-story {
+  background: var(--sb-page);
+}
