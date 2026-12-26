@@ -23,6 +23,8 @@ Responsive masonry for Svelte 5, with scroll preservation and a framework-agnost
 - **Svelte 5 and SSR.** Runes and snippets support data-driven rendering and direct children. Browser observers and the engine start after mount.
 - **Container queries.** Use `@container masonry` to style cards based on the gallery's inline size.
 - **Images with reserved space.** `MasonryImage` uses `aspect-ratio`, a shared `IntersectionObserver` for lazy loading, and a skeleton followed by an image fade-in.
+- **DOM virtualization & `content-visibility`.** Pass `virtual` (`overscan`, `estimatedItemHeight`) for absolute `translate3d` windowing on large feeds, or `contentVisibility` (`contain-intrinsic-size`) for lightweight off-screen deferral.
+- **Pagination guard.** Pair `onreachend` with `loading` and `hasMore` to prevent duplicate fetches and expose `aria-busy` on the sentinel.
 - **Zero runtime dependencies.** Svelte 5 is a peer dependency for the components. The core works without a framework.
 
 ![Standard CSS Grid leaves space under shorter cards. The JavaScript fallback calculates non-positive offsets to pack each column.](./docs/images/packing-flow-en.svg)

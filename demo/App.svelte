@@ -22,10 +22,16 @@ let columns = $state<number | undefined>(3);
 let compact = $state(false);
 let rtl = $state(false);
 let useNative = $state(false);
+let virtual = $state(false);
+let contentVisibility = $state(false);
 let expanded = $state(false);
 
 function appendCards(): void {
   cards = [...cards, ...createCards(cards.length, 9)];
+}
+
+function loadLargeFeed(): void {
+  cards = createCards(0, 120);
 }
 </script>
 
@@ -45,10 +51,13 @@ function appendCards(): void {
       <label><input type="checkbox" bind:checked={compact} /> Narrow container</label>
       <label><input type="checkbox" bind:checked={rtl} /> RTL</label>
       <label><input type="checkbox" bind:checked={useNative} /> Native when supported</label>
+      <label><input type="checkbox" bind:checked={virtual} /> Virtual mode</label>
+      <label><input type="checkbox" bind:checked={contentVisibility} /> Content visibility</label>
       <button onclick={() => { expanded = !expanded; }}>
         {expanded ? 'Collapse' : 'Expand'} top card
       </button>
       <button onclick={appendCards}>Append items</button>
+      <button onclick={loadLargeFeed}>Load 120 items</button>
     </div>
   </header>
 
@@ -60,6 +69,10 @@ function appendCards(): void {
       minColumnWidth="13rem"
       gap="16px"
       native={useNative ? 'auto' : 'off'}
+      {virtual}
+      overscan={200}
+      estimatedItemHeight={240}
+      {contentVisibility}
       dir={rtl ? 'rtl' : 'ltr'}
     >
       {#snippet item(card)}

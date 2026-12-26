@@ -30,6 +30,23 @@
   }
 }
 
+.sm-masonry[data-masonry-mode="virtual"] {
+  display: block;
+  position: relative;
+}
+
+.sm-masonry[data-masonry-mode="virtual"] > .sm-masonry-item {
+  position: absolute;
+  top: 0;
+  left: 0;
+  will-change: transform;
+}
+
+.sm-masonry[data-masonry-content-visibility="auto"] > * {
+  content-visibility: auto;
+  contain-intrinsic-size: var(--masonry-intrinsic-size, auto none auto 280px);
+}
+
 .sm-masonry-sentinel {
   min-block-size: 1px;
   overflow-anchor: none;

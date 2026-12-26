@@ -20,4 +20,31 @@ it("renders both components on the server without browser globals", () => {
   expect(image).toContain("aspect-ratio: 480 / 270");
   expect(image).toContain('alt="Mountain"');
   expect(image).not.toContain('src="/photo.jpg"');
+
+  const item = createRawSnippet<[unknown, number]>((value) => ({ render: () => `<article>${value()}</article>` }));
+  const { body: virtualGrid } = render(Masonry, {
+    props: {
+      items: Array.from({ length: 30 }, (_, index) => `Virtual ${index}`),
+      item,
+      virtual: true,
+      columns: 3,
+      estimatedItemHeight: 200,
+      overscan: 100,
+    },
+  });
+  expect(virtualGrid).toContain('data-masonry-mode="virtual"');
+  expect(virtualGrid).toContain("translate3d(");
+  expect(virtualGrid).toContain("Virtual 0");
+  expect(virtualGrid).not.toContain("Virtual 29");
+
+  const { body: cvGrid } = render(Masonry, {
+    props: {
+      items: ["A", "B"],
+      item,
+      contentVisibility: true,
+      estimatedItemHeight: 300,
+    },
+  });
+  expect(cvGrid).toContain('data-masonry-content-visibility="auto"');
+  expect(cvGrid).toContain("--masonry-intrinsic-size: auto none auto 300px");
 });

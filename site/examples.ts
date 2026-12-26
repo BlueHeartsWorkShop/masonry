@@ -11,6 +11,7 @@ export interface Settings {
   dir: "ltr" | "rtl";
   native: "auto" | "off";
   preserveScroll: "anchor" | "none";
+  rendering: "standard" | "content-visibility" | "virtual";
 }
 
 export const defaults: Settings = {
@@ -20,15 +21,22 @@ export const defaults: Settings = {
   dir: "ltr",
   native: "auto",
   preserveScroll: "anchor",
+  rendering: "standard",
 };
 
-export function buildExamples({ columns, minColumnWidth, gap, dir, native, preserveScroll }: Settings) {
+export function buildExamples({ columns, minColumnWidth, gap, dir, native, preserveScroll, rendering }: Settings) {
   const columnProp = columns === "auto" ? "" : `  columns={${columns}}\n`;
+  const renderProps =
+    rendering === "virtual"
+      ? `\n  virtual\n  overscan={240}\n  estimatedItemHeight={260}`
+      : rendering === "content-visibility"
+        ? `\n  contentVisibility\n  estimatedItemHeight={260}`
+        : "";
   const props = `${columnProp}  minColumnWidth="${minColumnWidth}px"
   gap="${gap}px"
   dir="${dir}"
   native="${native}"
-  preserveScroll="${preserveScroll}"`;
+  preserveScroll="${preserveScroll}"${renderProps}`;
   const tracks = columns === "auto" ? "" : `\n  --masonry-columns: repeat(${columns}, minmax(0, 1fr));`;
 
   return [

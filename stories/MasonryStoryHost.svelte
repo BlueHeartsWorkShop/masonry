@@ -19,6 +19,10 @@ interface Props {
   narrowContainer?: boolean;
   compareNative?: boolean;
   useChildren?: boolean;
+  virtual?: boolean;
+  overscan?: number;
+  estimatedItemHeight?: number;
+  contentVisibility?: boolean;
 }
 
 let {
@@ -37,6 +41,10 @@ let {
   narrowContainer = false,
   compareNative = false,
   useChildren = false,
+  virtual = false,
+  overscan = 300,
+  estimatedItemHeight = 280,
+  contentVisibility = false,
 }: Props = $props();
 
 const batchSize = 6;
@@ -55,7 +63,8 @@ let expanded = $state(false);
 let batches = $state(0);
 let mode = $state<MasonryLayoutMetrics["mode"]>();
 let offMode = $state<MasonryLayoutMetrics["mode"]>();
-const nested = $derived(showScrollControls || enableInfiniteScroll);
+let renderedCount = $state<number>();
+const nested = $derived(showScrollControls || enableInfiniteScroll || virtual);
 const total = $derived(itemCount + (enableInfiniteScroll ? batches * batchSize : 0));
 const cards = $derived(
   Array.from({ length: total }, (_, index) => ({
@@ -131,8 +140,16 @@ function jumpToAnchor() {
       {preserveScroll}
       {dir}
       {scrollContainer}
-      {onlayout}
-      onreachend={enableInfiniteScroll && batches < maxBatches ? appendBatch : undefined}
+      {virtual}
+      {overscan}
+      {estimatedItemHeight}
+      {contentVisibility}
+      hasMore={batches < maxBatches}
+      onlayout={(next) => {
+        renderedCount = next.renderedCount;
+        onlayout?.(next);
+      }}
+      onreachend={enableInfiniteScroll ? appendBatch : undefined}
       sentinel={enableInfiniteScroll ? endMarker : undefined}
       reachEndMargin="0px"
     />
@@ -143,6 +160,9 @@ function jumpToAnchor() {
   <header class="story-heading">
     <h2>{title}</h2>
     <p>{description}</p>
+    {#if virtual && renderedCount !== undefined}
+      <p class="virtual-status" role="status">Mounted DOM nodes: <strong>{renderedCount}</strong> / {total}</p>
+    {/if}
   </header>
 
   {#if compareNative}

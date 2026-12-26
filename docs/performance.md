@@ -56,6 +56,31 @@ Make an above-the-fold hero card eager when its image is likely to be the Larges
 
 Use `srcset` and `sizes` when providing multiple image widths. The loading priority affects request scheduling. A right-sized source also reduces transfer and decode work.
 
+## DOM virtualization for large feeds
+
+For feeds with hundreds or thousands of cards, enable `virtual` mode (`virtual`, `overscan`, `estimatedItemHeight`). `Masonry` switches to `position: absolute` + `transform: translate3d(x, y, 0)` positioning backed by `VirtualMasonryController`, mounting only items intersecting the scroll viewport plus `overscan`. Item heights are measured via `ResizeObserver` and cached by key with a `0.5px` hysteresis threshold, keeping DOM node count constant regardless of total list length.
+
+```svelte
+<Masonry
+  {items}
+  key={(card) => card.id}
+  virtual
+  overscan={300}
+  estimatedItemHeight={280}
+  {loading}
+  {hasMore}
+  onreachend={loadNextPage}
+>
+  {#snippet item(card)}
+    <article>{card.title}</article>
+  {/snippet}
+</Masonry>
+```
+
+## Lightweight off-screen deferral (`content-visibility`)
+
+When you want normal CSS Grid flow without absolute positioning, pass `contentVisibility` (optionally with `estimatedItemHeight` or `intrinsicSize`). This applies `content-visibility: auto` paired with `contain-intrinsic-size: auto none auto <height>px` so off-screen cards skip layout and paint while remembering their rendered heights to prevent scrollbar jumps. Pair this with `loading` and `hasMore` on `onreachend` to prevent duplicate pagination fetches.
+
 ## Packing micro-benchmark
 
 `computeMasonryOffsets` runs in $O(n)$ with a single forward pass over item heights. Sample results from `pnpm bench` (Node 26, Apple Silicon, 500 samples after warmup):

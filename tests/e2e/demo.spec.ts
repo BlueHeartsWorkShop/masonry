@@ -101,3 +101,37 @@ test("switches layout modes when the browser supports native masonry", async ({ 
   await expect(grid).toHaveAttribute("data-masonry-mode", "js");
   await expect(packedCard).toHaveCSS("margin-block-start", packedMargin);
 });
+
+test("virtualizes a large feed and updates mounted cards on scroll", async ({ page }) => {
+  await page.goto("/");
+  const grid = page.locator(".sm-masonry");
+  const items = grid.locator(".sm-masonry-item");
+
+  await page.getByRole("button", { name: "Load 120 items" }).click();
+  await expect(items).toHaveCount(120);
+
+  await page.getByLabel("Virtual mode").check();
+  await expect(grid).toHaveAttribute("data-masonry-mode", "virtual");
+
+  const mountedAtTop = await items.count();
+  expect(mountedAtTop).toBeGreaterThan(0);
+  expect(mountedAtTop).toBeLessThan(60);
+
+  await page.evaluate(() => window.scrollTo(0, 3500));
+  await expect
+    .poll(async () => {
+      const firstIndex = await items.first().getAttribute("data-masonry-index");
+      return Number(firstIndex ?? 0);
+    })
+    .toBeGreaterThan(10);
+});
+
+test("applies content-visibility and contain-intrinsic-size when enabled", async ({ page }) => {
+  await page.goto("/");
+  const grid = page.locator(".sm-masonry");
+  const firstItem = grid.locator(".sm-masonry-item").first();
+
+  await page.getByLabel("Content visibility").check();
+  await expect(grid).toHaveAttribute("data-masonry-content-visibility", "auto");
+  await expect(firstItem).toHaveCSS("content-visibility", "auto");
+});

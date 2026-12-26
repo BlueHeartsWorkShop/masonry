@@ -28,6 +28,13 @@ const apiGroups = [
       ["scrollContainer", "window"],
       ["onlayout", null],
       ["onreachend", null],
+      ["virtual", "false"],
+      ["overscan", "300"],
+      ["estimatedItemHeight", "280"],
+      ["contentVisibility", "false"],
+      ["intrinsicSize", null],
+      ["loading", "false"],
+      ["hasMore", "true"],
     ],
   },
   {
@@ -43,6 +50,7 @@ const apiGroups = [
     rows: [
       ["createMasonry(element, options?)", null],
       ["computeMasonryOffsets(heights, colCount, rowGap)", null],
+      ["VirtualMasonryController", null],
     ],
   },
 ];
@@ -346,6 +354,24 @@ async function copyCode() {
                 <option value="none">{t.none}</option>
               </select>
             </label>
+            <label>
+              {t.rendering}
+              <select
+                bind:value={settings.rendering}
+                onchange={() => {
+                  if (settings.rendering === "virtual" && items.length < 120) {
+                    items = makeItems(0, 120);
+                  } else if (settings.rendering !== "virtual" && items.length >= 120) {
+                    items = makeItems(0, initialCount);
+                    if (viewport) viewport.scrollTop = 0;
+                  }
+                }}
+              >
+                <option value="standard">{t.standard}</option>
+                <option value="content-visibility">{t.contentVisibility}</option>
+                <option value="virtual">{t.virtual}</option>
+              </select>
+            </label>
           </div>
         </fieldset>
 
@@ -371,6 +397,9 @@ async function copyCode() {
             <div><dt>{t.mode}</dt><dd class="mode">{metrics?.mode ?? '–'}</dd></div>
             <div><dt>{t.columnCount}</dt><dd>{metrics?.columnCount ?? '–'}</dd></div>
             <div><dt>{t.itemCount}</dt><dd>{metrics?.itemCount ?? '–'}</dd></div>
+            {#if metrics?.renderedCount !== undefined}
+              <div><dt>{t.renderedCount}</dt><dd>{metrics.renderedCount}</dd></div>
+            {/if}
           </dl>
         </div>
         <!-- svelte-ignore a11y_no_noninteractive_tabindex (Keyboard users need to focus and scroll the gallery.) -->
@@ -385,9 +414,18 @@ async function copyCode() {
               dir={settings.dir}
               native={settings.native}
               preserveScroll={settings.preserveScroll}
+              virtual={settings.rendering === 'virtual'}
+              overscan={240}
+              estimatedItemHeight={260}
+              contentVisibility={settings.rendering === 'content-visibility'}
               scrollContainer={viewport}
               onlayout={(next) => {
-                if (next.columnCount !== metrics?.columnCount || next.itemCount !== metrics.itemCount || next.mode !== metrics.mode) {
+                if (
+                  next.columnCount !== metrics?.columnCount ||
+                  next.itemCount !== metrics.itemCount ||
+                  next.mode !== metrics.mode ||
+                  next.renderedCount !== metrics.renderedCount
+                ) {
                   metrics = next;
                 }
               }}

@@ -24,3 +24,15 @@ Feature: Masonry core behaviour
     Then only the first callback runs and the observer stays connected
     When the second image is released
     Then the observer is disconnected
+
+  Scenario: Virtualizing a large masonry list
+    Given 100 items of height 100px in two columns with a 10px row gap
+    When the virtual window is sliced for a viewport from 550px to 880px with 0px overscan
+    Then only items intersecting the viewport are returned in source order
+    And the total height matches the full packed layout
+
+  Scenario: Updating measured heights in the virtual controller
+    Given a virtual controller with estimated height 200px for 4 items
+    When item "a" is measured at 120px
+    Then the controller recomputes the layout using 120px for "a"
+    And measurements within 0.5px are ignored as noise

@@ -19,6 +19,10 @@ const meta = {
     showScrollControls: false,
     enableInfiniteScroll: false,
     narrowContainer: false,
+    virtual: false,
+    overscan: 300,
+    estimatedItemHeight: 280,
+    contentVisibility: false,
   },
   argTypes: {
     title: { control: false, table: { disable: true } },
@@ -36,6 +40,10 @@ const meta = {
     showScrollControls: { control: "boolean" },
     enableInfiniteScroll: { control: "boolean" },
     narrowContainer: { control: "boolean" },
+    virtual: { control: "boolean" },
+    overscan: { control: { type: "number", min: 0, max: 1000, step: 50 } },
+    estimatedItemHeight: { control: { type: "number", min: 100, max: 600, step: 20 } },
+    contentVisibility: { control: "boolean" },
   },
 } satisfies Meta<typeof MasonryStoryHost>;
 
@@ -102,5 +110,30 @@ export const ChildrenSlotMode: Story = {
     title: "Children snippet",
     description: "Supply cards directly through a Svelte children snippet. Masonry measures the direct grid children.",
     useChildren: true,
+  },
+};
+
+export const VirtualizedFeed: Story = {
+  args: {
+    title: "DOM Virtualization",
+    description:
+      "Mounts only cards intersecting the scroll viewport plus overscan using absolute translate3d positioning, keeping DOM nodes constant for hundreds of items.",
+    columns: 3,
+    itemCount: 150,
+    virtual: true,
+    overscan: 250,
+    estimatedItemHeight: 260,
+  },
+};
+
+export const ContentVisibility: Story = {
+  args: {
+    title: "Lightweight content-visibility",
+    description:
+      "Applies CSS content-visibility: auto paired with contain-intrinsic-size so off-screen cards skip paint/layout while preserving normal document flow.",
+    columns: 3,
+    itemCount: 30,
+    contentVisibility: true,
+    estimatedItemHeight: 280,
   },
 };

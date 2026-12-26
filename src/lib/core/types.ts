@@ -74,9 +74,141 @@ export interface MasonryLayoutMetrics {
   itemCount: number;
 
   /**
-   * Whether the layout is using native CSS masonry or JS-based.
+   * Whether the layout is using native CSS masonry, JS-based packing, or DOM virtualization.
    */
-  mode: "native" | "js";
+  mode: "native" | "js" | "virtual";
+
+  /**
+   * Number of currently mounted DOM items (populated in virtual mode).
+   */
+  renderedCount?: number;
+
+  /**
+   * Total computed content height in pixels (populated in virtual mode).
+   */
+  totalHeight?: number;
+}
+
+/**
+ * Resolved column geometry for virtualized masonry.
+ */
+export interface VirtualColumnGeometry {
+  /**
+   * Number of active columns.
+   */
+  columnCount: number;
+
+  /**
+   * Width of each column in pixels.
+   */
+  columnWidth: number;
+}
+
+/**
+ * Options for computing a virtualized masonry layout.
+ */
+export interface VirtualMasonryOptions {
+  /**
+   * Total number of items in the dataset.
+   */
+  itemCount: number;
+
+  /**
+   * Number of columns in the masonry grid.
+   */
+  columnCount: number;
+
+  /**
+   * Width of each column in pixels.
+   */
+  columnWidth: number;
+
+  /**
+   * Vertical gap between items in pixels.
+   */
+  rowGap: number;
+
+  /**
+   * Horizontal gap between columns in pixels.
+   */
+  columnGap: number;
+
+  /**
+   * Estimated height in pixels for items not yet measured.
+   */
+  estimatedItemHeight: number;
+
+  /**
+   * Extra pixels rendered above and below the viewport.
+   * @default 300
+   */
+  overscan?: number;
+
+  /**
+   * Whether to position columns right-to-left.
+   * @default false
+   */
+  rtl?: boolean;
+}
+
+/**
+ * Computed position and dimensions for a single virtualized masonry item.
+ */
+export interface VirtualItemLayout {
+  /**
+   * Zero-based index in the source items array.
+   */
+  index: number;
+
+  /**
+   * Zero-based logical column index.
+   */
+  column: number;
+
+  /**
+   * Top offset in pixels relative to the masonry container.
+   */
+  top: number;
+
+  /**
+   * Physical left offset in pixels for translate3d positioning.
+   */
+  left: number;
+
+  /**
+   * Width of the item in pixels.
+   */
+  width: number;
+
+  /**
+   * Measured or estimated height of the item in pixels.
+   */
+  height: number;
+}
+
+/**
+ * Visible slice of items and container height produced by virtualization.
+ */
+export interface VirtualWindow {
+  /**
+   * Items intersecting the viewport plus overscan, sorted by source index.
+   */
+  items: VirtualItemLayout[];
+
+  /**
+   * Total scrollable height of the masonry container in pixels.
+   */
+  totalHeight: number;
+
+  /**
+   * Lowest source index in the visible window (0 when empty).
+   */
+  startIndex: number;
+
+  /**
+   * Highest source index in the visible window (-1 when empty).
+   */
+  endIndex: number;
 }
 
 /**

@@ -324,3 +324,170 @@ it("settles an eager image that was already cached", async () => {
   expect(onload).toHaveBeenCalledOnce();
   expect(getByRole("img", { name: "Mountain" }).classList.contains("loaded")).toBe(true);
 });
+
+it("applies content-visibility and contain-intrinsic-size when enabled", async () => {
+  const { container, rerender } = render(Masonry, {
+    items: ["a", "b"],
+    item: labelSnippet(),
+    native: "off",
+    contentVisibility: true,
+    estimatedItemHeight: 320,
+  });
+  const grid = requireElement(container, ".sm-masonry");
+  expect(grid.getAttribute("data-masonry-content-visibility")).toBe("auto");
+  expect(grid.style.getPropertyValue("--masonry-intrinsic-size")).toBe("auto none auto 320px");
+
+  await rerender({ contentVisibility: "auto", intrinsicSize: "auto 240px" });
+  expect(grid.getAttribute("data-masonry-content-visibility")).toBe("auto");
+  expect(grid.style.getPropertyValue("--masonry-intrinsic-size")).toBe("auto 240px");
+
+  await rerender({ contentVisibility: false });
+  expect(grid.hasAttribute("data-masonry-content-visibility")).toBe(false);
+  expect(grid.style.getPropertyValue("--masonry-intrinsic-size")).toBe("");
+});
+
+it("guards onreachend against duplicate triggers, loading state, and hasMore=false", async () => {
+  const instances = stubIntersectionObserver();
+  const onreachend = vi.fn();
+  const { container, rerender } = render(Masonry, {
+    items: ["a", "b"],
+    item: labelSnippet(),
+    onreachend,
+    loading: false,
+    hasMore: true,
+  });
+  const sentinel = requireElement(container, ".sm-masonry-sentinel");
+  expect(sentinel.hasAttribute("aria-busy")).toBe(false);
+  expect(instances).toHaveLength(1);
+
+  // Fires once per intersection entry; repeated intersecting events do not double-fire
+  instances[0].deliver([{ target: sentinel, isIntersecting: true }]);
+  instances[0].deliver([{ target: sentinel, isIntersecting: true }]);
+  expect(onreachend).toHaveBeenCalledOnce();
+
+  // Leaving and re-entering allows firing again
+  instances[0].deliver([{ target: sentinel, isIntersecting: false }]);
+  instances[0].deliver([{ target: sentinel, isIntersecting: true }]);
+  expect(onreachend).toHaveBeenCalledTimes(2);
+
+  // While loading=true, observer disconnects and aria-busy is set
+  await rerender({ loading: true });
+  expect(sentinel.getAttribute("aria-busy")).toBe("true");
+  expect(instances[0].disconnect).toHaveBeenCalledOnce();
+  expect(instances).toHaveLength(1);
+
+  // Returning to loading=false reconnects
+  await rerender({ loading: false });
+  expect(sentinel.hasAttribute("aria-busy")).toBe(false);
+  expect(instances).toHaveLength(2);
+
+  // hasMore=false disconnects and prevents further observation
+  await rerender({ hasMore: false });
+  expect(instances[1].disconnect).toHaveBeenCalledOnce();
+  expect(instances).toHaveLength(2);
+});
+
+it("virtualizes large item lists, reacts to scroll and resize, and cleans up", async () => {
+  const flush = stubFrames();
+  const resizeCallbacks: ResizeObserverCallback[] = [];
+  const disconnect = vi.fn();
+  vi.stubGlobal(
+    "ResizeObserver",
+    class {
+      observe = vi.fn();
+      disconnect = disconnect;
+      constructor(callback: ResizeObserverCallback) {
+        resizeCallbacks.push(callback);
+      }
+    },
+  );
+
+  const items = Array.from({ length: 40 }, (_, index) => `Card ${index}`);
+  const onlayout = vi.fn();
+  const scrollContainer = document.createElement("div");
+  Object.defineProperty(scrollContainer, "clientHeight", { value: 300, configurable: true });
+  vi.spyOn(scrollContainer, "getBoundingClientRect").mockReturnValue(new DOMRect(0, 0, 632, 300));
+
+  let gridTop = 0;
+  vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(function (this: HTMLElement) {
+    if (this === scrollContainer) return new DOMRect(0, 0, 632, 300);
+    if (this.classList.contains("sm-masonry")) return new DOMRect(0, gridTop, 632, 2000);
+    return new DOMRect(0, 0, 200, 180);
+  });
+
+  const { container, component, rerender, unmount } = render(Masonry, {
+    items,
+    item: labelSnippet(),
+    key: (value: unknown) => String(value),
+    virtual: true,
+    columns: 2,
+    gap: "1rem",
+    minColumnWidth: "12rem",
+    estimatedItemHeight: 200,
+    overscan: 100,
+    scrollContainer,
+    onlayout,
+  });
+  await tick();
+
+  const grid = requireElement(container, ".sm-masonry");
+  expect(grid.getAttribute("data-masonry-mode")).toBe("virtual");
+  expect(grid.hasAttribute("data-masonry-content-visibility")).toBe(false);
+
+  const initialRendered = grid.querySelectorAll(".sm-masonry-item");
+  expect(initialRendered.length).toBeGreaterThan(0);
+  expect(initialRendered.length).toBeLessThan(items.length);
+  expect(onlayout).toHaveBeenLastCalledWith(
+    expect.objectContaining({
+      columnCount: 2,
+      itemCount: 40,
+      mode: "virtual",
+      renderedCount: initialRendered.length,
+    }),
+  );
+
+  // Scroll down inside scrollContainer
+  gridTop = -1500;
+  scrollContainer.dispatchEvent(new Event("scroll"));
+  flush();
+  await tick();
+
+  const scrolledIndices = Array.from(grid.querySelectorAll<HTMLElement>(".sm-masonry-item")).map((el) =>
+    Number(el.dataset.masonryIndex),
+  );
+  expect(scrolledIndices[0]).toBeGreaterThan(0);
+
+  // Trigger item resize observer callback with a new height
+  const itemCallback = resizeCallbacks[resizeCallbacks.length - 1];
+  itemCallback?.(
+    [{ borderBoxSize: [{ blockSize: 250, inlineSize: 200 }] } as unknown as ResizeObserverEntry],
+    {} as ResizeObserver,
+  );
+  await tick();
+
+  // Trigger relayout and key pruning + RTL + window scroll fallback + invalid length fallback
+  component.relayout();
+  await rerender({
+    items: items.slice(0, 20),
+    dir: "rtl",
+    gap: "invalid",
+    scrollContainer: null,
+  });
+  await tick();
+  const rtlItem = requireElement(grid, ".sm-masonry-item");
+  expect(rtlItem.style.transform).toContain("translate3d(");
+
+  // Fallback without requestAnimationFrame and px length parsing
+  await rerender({ gap: "12px" });
+  vi.stubGlobal("requestAnimationFrame", undefined);
+  window.dispatchEvent(new Event("resize"));
+  await tick();
+
+  // Toggling virtual off returns to normal mode cleanly
+  await rerender({ virtual: false });
+  await tick();
+  expect(grid.getAttribute("data-masonry-mode")).toBe("js");
+
+  unmount();
+  expect(disconnect).toHaveBeenCalled();
+});

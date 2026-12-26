@@ -23,6 +23,8 @@
 - **Svelte 5와 SSR.** Runes와 스니펫을 사용해 데이터 기반 렌더링과 직접 자식 배치를 지원합니다. 관찰자와 엔진은 마운트 후 시작됩니다.
 - **컨테이너 쿼리.** `@container masonry`로 갤러리의 인라인 크기에 따라 카드 스타일을 지정할 수 있습니다.
 - **이미지 영역 확보.** `MasonryImage`는 `aspect-ratio`로 영역을 확보하고 공유 `IntersectionObserver`로 지연 로딩합니다. 스켈레톤을 표시한 뒤 로드된 이미지를 페이드 인합니다.
+- **DOM 가상화 및 `content-visibility`.** 대용량 피드에는 `virtual`(`overscan`, `estimatedItemHeight`)로 `translate3d` 윈도윙을 적용하거나, `contentVisibility`(`contain-intrinsic-size`)로 화면 밖 렌더링을 경량 지연할 수 있습니다.
+- **페이지네이션 중복 호출 방지.** `onreachend`에 `loading`과 `hasMore`를 함께 전달해 중복 요청을 차단하고 센티넬에 `aria-busy`를 반영합니다.
 - **런타임 의존성 0개.** 컴포넌트에는 Svelte 5가 피어 의존성으로 필요합니다. 코어는 프레임워크 없이 동작합니다.
 
 ![기본 CSS Grid에서는 짧은 카드 아래에 빈 공간이 남습니다. JavaScript 폴백은 0 이하의 오프셋을 계산해 열마다 카드를 위로 당깁니다.](./docs/images/packing-flow-ko.svg)

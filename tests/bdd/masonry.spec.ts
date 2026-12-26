@@ -4,7 +4,8 @@ import { shouldUseNativeMasonry } from "../../src/lib/core/detect.js";
 import { computeMasonryOffsets } from "../../src/lib/core/engine.js";
 import { observeLazyImage } from "../../src/lib/core/lazy-image.js";
 import { ScrollPreserver, type Snapshot } from "../../src/lib/core/scroll.js";
-import type { NativeMasonryMode } from "../../src/lib/core/types.js";
+import type { NativeMasonryMode, VirtualWindow } from "../../src/lib/core/types.js";
+import { computeVirtualLayout, sliceVirtualWindow, VirtualMasonryController } from "../../src/lib/core/virtual.js";
 
 const feature = await loadFeature("tests/bdd/masonry.feature");
 
@@ -125,6 +126,64 @@ describeFeature(feature, ({ Scenario, AfterEachScenario }) => {
     });
     Then("the observer is disconnected", () => {
       expect(disconnect).toHaveBeenCalledOnce();
+    });
+  });
+
+  Scenario("Virtualizing a large masonry list", ({ Given, When, Then, And }) => {
+    let heights: number[] = [];
+    let fullHeight = 0;
+    let sliced: VirtualWindow = { items: [], totalHeight: 0, startIndex: 0, endIndex: -1 };
+
+    Given("100 items of height 100px in two columns with a 10px row gap", () => {
+      heights = Array.from({ length: 100 }, () => 100);
+    });
+    When("the virtual window is sliced for a viewport from 550px to 880px with 0px overscan", () => {
+      const layout = computeVirtualLayout(heights, {
+        itemCount: heights.length,
+        columnCount: 2,
+        columnWidth: 200,
+        rowGap: 10,
+        columnGap: 10,
+        estimatedItemHeight: 100,
+      });
+      fullHeight = layout.totalHeight;
+      sliced = sliceVirtualWindow(layout.columns, layout.totalHeight, 550, 330, 0);
+    });
+    Then("only items intersecting the viewport are returned in source order", () => {
+      expect(sliced.items.length).toBeGreaterThan(0);
+      expect(sliced.items.length).toBeLessThan(100);
+      const indices = sliced.items.map((entry) => entry.index);
+      expect(indices).toEqual([...indices].sort((a, b) => a - b));
+      expect(indices).toEqual([10, 11, 12, 13, 14, 15, 16, 17]);
+    });
+    And("the total height matches the full packed layout", () => {
+      expect(sliced.totalHeight).toBe(fullHeight);
+      expect(sliced.totalHeight).toBe(5490);
+    });
+  });
+
+  Scenario("Updating measured heights in the virtual controller", ({ Given, When, Then, And }) => {
+    const controller = new VirtualMasonryController();
+    let keys: string[] = [];
+
+    Given("a virtual controller with estimated height 200px for 4 items", () => {
+      keys = ["a", "b", "c", "d"];
+    });
+    When('item "a" is measured at 120px', () => {
+      expect(controller.measure("a", 120)).toBe(true);
+    });
+    Then('the controller recomputes the layout using 120px for "a"', () => {
+      const win = controller.compute(
+        keys,
+        { columnCount: 2, columnWidth: 200, rowGap: 10, columnGap: 10, estimatedItemHeight: 200, overscan: 0 },
+        0,
+        1000,
+      );
+      expect(win.items[0].height).toBe(120);
+      expect(win.items[1].height).toBe(200);
+    });
+    And("measurements within 0.5px are ignored as noise", () => {
+      expect(controller.measure("a", 120.3)).toBe(false);
     });
   });
 });

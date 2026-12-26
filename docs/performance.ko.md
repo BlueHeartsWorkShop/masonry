@@ -56,6 +56,31 @@ JavaScript 배치는 크기와 위치를 먼저 한꺼번에 읽은 뒤 여백�
 
 여러 너비의 이미지를 제공할 수 있으면 `srcset`과 `sizes`로 브라우저가 알맞은 소스를 고르게 합니다. 로딩 우선순위는 요청 순서에 영향을 주고, 적절한 크기의 소스는 전송량과 디코딩 비용을 줄입니다.
 
+## 대용량 피드를 위한 DOM 가상화
+
+수백~수천 장의 카드가 쌓이는 피드에서는 `virtual` 모드(`virtual`, `overscan`, `estimatedItemHeight`)를 활성화하세요. `Masonry`가 `VirtualMasonryController` 기반 `position: absolute` + `transform: translate3d(x, y, 0)` 배치로 전환해 뷰포트와 `overscan` 범위의 항목만 DOM에 마운트합니다. 각 카드의 실측 높이는 `ResizeObserver`로 측정되어 `0.5px` 히스테리시스 임계값과 함께 키별로 캐시되므로 전체 항목 수와 무관하게 DOM 노드 수가 일정하게 유지됩니다.
+
+```svelte
+<Masonry
+  {items}
+  key={(card) => card.id}
+  virtual
+  overscan={300}
+  estimatedItemHeight={280}
+  {loading}
+  {hasMore}
+  onreachend={loadNextPage}
+>
+  {#snippet item(card)}
+    <article>{card.title}</article>
+  {/snippet}
+</Masonry>
+```
+
+## 경량 화면 밖 렌더링 지연 (`content-visibility`)
+
+절대 위치 배치 대신 일반 CSS Grid 흐름을 유지하면서 렌더링 비용을 줄이고 싶다면 `contentVisibility` prop(`estimatedItemHeight` 또는 `intrinsicSize` 조합)을 사용하세요. `content-visibility: auto`와 `contain-intrinsic-size: auto none auto <height>px`를 함께 적용해 화면 밖 카드의 레이아웃·페인트 비용을 건너뛰면서 렌더링된 높이를 기억해 스크롤바 튐을 방지합니다. 무한 스크롤 시 `loading`과 `hasMore`를 함께 전달하면 `onreachend` 중복 호출도 자동으로 차단됩니다.
+
 ## 배치 계산 마이크로 벤치마크
 
 `computeMasonryOffsets`는 아이템 높이를 한 번 순회하는 $O(n)$ 연산입니다. `pnpm bench` 실행 예시(Node 26, Apple Silicon, 워밍업 후 500회 샘플):
