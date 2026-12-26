@@ -1,5 +1,5 @@
 import type { Preview } from "@storybook/svelte-vite";
-import "svelte-masonry/styles.css";
+import "@blueheart0/svelte-masonry/styles.css";
 import "./theme.css";
 
 function readTheme(url: URL): "light" | "dark" | undefined {

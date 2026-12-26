@@ -13,9 +13,9 @@
 ### 라이브러리
 
 - `src/lib/index.ts` — Svelte 컴포넌트와 코어 API를 공개하는 패키지 진입점입니다.
-- `src/lib/core/` — 1패스 배치 엔진, 네이티브 지원 감지, 스크롤 앵커 보정, 지연 이미지 관찰자와 공개 타입입니다. `svelte-masonry/core`에서 내보냅니다.
+- `src/lib/core/` — 1패스 배치 엔진, 네이티브 지원 감지, 스크롤 앵커 보정, 지연 이미지 관찰자와 공개 타입입니다. `@blueheart0/svelte-masonry/core`에서 내보냅니다.
 - `src/lib/components/` — Svelte 5 Runes와 Snippets 기반의 `Masonry`, `MasonryImage`입니다.
-- `src/lib/styles/masonry.css` — 그리드, 컨테이너 쿼리, 네이티브 레이아웃 전환을 위한 스타일입니다. `svelte-masonry/styles.css`에서 내보냅니다.
+- `src/lib/styles/masonry.css` — 그리드, 컨테이너 쿼리, 네이티브 레이아웃 전환을 위한 스타일입니다. `@blueheart0/svelte-masonry/styles.css`에서 내보냅니다.
 
 ### 데모, Playground, Storybook
 
@@ -35,9 +35,12 @@
 ### 테스트, 문서, 워크플로
 
 - `tests/unit/` — Vitest 단위·SSR 테스트입니다.
+- `tests/bdd/` — `@amiceli/vitest-cucumber` 기반 Gherkin 명세(`masonry.feature`)와 구현입니다.
+- `stryker.config.mjs`, `vitest.stryker.config.ts` — `src/lib/core/`의 뮤테이션 테스트 설정입니다. 보고서는 `reports/mutation/`에 생성합니다.
+- `.github/workflows/mutation.yml` — 코어 또는 Stryker 설정 변경 시 뮤테이션 테스트를 실행합니다.
 - `tests/e2e/demo.spec.ts` — Playwright Chromium 동작 테스트입니다.
 - `tests/e2e/a11y.spec.ts` — `@axe-core/playwright`로 데모의 LTR·RTL 모드에서 WCAG 2.1 A·AA(2.0 태그 포함) 위반을 검사합니다.
-- `docs/` — 영문·한국어 상세 문서입니다.
+- `docs/` — 영문·한국어 상세 문서입니다. `site/docs.ts`와 `scripts/prerender-site.mjs`가 같은 slug 목록으로 `/docs/<slug>/` 페이지를 만들므로, 문서를 추가하면 두 곳을 함께 갱신합니다.
 - `docs/images/*.svg` — 아키텍처 다이어그램입니다.
 - `docs/images/*.png` — README에서 사용하는 Playground 스크린샷(라이트·다크·한국어·RTL)입니다.
 - `.github/workflows/ci.yml` — `main` 푸시 및 PR의 검증 절차입니다.
@@ -59,10 +62,13 @@
 | `pnpm test`            | Vitest 1회 실행                                               |
 | `pnpm test:coverage`   | Vitest와 v8 coverage(text, html, lcov. 임계값 없음)           |
 | `pnpm test:watch`      | Vitest watch 모드                                             |
+| `pnpm test:bdd`        | BDD 명세만 실행                                               |
+| `pnpm test:mutation`   | Stryker 뮤테이션 테스트(기준 80%)                             |
 | `pnpm test:e2e`        | Playwright Chromium 테스트(데모를 `4173` 포트에서 실행)       |
 | `pnpm storybook`       | Storybook 11 실행(`6006` 포트)                                |
 | `pnpm build-storybook` | `storybook-static/`에 Storybook 빌드                          |
-| `pnpm build:site`      | `site-dist/`에 Playground 빌드                                |
+| `pnpm build:site`      | `site-dist/`에 Playground와 `/docs/` 페이지 빌드              |
+| `pnpm bench`           | `computeMasonryOffsets` 벤치마크(`build` 선행)                |
 
 ## 검증 명령어 (CI 기준)
 

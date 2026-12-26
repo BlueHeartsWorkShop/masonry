@@ -4,11 +4,11 @@
 
 ## 진입점
 
-| 가져오기 경로               | 내보내는 항목과 용도                                                                                                                                                      |
-| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `svelte-masonry`            | `Masonry`, `MasonryImage`, 모든 코어 API를 제공합니다. `Masonry`를 가져오면 레이아웃 스타일시트도 로드됩니다. 컴포넌트에는 Svelte 5가 필요합니다.                         |
-| `svelte-masonry/core`       | 프레임워크에 의존하지 않는 엔진, 헬퍼, TypeScript 타입을 제공합니다. 기본 그리드 스타일을 사용하려면 스타일시트를 별도로 가져옵니다.                                      |
-| `svelte-masonry/styles.css` | 그리드 레이아웃, 이름이 지정된 쿼리 컨테이너, 네이티브 레이아웃 규칙, 끝 표시 요소 스타일을 제공합니다. 이미지 스타일은 `MasonryImage` 내부에 스코프가 지정되어 있습니다. |
+| 가져오기 경로                           | 내보내는 항목과 용도                                                                                                                                                      |
+| --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `@blueheart0/svelte-masonry`            | `Masonry`, `MasonryImage`, 모든 코어 API를 제공합니다. `Masonry`를 가져오면 레이아웃 스타일시트도 로드됩니다. 컴포넌트에는 Svelte 5가 필요합니다.                         |
+| `@blueheart0/svelte-masonry/core`       | 프레임워크에 의존하지 않는 엔진, 헬퍼, TypeScript 타입을 제공합니다. 기본 그리드 스타일을 사용하려면 스타일시트를 별도로 가져옵니다.                                      |
+| `@blueheart0/svelte-masonry/styles.css` | 그리드 레이아웃, 이름이 지정된 쿼리 컨테이너, 네이티브 레이아웃 규칙, 끝 표시 요소 스타일을 제공합니다. 이미지 스타일은 `MasonryImage` 내부에 스코프가 지정되어 있습니다. |
 
 ## `<Masonry>`
 
@@ -141,13 +141,13 @@ restore(snapshot: Snapshot): number
 
 두 JavaScript 진입점에서 타입으로 가져올 수 있습니다.
 
-| 타입                     | 정의                                                                                                                                                                                                                                |
-| ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `NativeMasonryMode`      | `'auto' \| 'force' \| 'off'`                                                                                                                                                                                                        |
-| `NativeMasonrySupport`   | `'grid-lanes' \| 'masonry' \| 'none'`                                                                                                                                                                                               |
-| `ScrollPreserveStrategy` | `'anchor' \| 'none'`                                                                                                                                                                                                                |
-| `MasonryLayoutMetrics`   | `{ columnCount: number; itemCount: number; mode: 'native' \| 'js' }`                                                                                                                                                                |
-| `Snapshot`               | `{ anchor: HTMLElement \| null; beforeTop: number; scrollTop: number }`. 스크롤 스냅샷의 export 이름은 `Snapshot`입니다. 로컬 이름을 바꾸려면 `import type { Snapshot as ScrollSnapshot } from 'svelte-masonry/core'`를 사용합니다. |
+| 타입                     | 정의                                                                                                                                                                                                                                            |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `NativeMasonryMode`      | `'auto' \| 'force' \| 'off'`                                                                                                                                                                                                                    |
+| `NativeMasonrySupport`   | `'grid-lanes' \| 'masonry' \| 'none'`                                                                                                                                                                                                           |
+| `ScrollPreserveStrategy` | `'anchor' \| 'none'`                                                                                                                                                                                                                            |
+| `MasonryLayoutMetrics`   | `{ columnCount: number; itemCount: number; mode: 'native' \| 'js' }`                                                                                                                                                                            |
+| `Snapshot`               | `{ anchor: HTMLElement \| null; beforeTop: number; scrollTop: number }`. 스크롤 스냅샷의 export 이름은 `Snapshot`입니다. 로컬 이름을 바꾸려면 `import type { Snapshot as ScrollSnapshot } from '@blueheart0/svelte-masonry/core'`를 사용합니다. |
 
 ### `MasonryOptions`
 

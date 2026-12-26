@@ -29,16 +29,16 @@
 
 ## 진입점
 
-| 가져오기 경로               | 내보내는 항목                                                                                      |
-| --------------------------- | -------------------------------------------------------------------------------------------------- |
-| `svelte-masonry`            | `Masonry`, `MasonryImage`, 모든 코어 API와 타입. `Masonry`는 레이아웃 CSS를 가져옵니다.            |
-| `svelte-masonry/core`       | 프레임워크 독립형 엔진, 네이티브 지원 감지, 스크롤 위치 보존, 지연 이미지 관찰자, TypeScript 타입. |
-| `svelte-masonry/styles.css` | 코어와 함께 쓰거나 명시적으로 가져올 수 있는 독립 레이아웃 스타일시트.                             |
+| 가져오기 경로                           | 내보내는 항목                                                                                      |
+| --------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| `@blueheart0/svelte-masonry`            | `Masonry`, `MasonryImage`, 모든 코어 API와 타입. `Masonry`는 레이아웃 CSS를 가져옵니다.            |
+| `@blueheart0/svelte-masonry/core`       | 프레임워크 독립형 엔진, 네이티브 지원 감지, 스크롤 위치 보존, 지연 이미지 관찰자, TypeScript 타입. |
+| `@blueheart0/svelte-masonry/styles.css` | 코어와 함께 쓰거나 명시적으로 가져올 수 있는 독립 레이아웃 스타일시트.                             |
 
 ## 빠른 시작
 
 ```sh
-pnpm add svelte-masonry
+pnpm add @blueheart0/svelte-masonry
 ```
 
 ### 데이터 기반 렌더링
@@ -47,7 +47,7 @@ pnpm add svelte-masonry
 
 ```svelte
 <script lang="ts">
-  import { Masonry } from 'svelte-masonry';
+  import { Masonry } from '@blueheart0/svelte-masonry';
 
   const cards = [
     { id: 'ridge', title: '능선길', description: '탁 트인 능선을 따라 걷는 코스입니다.' },
@@ -71,7 +71,7 @@ pnpm add svelte-masonry
 
 ```svelte
 <script>
-  import { Masonry } from 'svelte-masonry';
+  import { Masonry } from '@blueheart0/svelte-masonry';
 </script>
 
 <Masonry columns={2} gap="0.75rem">
@@ -86,7 +86,7 @@ LCP(Largest Contentful Paint) 요소가 될 이미지에는 `eager`와 `fetchpri
 
 ```svelte
 <script>
-  import { Masonry, MasonryImage } from 'svelte-masonry';
+  import { Masonry, MasonryImage } from '@blueheart0/svelte-masonry';
 </script>
 
 <Masonry minColumnWidth="14rem">
@@ -121,8 +121,8 @@ CSS 가져오기를 지원하는 번들러에서 스타일시트를 불러오고
 ```
 
 ```js
-import { createMasonry } from "svelte-masonry/core";
-import "svelte-masonry/styles.css";
+import { createMasonry } from "@blueheart0/svelte-masonry/core";
+import "@blueheart0/svelte-masonry/styles.css";
 
 const engine = createMasonry(document.getElementById("gallery"), {
   onLayout: ({ columnCount, mode }) => console.log(columnCount, mode),
@@ -141,8 +141,11 @@ Playground는 오른쪽에서 왼쪽으로 배치하는 RTL 레이아웃도 지�
 
 - [API 레퍼런스](./docs/api.ko.md) ([English](./docs/api.md))
 - [레이아웃 및 스크롤 동작](./docs/behavior.ko.md) ([English](./docs/behavior.md))
+- [비교](./docs/comparison.ko.md) ([English](./docs/comparison.md))
 - [커스터마이징](./docs/customizing.ko.md) ([English](./docs/customizing.md))
+- [테마](./docs/theming.ko.md) ([English](./docs/theming.md))
 - [성능](./docs/performance.ko.md) ([English](./docs/performance.md))
+- [Storybook](./docs/storybook.ko.md) ([English](./docs/storybook.md))
 - [릴리스](./docs/releasing.ko.md) ([English](./docs/releasing.md))
 - [변경 이력](./CHANGELOG.ko.md) ([English](./CHANGELOG.md))
 

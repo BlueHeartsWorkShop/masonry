@@ -29,16 +29,16 @@ Responsive masonry for Svelte 5, with scroll preservation and a framework-agnost
 
 ## Entry points
 
-| Import path                 | Exports                                                                                                      |
-| --------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| `svelte-masonry`            | `Masonry`, `MasonryImage`, and all core exports. `Masonry` imports the layout CSS.                           |
-| `svelte-masonry/core`       | Framework-agnostic engine, native detection, scroll preservation, lazy image observer, and TypeScript types. |
-| `svelte-masonry/styles.css` | Standalone layout stylesheet for the core or explicit CSS imports.                                           |
+| Import path                             | Exports                                                                                                      |
+| --------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| `@blueheart0/svelte-masonry`            | `Masonry`, `MasonryImage`, and all core exports. `Masonry` imports the layout CSS.                           |
+| `@blueheart0/svelte-masonry/core`       | Framework-agnostic engine, native detection, scroll preservation, lazy image observer, and TypeScript types. |
+| `@blueheart0/svelte-masonry/styles.css` | Standalone layout stylesheet for the core or explicit CSS imports.                                           |
 
 ## Quick start
 
 ```sh
-pnpm add svelte-masonry
+pnpm add @blueheart0/svelte-masonry
 ```
 
 ### Data-driven rendering
@@ -47,7 +47,7 @@ Pass `items` and an `item` snippet. Each item gets a grid cell wrapper. Use a st
 
 ```svelte
 <script lang="ts">
-  import { Masonry } from 'svelte-masonry';
+  import { Masonry } from '@blueheart0/svelte-masonry';
 
   const cards = [
     { id: 'ridge', title: 'Ridge trail', description: 'An exposed route along the ridge.' },
@@ -71,7 +71,7 @@ Markup inside `Masonry` becomes its implicit `children` snippet. Each direct HTM
 
 ```svelte
 <script>
-  import { Masonry } from 'svelte-masonry';
+  import { Masonry } from '@blueheart0/svelte-masonry';
 </script>
 
 <Masonry columns={2} gap="0.75rem">
@@ -86,7 +86,7 @@ For an image expected to be the Largest Contentful Paint (LCP) element, set `eag
 
 ```svelte
 <script>
-  import { Masonry, MasonryImage } from 'svelte-masonry';
+  import { Masonry, MasonryImage } from '@blueheart0/svelte-masonry';
 </script>
 
 <Masonry minColumnWidth="14rem">
@@ -121,8 +121,8 @@ With a bundler that supports CSS imports, load the stylesheet and attach the eng
 ```
 
 ```js
-import { createMasonry } from "svelte-masonry/core";
-import "svelte-masonry/styles.css";
+import { createMasonry } from "@blueheart0/svelte-masonry/core";
+import "@blueheart0/svelte-masonry/styles.css";
 
 const engine = createMasonry(document.getElementById("gallery"), {
   onLayout: ({ columnCount, mode }) => console.log(columnCount, mode),
@@ -141,8 +141,11 @@ The Playground also supports right-to-left (RTL) layout. [RTL screenshot](./docs
 
 - [API reference](./docs/api.md) ([한국어](./docs/api.ko.md))
 - [Layout and scroll behavior](./docs/behavior.md) ([한국어](./docs/behavior.ko.md))
+- [Comparison](./docs/comparison.md) ([한국어](./docs/comparison.ko.md))
 - [Customization](./docs/customizing.md) ([한국어](./docs/customizing.ko.md))
+- [Theming](./docs/theming.md) ([한국어](./docs/theming.ko.md))
 - [Performance](./docs/performance.md) ([한국어](./docs/performance.ko.md))
+- [Storybook](./docs/storybook.md) ([한국어](./docs/storybook.ko.md))
 - [Releasing](./docs/releasing.md) ([한국어](./docs/releasing.ko.md))
 - [Changelog](./CHANGELOG.md) ([한국어](./CHANGELOG.ko.md))
 

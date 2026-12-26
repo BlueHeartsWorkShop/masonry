@@ -2,7 +2,7 @@
 
 [English](./releasing.md) · [← README](../README.md)
 
-이 절차는 [Release 워크플로](../.github/workflows/release.yml)로 단일 패키지 `svelte-masonry`를 npm에 배포하고 같은 버전의 GitHub 릴리스를 만드는 방법입니다.
+이 절차는 [Release 워크플로](../.github/workflows/release.yml)로 단일 패키지 `@blueheart0/svelte-masonry`를 npm에 배포하고 같은 버전의 GitHub 릴리스를 만드는 방법입니다.
 
 ## 버전 준비
 
@@ -54,11 +54,11 @@ pnpm lint && pnpm check:release && pnpm build && pnpm typecheck && pnpm test:cov
 
 패키지가 내보내는 대상은 다음과 같습니다.
 
-| 패키지 export               | 빌드 대상                                                           |
-| --------------------------- | ------------------------------------------------------------------- |
-| `svelte-masonry`            | `types`는 `dist/index.d.ts`, `svelte`와 `default`는 `dist/index.js` |
-| `svelte-masonry/core`       | `types`는 `dist/core/index.d.ts`, `default`는 `dist/core/index.js`  |
-| `svelte-masonry/styles.css` | `dist/styles/masonry.css`                                           |
+| 패키지 export                           | 빌드 대상                                                           |
+| --------------------------------------- | ------------------------------------------------------------------- |
+| `@blueheart0/svelte-masonry`            | `types`는 `dist/index.d.ts`, `svelte`와 `default`는 `dist/index.js` |
+| `@blueheart0/svelte-masonry/core`       | `types`는 `dist/core/index.d.ts`, `default`는 `dist/core/index.js`  |
+| `@blueheart0/svelte-masonry/styles.css` | `dist/styles/masonry.css`                                           |
 
 ## 워크플로
 
@@ -86,7 +86,7 @@ Release 워크플로는 수동으로 시작하며 `main`에서만 Node 24, `npm`
 4. 레지스트리에서 버전을 확인합니다.
 
    ```sh
-   npm view "svelte-masonry@X.Y.Z" version
+   npm view "@blueheart0/svelte-masonry@X.Y.Z" version
    ```
 
 `publish=true`이면 워크플로는 다음과 같이 동작합니다.

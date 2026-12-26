@@ -12,13 +12,16 @@ const config: StorybookConfig = {
       base: configType === "PRODUCTION" ? "./" : "/",
       resolve: {
         alias: [
-          { find: /^svelte-masonry$/, replacement: fileURLToPath(new URL("../src/lib/index.ts", import.meta.url)) },
           {
-            find: /^svelte-masonry\/core$/,
+            find: /^@blueheart0\/svelte-masonry$/,
+            replacement: fileURLToPath(new URL("../src/lib/index.ts", import.meta.url)),
+          },
+          {
+            find: /^@blueheart0\/svelte-masonry\/core$/,
             replacement: fileURLToPath(new URL("../src/lib/core/index.ts", import.meta.url)),
           },
           {
-            find: /^svelte-masonry\/styles\.css$/,
+            find: /^@blueheart0\/svelte-masonry\/styles\.css$/,
             replacement: fileURLToPath(new URL("../src/lib/styles/masonry.css", import.meta.url)),
           },
         ],

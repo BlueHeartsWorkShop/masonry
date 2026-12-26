@@ -6,7 +6,7 @@ export default defineConfig({
   resolve: process.env.VITEST ? { conditions: ["browser"] } : undefined,
   test: {
     environment: "jsdom",
-    include: ["tests/unit/**/*.test.ts"],
+    include: ["tests/unit/**/*.test.ts", "tests/bdd/**/*.spec.ts"],
     coverage: {
       provider: "v8",
       reporter: ["text", "html", "lcov"],

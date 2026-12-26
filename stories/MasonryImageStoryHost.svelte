@@ -1,6 +1,6 @@
 <script lang="ts">
+import { Masonry, MasonryImage } from "@blueheart0/svelte-masonry";
 import { SvelteSet } from "svelte/reactivity";
-import { Masonry, MasonryImage } from "svelte-masonry";
 import { artwork } from "./artwork.js";
 
 interface Props {

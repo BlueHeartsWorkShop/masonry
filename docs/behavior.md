@@ -20,6 +20,8 @@ For example, two first-row cards of `200px` and `100px` make the next row start 
 
 The engine writes only the final offsets. One column produces all-zero offsets, so previously applied packing margins are cleared when necessary. A computed zero is written by clearing the inline property. If the existing margin is empty or in pixels, the engine skips the write when its difference from the new offset is strictly less than `0.5px`, including on a return to zero.
 
+![Animated demo of responsive column count changes and RTL repacking](./images/behavior-responsive-pack.gif)
+
 ## Viewport anchor preservation
 
 ![A visible card retains its position relative to the scroll viewport after cards above it are repacked](./images/scroll-anchor-en.svg)
@@ -29,6 +31,8 @@ In JavaScript mode, `preserveScroll: 'anchor'` is the default. `ScrollPreserver.
 After a pass that writes margins, `restore` measures the same anchor and requests a scroll adjustment equal to the change in its viewport-relative top. The window adjusts via `scrollBy(0, delta)`. A nested scroll element adjusts via `scrollTop += delta`. Restoration skips snapshots with `scrollTop <= 1`, disconnected or missing anchors, missing scroll containers, and shifts of at most `0.5px`. It compensates for movement during the packing pass from the position captured at its start.
 
 By default the page window is the scroll target. Pass the actual scrolling element via `scrollContainer` for a nested panel. The element's viewport begins at its bounding rectangle's top plus `clientTop` and extends by `clientHeight`. The bundled CSS permits browser anchoring on grid items with `overflow-anchor: auto` and excludes the end sentinel with `overflow-anchor: none`. Native mode leaves scroll anchoring to the browser. Setting `preserveScroll: 'none'` disables the JavaScript correction.
+
+![Animated demo of scroll anchor preservation when expanding a card above the viewport](./images/behavior-scroll-anchor.gif)
 
 ## Native CSS progressive enhancement
 

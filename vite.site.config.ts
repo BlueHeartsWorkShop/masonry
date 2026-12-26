@@ -9,9 +9,9 @@ export default defineConfig({
   build: { outDir: "../site-dist", emptyOutDir: true },
   resolve: {
     alias: {
-      "svelte-masonry/core": fileURLToPath(new URL("./src/lib/core/index.ts", import.meta.url)),
-      "svelte-masonry/styles.css": fileURLToPath(new URL("./src/lib/styles/masonry.css", import.meta.url)),
-      "svelte-masonry": fileURLToPath(new URL("./src/lib/index.ts", import.meta.url)),
+      "@blueheart0/svelte-masonry/core": fileURLToPath(new URL("./src/lib/core/index.ts", import.meta.url)),
+      "@blueheart0/svelte-masonry/styles.css": fileURLToPath(new URL("./src/lib/styles/masonry.css", import.meta.url)),
+      "@blueheart0/svelte-masonry": fileURLToPath(new URL("./src/lib/index.ts", import.meta.url)),
     },
   },
 });

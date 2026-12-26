@@ -8,7 +8,7 @@
 
 ```svelte
 <script>
-  import { Masonry } from 'svelte-masonry';
+  import { Masonry } from '@blueheart0/svelte-masonry';
 </script>
 
 <Masonry class="gallery">
@@ -47,7 +47,7 @@
 | Set an exact count at each breakpoint       | Set `--masonry-columns` with `@container` rules as above.                                                                             |
 | Let the grid fit as many tracks as possible | Omit `columns` and `--masonry-columns`. Use `minColumnWidth="14rem"` or set `--masonry-min-col-width` in CSS. The default is `16rem`. |
 
-The fluid track template uses `auto-fill` and caps the minimum at `100%` so a single track can shrink to fit a narrow grid. Use `--masonry-gap` for both axes, and `--masonry-row-gap` or `--masonry-col-gap` to override an axis. Core callers can wrap `.sm-masonry` in `.sm-masonry-wrapper` after importing `svelte-masonry/styles.css` to use the same named query container.
+The fluid track template uses `auto-fill` and caps the minimum at `100%` so a single track can shrink to fit a narrow grid. Use `--masonry-gap` for both axes, and `--masonry-row-gap` or `--masonry-col-gap` to override an axis. Core callers can wrap `.sm-masonry` in `.sm-masonry-wrapper` after importing `@blueheart0/svelte-masonry/styles.css` to use the same named query container.
 
 ## Nested scroll containers
 
@@ -55,7 +55,7 @@ Bind the element that actually scrolls and pass its reference to `scrollContaine
 
 ```svelte
 <script lang="ts">
-  import { Masonry } from 'svelte-masonry';
+  import { Masonry } from '@blueheart0/svelte-masonry';
 
   let panel = $state<HTMLDivElement>();
 </script>
@@ -84,7 +84,7 @@ The component places the sentinel after the grid. Set a positive bottom `reachEn
 ```svelte
 <script lang="ts">
   import { untrack } from 'svelte';
-  import { Masonry } from 'svelte-masonry';
+  import { Masonry } from '@blueheart0/svelte-masonry';
 
   type Card = { id: string; title: string };
   type Page = { cards: Card[]; nextCursor: string | null };
@@ -149,7 +149,7 @@ Call `relayout()` after the virtualizer commits a new DOM range or after a manua
 ```svelte
 <script lang="ts">
   import { tick } from 'svelte';
-  import { Masonry } from 'svelte-masonry';
+  import { Masonry } from '@blueheart0/svelte-masonry';
 
   let grid: { relayout(): void } | undefined = $state();
   let expanded = $state(false);
@@ -179,7 +179,7 @@ Use a custom class to scope skeleton and fade overrides. The built-in shimmer ru
 
 ```svelte
 <script>
-  import { MasonryImage } from 'svelte-masonry';
+  import { MasonryImage } from '@blueheart0/svelte-masonry';
 </script>
 
 <MasonryImage

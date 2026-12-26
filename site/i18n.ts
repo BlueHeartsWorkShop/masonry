@@ -4,6 +4,11 @@ export const messages = {
   en: {
     skip: "Skip to main content",
     headerNav: "Site navigation",
+    docs: "Docs",
+    docsNav: "Documentation",
+    docsPager: "Previous and next pages",
+    previous: "Previous",
+    next: "Next",
     language: "Language",
     theme: "Theme",
     themes: { light: "Light", system: "System", dark: "Dark" },
@@ -100,6 +105,11 @@ export const messages = {
   ko: {
     skip: "본문으로 건너뛰기",
     headerNav: "사이트 탐색",
+    docs: "문서",
+    docsNav: "문서 목록",
+    docsPager: "이전 및 다음 문서",
+    previous: "이전",
+    next: "다음",
     language: "언어",
     theme: "테마",
     themes: { light: "라이트", system: "시스템", dark: "다크" },

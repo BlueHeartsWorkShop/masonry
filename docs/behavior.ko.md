@@ -20,6 +20,8 @@ JavaScript 대체 경로는 CSS Grid로 열 너비와 행 우선 배치를 정�
 
 엔진은 최종 오프셋만 기록합니다. 한 열에서는 오프셋이 모두 0이므로 이전 배치에서 적용한 여백을 필요에 따라 해제합니다. 계산 결과가 0일 때는 인라인 속성을 지웁니다. 기존 값이 비어 있거나 픽셀 단위이고 새 오프셋과의 차이가 `0.5px` 미만이면 쓰기를 건너뜁니다. 이 기준은 오프셋이 0으로 돌아올 때도 적용됩니다.
 
+![열 개수 변경과 RTL 전환에 따른 반응형 재배치 애니메이션](./images/behavior-responsive-pack.gif)
+
 ## 뷰포트 앵커를 통한 스크롤 보존
 
 ![위쪽 카드가 재배치된 뒤에도 기준 카드가 스크롤 뷰포트에서 같은 위치를 유지하는 과정](./images/scroll-anchor-ko.svg)
@@ -29,6 +31,8 @@ JavaScript 모드의 기본값은 `preserveScroll: 'anchor'`입니다. `ScrollPr
 여백이 변경된 패스가 끝나면 `restore`가 같은 기준 항목을 다시 측정하고 뷰포트 기준 위쪽 좌표의 변화량만큼 스크롤을 보정합니다. window는 `scrollBy(0, delta)`를, 중첩 스크롤 요소는 `scrollTop += delta`를 사용합니다. 캡처 시점의 `scrollTop <= 1`, 기준 항목이 없거나 DOM에서 분리된 경우, 스크롤 대상이 없는 경우, 변화량이 `0.5px` 이하인 경우에는 보정을 건너뜁니다. 보정 기준은 배치 패스 시작 시 캡처한 위치이며 그 패스 중 발생한 움직임을 보정합니다.
 
 기본 스크롤 대상은 페이지의 window입니다. 중첩 패널에서는 실제 스크롤 요소를 `scrollContainer`에 전달합니다. 요소의 스크롤 뷰포트는 경계 사각형의 위쪽에 `clientTop`을 더한 위치에서 시작하며 높이는 `clientHeight`입니다. 기본 CSS는 카드에 `overflow-anchor: auto`를 지정해 브라우저의 앵커 선택을 허용하고, 끝 표시 요소는 `overflow-anchor: none`으로 제외합니다. 네이티브 모드의 스크롤 앵커링은 브라우저가 처리합니다. `preserveScroll: 'none'`은 JavaScript 보정을 끕니다.
+
+![뷰포트 위쪽 카드가 펼쳐져도 스크롤 앵커가 유지되는 애니메이션](./images/behavior-scroll-anchor.gif)
 
 ## 네이티브 CSS 점진적 향상
 

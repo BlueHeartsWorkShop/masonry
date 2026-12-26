@@ -1,11 +1,14 @@
 <script lang="ts">
-import { onMount } from "svelte";
-import { Masonry, MasonryImage } from "svelte-masonry";
-import type { MasonryLayoutMetrics } from "svelte-masonry/core";
+import { Masonry, MasonryImage } from "@blueheart0/svelte-masonry";
+import type { MasonryLayoutMetrics } from "@blueheart0/svelte-masonry/core";
+import { flushSync, onMount, tick } from "svelte";
+import Docs from "./Docs.svelte";
+import { docs } from "./docs";
 import { buildExamples, defaults, exampleTabs, highlight } from "./examples";
 import { gallery, makeItems } from "./gallery";
 import type { Language } from "./i18n";
 import { messages } from "./i18n";
+import { base, matchRoute, type Route } from "./router";
 
 type Theme = "light" | "system" | "dark";
 
@@ -36,7 +39,7 @@ const apiGroups = [
     ],
   },
   {
-    name: "svelte-masonry/core",
+    name: "@blueheart0/svelte-masonry/core",
     rows: [
       ["createMasonry(element, options?)", null],
       ["computeMasonryOffsets(heights, colCount, rowGap)", null],
@@ -71,6 +74,15 @@ let systemDark = $state(themeQuery.matches);
 const t = $derived(messages[language]);
 const theme = $derived(themeChoice === "system" ? (systemDark ? "dark" : "light") : themeChoice);
 
+let route = $state.raw<Route>(matchRoute(location.pathname) ?? { view: "playground" });
+const home = $derived(route.view === "playground" ? "#top" : base);
+const pageTitle = $derived.by(() => {
+  if (route.view === "playground") return "svelte-masonry · Docs & Playground";
+  const { slug } = route;
+  const doc = docs.find((entry) => entry.slug === slug);
+  return `${language === "ko" ? doc?.koTitle : doc?.enTitle} · svelte-masonry`;
+});
+
 let settings = $state({ ...defaults });
 let items = $state(makeItems(0, initialCount));
 let expanded = $state(false);
@@ -83,6 +95,58 @@ const tabButtons: HTMLButtonElement[] = [];
 let copyResult = $state<{ code: string; ok: boolean }>();
 const examples = $derived(buildExamples(settings));
 const copyMessage = $derived(copyResult?.code === examples[activeTab] ? (copyResult.ok ? t.copied : t.copyError) : "");
+
+function scrollToHash() {
+  const target = location.hash ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
+  if (target) target.scrollIntoView();
+  else window.scrollTo(0, 0);
+}
+
+function sameRoute(a: Route, b: Route) {
+  return a.view === "docs" ? b.view === "docs" && a.slug === b.slug : a.view === b.view;
+}
+
+async function followLink(event: MouseEvent) {
+  if (event.defaultPrevented || event.button !== 0) return;
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  const link = event.target instanceof Element ? event.target.closest("a") : null;
+  if (!link?.hasAttribute("href") || link.target || link.hasAttribute("download")) return;
+
+  const url = new URL(link.href);
+  const next = url.origin === location.origin ? matchRoute(url.pathname) : undefined;
+  if (!next) return;
+  const lang = link.dataset.docLang;
+  if (lang === "en" || lang === "ko") language = lang;
+  // In-page anchors keep the browser's own behavior.
+  if (url.hash && sameRoute(route, next)) return;
+
+  event.preventDefault();
+  if (url.href !== location.href) history.pushState(null, "", url);
+  route = next;
+  await tick();
+  document.getElementById("main-content")?.focus({ preventScroll: true });
+  scrollToHash();
+}
+
+onMount(() => {
+  // Render synchronously so the browser can restore the scroll position of the previous page.
+  const syncRoute = () => {
+    const next = matchRoute(location.pathname);
+    if (next && !sameRoute(route, next)) flushSync(() => (route = next));
+  };
+  document.addEventListener("click", followLink);
+  window.addEventListener("popstate", syncRoute);
+  // Content is rendered on the client, so the browser can't honor the initial hash by itself.
+  if (location.hash) scrollToHash();
+  return () => {
+    document.removeEventListener("click", followLink);
+    window.removeEventListener("popstate", syncRoute);
+  };
+});
+
+$effect(() => {
+  document.title = pageTitle;
+});
 
 onMount(() => {
   const syncSystem = (event: MediaQueryListEvent) => {
@@ -176,15 +240,17 @@ async function copyCode() {
 
 <header class="site-header" id="top">
   <div class="container header-inner">
-    <a class="brand" href="#top">
+    <a class="brand" href={home}>
       <span class="brand-mark">{@render mark()}</span>
       svelte-masonry
     </a>
     <span class="version">v0.1.0</span>
 
     <nav class="header-nav" aria-label={t.headerNav}>
+      <a href={base} aria-current={route.view === 'playground' ? 'page' : undefined}>{t.playground}</a>
+      <a href={`${base}docs/`} aria-current={route.view === 'docs' ? 'page' : undefined}>{t.docs}</a>
+      <a href={`${base}storybook/?globals=theme:${theme}`}>Storybook {@render icon('M7 17 17 7M7 7h10v10')}</a>
       <a href={github}>GitHub {@render icon('M7 17 17 7M7 7h10v10')}</a>
-      <a href={`./storybook/?globals=theme:${theme}`}>Storybook {@render icon('M7 17 17 7M7 7h10v10')}</a>
     </nav>
 
     <div class="preferences">
@@ -208,6 +274,9 @@ async function copyCode() {
 </header>
 
 <main class="container" id="main-content" tabindex="-1">
+  {#if route.view === 'docs'}
+    <Docs slug={route.slug} {language} {base} />
+  {:else}
   <section class="hero" aria-labelledby="hero-title">
     <div class="hero-content">
       <h1 id="hero-title">{t.heroLead}<br /><em>{t.heroAccent}</em></h1>
@@ -405,7 +474,7 @@ async function copyCode() {
     <div class="section-heading">
       <h2 id="api-title">{t.api}</h2>
       <p>{t.apiIntro}</p>
-      <code class="install">pnpm add svelte-masonry</code>
+      <code class="install">pnpm add @blueheart0/svelte-masonry</code>
     </div>
     {#each apiGroups as group, index}
       <div class="api-group">
@@ -429,11 +498,12 @@ async function copyCode() {
       </div>
     {/each}
   </section>
+  {/if}
 </main>
 
 <footer class="site-footer">
   <div class="container footer-inner">
-    <a class="brand" href="#top">{@render mark()} svelte-masonry</a>
+    <a class="brand" href={home}>{@render mark()} svelte-masonry</a>
     <span>{t.footer}</span>
     <a href={github}>GitHub {@render icon('M7 17 17 7M7 7h10v10')}</a>
   </div>

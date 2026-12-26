@@ -7,3 +7,5 @@ coverage
 storybook-static
 site-dist
 .DS_Store
+reports
+.stryker-tmp

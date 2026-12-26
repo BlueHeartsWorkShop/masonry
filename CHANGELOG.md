@@ -2,7 +2,7 @@
 
 [한국어](./CHANGELOG.ko.md)
 
-All notable changes to `svelte-masonry` are recorded here. The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
+All notable changes to `@blueheart0/svelte-masonry` are recorded here. The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
@@ -10,7 +10,8 @@ All notable changes to `svelte-masonry` are recorded here. The format follows [K
 
 ### Added
 
-- Initial clean-room release of `svelte-masonry`.
+- Initial clean-room release of `@blueheart0/svelte-masonry`.
+- BDD specs with `@amiceli/vitest-cucumber` and Stryker mutation testing of the core.
 - Framework-agnostic `MasonryEngine` and `computeMasonryOffsets` for one-pass vertical packing with CSS Grid and `margin-block-start`.
 - `ScrollPreserver` for anchor-based scroll compensation in the window or an element scroll container during JavaScript packing.
 - Native layout detection that prefers CSS Grid Lanes, then CSS Masonry, with a JavaScript fallback.
@@ -18,6 +19,8 @@ All notable changes to `svelte-masonry` are recorded here. The format follows [K
 - Svelte 5 `Masonry` with data and children snippets, and `MasonryImage` with aspect-ratio reservation, eager and lazy loading, and a skeleton that gives way to a fade-in image.
 - Standalone layout stylesheet with a named `masonry` container for `@container masonry` queries and logical properties for RTL.
 - Storybook 11 for interactive Svelte component examples and documentation.
+- English and Korean documentation pages on the GitHub Pages site, including comparison, theming, and Storybook guides.
+- `pnpm bench` for measuring `computeMasonryOffsets`.
 - Interactive GitHub Pages Playground with light, dark, Korean, and RTL screenshots in the documentation. Storybook is published alongside it.
 - Biome linting and formatting.
 - Package checks with strict `publint`, `attw`, and tarball validation, plus release checks for version and changelog consistency and publish readiness.
