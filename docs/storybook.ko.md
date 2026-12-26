@@ -2,7 +2,7 @@
 
 [English](./storybook.md) · [← README](../README.md)
 
-Storybook 11에서 `@blueheart0/svelte-masonry` 컴포넌트를 개별로 확인합니다. 배포본은 [blueheart0.github.io/svelte-masonry/storybook](https://blueheart0.github.io/svelte-masonry/storybook/)에 있습니다.
+Storybook 11에서 `@blueheartsworkshop/svelte-masonry` 컴포넌트를 개별로 확인합니다. 배포본은 [blueheartsworkshop.github.io/svelte-masonry/storybook](https://blueheartsworkshop.github.io/svelte-masonry/storybook/)에 있습니다.
 
 ![실시간 컨트롤이 포함된 Storybook 11 Masonry 쇼케이스](./images/storybook-showcases.png)
 

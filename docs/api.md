@@ -4,11 +4,11 @@
 
 ## Entry points
 
-| Import                                  | Exports and usage                                                                                                                      |
-| --------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| `@blueheart0/svelte-masonry`            | `Masonry`, `MasonryImage`, and all core exports. Importing `Masonry` brings in the layout stylesheet. The components require Svelte 5. |
-| `@blueheart0/svelte-masonry/core`       | Framework-independent engine, helpers, and TypeScript types. Import the stylesheet separately when using the bundled grid styles.      |
-| `@blueheart0/svelte-masonry/styles.css` | Grid layout, named query container, native layout rules, and sentinel styles. Image styles are scoped inside `MasonryImage`.           |
+| Import                                          | Exports and usage                                                                                                                      |
+| ----------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| `@blueheartsworkshop/svelte-masonry`            | `Masonry`, `MasonryImage`, and all core exports. Importing `Masonry` brings in the layout stylesheet. The components require Svelte 5. |
+| `@blueheartsworkshop/svelte-masonry/core`       | Framework-independent engine, helpers, and TypeScript types. Import the stylesheet separately when using the bundled grid styles.      |
+| `@blueheartsworkshop/svelte-masonry/styles.css` | Grid layout, named query container, native layout rules, and sentinel styles. Image styles are scoped inside `MasonryImage`.           |
 
 ## `<Masonry>`
 
@@ -132,7 +132,7 @@ controller.measure(key, height);
 const window = controller.compute(keys, options, viewportTop, viewportHeight);
 ```
 
-Pure, DOM-free windowing primitives exported from `@blueheart0/svelte-masonry/core`. `computeVirtualLayout` assigns each item to the shortest column with physical `left`/`top` coordinates (supporting `rtl`), and `sliceVirtualWindow` binary-searches each column in $O(C \log(N/C))$ to return only items intersecting `[viewportTop - overscan, viewportTop + viewportHeight + overscan]` sorted in source index order.
+Pure, DOM-free windowing primitives exported from `@blueheartsworkshop/svelte-masonry/core`. `computeVirtualLayout` assigns each item to the shortest column with physical `left`/`top` coordinates (supporting `rtl`), and `sliceVirtualWindow` binary-searches each column in $O(C \log(N/C))$ to return only items intersecting `[viewportTop - overscan, viewportTop + viewportHeight + overscan]` sorted in source index order.
 
 ### `ScrollPreserver`
 
@@ -160,13 +160,13 @@ Omission or `null` uses the global `window` when available. `capture` chooses an
 
 Available from both JavaScript entry points via type imports.
 
-| Type                     | Definition                                                                                                                                                                                                                         |
-| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `NativeMasonryMode`      | `'auto' \| 'force' \| 'off'`                                                                                                                                                                                                       |
-| `NativeMasonrySupport`   | `'grid-lanes' \| 'masonry' \| 'none'`                                                                                                                                                                                              |
-| `ScrollPreserveStrategy` | `'anchor' \| 'none'`                                                                                                                                                                                                               |
-| `MasonryLayoutMetrics`   | `{ columnCount: number; itemCount: number; mode: 'native' \| 'js' }`                                                                                                                                                               |
-| `Snapshot`               | `{ anchor: HTMLElement \| null; beforeTop: number; scrollTop: number }`. The scroll snapshot is exported as `Snapshot`. Use `import type { Snapshot as ScrollSnapshot } from '@blueheart0/svelte-masonry/core'` for a local alias. |
+| Type                     | Definition                                                                                                                                                                                                                                 |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `NativeMasonryMode`      | `'auto' \| 'force' \| 'off'`                                                                                                                                                                                                               |
+| `NativeMasonrySupport`   | `'grid-lanes' \| 'masonry' \| 'none'`                                                                                                                                                                                                      |
+| `ScrollPreserveStrategy` | `'anchor' \| 'none'`                                                                                                                                                                                                                       |
+| `MasonryLayoutMetrics`   | `{ columnCount: number; itemCount: number; mode: 'native' \| 'js' }`                                                                                                                                                                       |
+| `Snapshot`               | `{ anchor: HTMLElement \| null; beforeTop: number; scrollTop: number }`. The scroll snapshot is exported as `Snapshot`. Use `import type { Snapshot as ScrollSnapshot } from '@blueheartsworkshop/svelte-masonry/core'` for a local alias. |
 
 ### `MasonryOptions`
 

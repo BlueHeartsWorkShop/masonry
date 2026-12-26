@@ -2,7 +2,7 @@
 
 [English](./theming.md) · [← README](../README.md)
 
-`@blueheart0/svelte-masonry`는 레이아웃과 이미지 로딩 스타일만 제공합니다. 카드 색상, 타이포그래피, 테마는 앱에서 정합니다.
+`@blueheartsworkshop/svelte-masonry`는 레이아웃과 이미지 로딩 스타일만 제공합니다. 카드 색상, 타이포그래피, 테마는 앱에서 정합니다.
 
 ## 사용자 정의 속성
 

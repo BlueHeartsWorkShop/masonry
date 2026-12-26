@@ -1,6 +1,6 @@
 # svelte-masonry
 
-[![CI](https://github.com/blueheart0/svelte-masonry/actions/workflows/ci.yml/badge.svg)](https://github.com/blueheart0/svelte-masonry/actions/workflows/ci.yml)
+[![CI](https://github.com/BlueHeartsWorkShop/svelte-masonry/actions/workflows/ci.yml/badge.svg)](https://github.com/BlueHeartsWorkShop/svelte-masonry/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](./LICENSE)
 ![Svelte 5](https://img.shields.io/badge/Svelte-5-FF3E00)
 ![Zero Runtime Deps](https://img.shields.io/badge/runtime%20dependencies-0-0d9488)
@@ -15,7 +15,7 @@ Responsive masonry for Svelte 5, with scroll preservation and a framework-agnost
   <img src="./docs/images/playground-light.png" alt="Interactive masonry playground with layout controls and a card grid">
 </picture>
 
-[Interactive Playground](https://blueheart0.github.io/svelte-masonry/) · [Storybook 11](https://blueheart0.github.io/svelte-masonry/storybook/)
+[Interactive Playground](https://blueheartsworkshop.github.io/svelte-masonry/) · [Storybook 11](https://blueheartsworkshop.github.io/svelte-masonry/storybook/)
 
 - **One-pass packing.** CSS Grid places cards in DOM order. The JavaScript fallback closes vertical gaps with `margin-block-start` and supports RTL through logical CSS properties.
 - **Scroll preservation.** During JavaScript packing, the engine compensates for a visible anchor card's movement in the window or an element scroll container.
@@ -31,16 +31,16 @@ Responsive masonry for Svelte 5, with scroll preservation and a framework-agnost
 
 ## Entry points
 
-| Import path                             | Exports                                                                                                      |
-| --------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| `@blueheart0/svelte-masonry`            | `Masonry`, `MasonryImage`, and all core exports. `Masonry` imports the layout CSS.                           |
-| `@blueheart0/svelte-masonry/core`       | Framework-agnostic engine, native detection, scroll preservation, lazy image observer, and TypeScript types. |
-| `@blueheart0/svelte-masonry/styles.css` | Standalone layout stylesheet for the core or explicit CSS imports.                                           |
+| Import path                                     | Exports                                                                                                      |
+| ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| `@blueheartsworkshop/svelte-masonry`            | `Masonry`, `MasonryImage`, and all core exports. `Masonry` imports the layout CSS.                           |
+| `@blueheartsworkshop/svelte-masonry/core`       | Framework-agnostic engine, native detection, scroll preservation, lazy image observer, and TypeScript types. |
+| `@blueheartsworkshop/svelte-masonry/styles.css` | Standalone layout stylesheet for the core or explicit CSS imports.                                           |
 
 ## Quick start
 
 ```sh
-pnpm add @blueheart0/svelte-masonry
+pnpm add @blueheartsworkshop/svelte-masonry
 ```
 
 ### Data-driven rendering
@@ -49,7 +49,7 @@ Pass `items` and an `item` snippet. Each item gets a grid cell wrapper. Use a st
 
 ```svelte
 <script lang="ts">
-  import { Masonry } from '@blueheart0/svelte-masonry';
+  import { Masonry } from '@blueheartsworkshop/svelte-masonry';
 
   const cards = [
     { id: 'ridge', title: 'Ridge trail', description: 'An exposed route along the ridge.' },
@@ -73,7 +73,7 @@ Markup inside `Masonry` becomes its implicit `children` snippet. Each direct HTM
 
 ```svelte
 <script>
-  import { Masonry } from '@blueheart0/svelte-masonry';
+  import { Masonry } from '@blueheartsworkshop/svelte-masonry';
 </script>
 
 <Masonry columns={2} gap="0.75rem">
@@ -88,7 +88,7 @@ For an image expected to be the Largest Contentful Paint (LCP) element, set `eag
 
 ```svelte
 <script>
-  import { Masonry, MasonryImage } from '@blueheart0/svelte-masonry';
+  import { Masonry, MasonryImage } from '@blueheartsworkshop/svelte-masonry';
 </script>
 
 <Masonry minColumnWidth="14rem">
@@ -123,8 +123,8 @@ With a bundler that supports CSS imports, load the stylesheet and attach the eng
 ```
 
 ```js
-import { createMasonry } from "@blueheart0/svelte-masonry/core";
-import "@blueheart0/svelte-masonry/styles.css";
+import { createMasonry } from "@blueheartsworkshop/svelte-masonry/core";
+import "@blueheartsworkshop/svelte-masonry/styles.css";
 
 const engine = createMasonry(document.getElementById("gallery"), {
   onLayout: ({ columnCount, mode }) => console.log(columnCount, mode),

@@ -1,6 +1,6 @@
 <script lang="ts">
-import { Masonry, MasonryImage } from "@blueheart0/svelte-masonry";
-import type { MasonryLayoutMetrics } from "@blueheart0/svelte-masonry/core";
+import { Masonry, MasonryImage } from "@blueheartsworkshop/svelte-masonry";
+import type { MasonryLayoutMetrics } from "@blueheartsworkshop/svelte-masonry/core";
 import { flushSync, onMount, tick } from "svelte";
 import Docs from "./Docs.svelte";
 import { docs } from "./docs";
@@ -12,7 +12,7 @@ import { base, matchRoute, type Route } from "./router";
 
 type Theme = "light" | "system" | "dark";
 
-const github = "https://github.com/blueheart0/svelte-masonry";
+const github = "https://github.com/BlueHeartsWorkShop/svelte-masonry";
 const themeQuery = matchMedia("(prefers-color-scheme: dark)");
 const initialCount = 12;
 const apiGroups = [
@@ -46,7 +46,7 @@ const apiGroups = [
     ],
   },
   {
-    name: "@blueheart0/svelte-masonry/core",
+    name: "@blueheartsworkshop/svelte-masonry/core",
     rows: [
       ["createMasonry(element, options?)", null],
       ["computeMasonryOffsets(heights, colCount, rowGap)", null],
@@ -512,7 +512,7 @@ async function copyCode() {
     <div class="section-heading">
       <h2 id="api-title">{t.api}</h2>
       <p>{t.apiIntro}</p>
-      <code class="install">pnpm add @blueheart0/svelte-masonry</code>
+      <code class="install">pnpm add @blueheartsworkshop/svelte-masonry</code>
     </div>
     {#each apiGroups as group, index}
       <div class="api-group">

@@ -2,7 +2,7 @@
 
 [한국어](./CHANGELOG.ko.md)
 
-All notable changes to `@blueheart0/svelte-masonry` are recorded here. The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
+All notable changes to `@blueheartsworkshop/svelte-masonry` are recorded here. The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
@@ -10,7 +10,7 @@ All notable changes to `@blueheart0/svelte-masonry` are recorded here. The forma
 
 ### Added
 
-- Initial clean-room release of `@blueheart0/svelte-masonry`.
+- Initial clean-room release of `@blueheartsworkshop/svelte-masonry`.
 - BDD specs with `@amiceli/vitest-cucumber` and Stryker mutation testing of the core.
 - Framework-agnostic `MasonryEngine` and `computeMasonryOffsets` for one-pass vertical packing with CSS Grid and `margin-block-start`.
 - `ScrollPreserver` for anchor-based scroll compensation in the window or an element scroll container during JavaScript packing.
@@ -27,5 +27,5 @@ All notable changes to `@blueheart0/svelte-masonry` are recorded here. The forma
 - Vitest unit and SSR tests with v8 coverage reports.
 - Playwright end-to-end tests in Chromium, including automated WCAG 2.1 A and AA checks with `@axe-core/playwright` for the demo in LTR and RTL.
 
-[Unreleased]: https://github.com/blueheart0/svelte-masonry/compare/v0.1.0...HEAD
-[0.1.0]: https://github.com/blueheart0/svelte-masonry/releases/tag/v0.1.0
+[Unreleased]: https://github.com/BlueHeartsWorkShop/svelte-masonry/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/BlueHeartsWorkShop/svelte-masonry/releases/tag/v0.1.0

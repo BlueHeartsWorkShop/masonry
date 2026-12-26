@@ -1,6 +1,6 @@
 # svelte-masonry
 
-[![CI](https://github.com/blueheart0/svelte-masonry/actions/workflows/ci.yml/badge.svg)](https://github.com/blueheart0/svelte-masonry/actions/workflows/ci.yml)
+[![CI](https://github.com/BlueHeartsWorkShop/svelte-masonry/actions/workflows/ci.yml/badge.svg)](https://github.com/BlueHeartsWorkShop/svelte-masonry/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](./LICENSE)
 ![Svelte 5](https://img.shields.io/badge/Svelte-5-FF3E00)
 ![Zero Runtime Deps](https://img.shields.io/badge/runtime%20dependencies-0-0d9488)
@@ -15,7 +15,7 @@
   <img src="./docs/images/playground-ko-light.png" alt="레이아웃 설정과 카드 그리드를 보여 주는 한국어 Playground">
 </picture>
 
-[인터랙티브 Playground](https://blueheart0.github.io/svelte-masonry/) · [Storybook 11](https://blueheart0.github.io/svelte-masonry/storybook/)
+[인터랙티브 Playground](https://blueheartsworkshop.github.io/svelte-masonry/) · [Storybook 11](https://blueheartsworkshop.github.io/svelte-masonry/storybook/)
 
 - **1패스 배치.** CSS Grid가 DOM 순서대로 카드를 배치합니다. JavaScript 폴백은 `margin-block-start`로 세로 빈 공간을 줄이며, 논리 속성을 사용해 RTL을 지원합니다.
 - **스크롤 위치 보존.** JavaScript 배치 중 화면에 보이는 기준 카드의 이동량만큼 창 또는 요소 스크롤 컨테이너의 위치를 보정합니다.
@@ -31,16 +31,16 @@
 
 ## 진입점
 
-| 가져오기 경로                           | 내보내는 항목                                                                                      |
-| --------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| `@blueheart0/svelte-masonry`            | `Masonry`, `MasonryImage`, 모든 코어 API와 타입. `Masonry`는 레이아웃 CSS를 가져옵니다.            |
-| `@blueheart0/svelte-masonry/core`       | 프레임워크 독립형 엔진, 네이티브 지원 감지, 스크롤 위치 보존, 지연 이미지 관찰자, TypeScript 타입. |
-| `@blueheart0/svelte-masonry/styles.css` | 코어와 함께 쓰거나 명시적으로 가져올 수 있는 독립 레이아웃 스타일시트.                             |
+| 가져오기 경로                                   | 내보내는 항목                                                                                      |
+| ----------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| `@blueheartsworkshop/svelte-masonry`            | `Masonry`, `MasonryImage`, 모든 코어 API와 타입. `Masonry`는 레이아웃 CSS를 가져옵니다.            |
+| `@blueheartsworkshop/svelte-masonry/core`       | 프레임워크 독립형 엔진, 네이티브 지원 감지, 스크롤 위치 보존, 지연 이미지 관찰자, TypeScript 타입. |
+| `@blueheartsworkshop/svelte-masonry/styles.css` | 코어와 함께 쓰거나 명시적으로 가져올 수 있는 독립 레이아웃 스타일시트.                             |
 
 ## 빠른 시작
 
 ```sh
-pnpm add @blueheart0/svelte-masonry
+pnpm add @blueheartsworkshop/svelte-masonry
 ```
 
 ### 데이터 기반 렌더링
@@ -49,7 +49,7 @@ pnpm add @blueheart0/svelte-masonry
 
 ```svelte
 <script lang="ts">
-  import { Masonry } from '@blueheart0/svelte-masonry';
+  import { Masonry } from '@blueheartsworkshop/svelte-masonry';
 
   const cards = [
     { id: 'ridge', title: '능선길', description: '탁 트인 능선을 따라 걷는 코스입니다.' },
@@ -73,7 +73,7 @@ pnpm add @blueheart0/svelte-masonry
 
 ```svelte
 <script>
-  import { Masonry } from '@blueheart0/svelte-masonry';
+  import { Masonry } from '@blueheartsworkshop/svelte-masonry';
 </script>
 
 <Masonry columns={2} gap="0.75rem">
@@ -88,7 +88,7 @@ LCP(Largest Contentful Paint) 요소가 될 이미지에는 `eager`와 `fetchpri
 
 ```svelte
 <script>
-  import { Masonry, MasonryImage } from '@blueheart0/svelte-masonry';
+  import { Masonry, MasonryImage } from '@blueheartsworkshop/svelte-masonry';
 </script>
 
 <Masonry minColumnWidth="14rem">
@@ -123,8 +123,8 @@ CSS 가져오기를 지원하는 번들러에서 스타일시트를 불러오고
 ```
 
 ```js
-import { createMasonry } from "@blueheart0/svelte-masonry/core";
-import "@blueheart0/svelte-masonry/styles.css";
+import { createMasonry } from "@blueheartsworkshop/svelte-masonry/core";
+import "@blueheartsworkshop/svelte-masonry/styles.css";
 
 const engine = createMasonry(document.getElementById("gallery"), {
   onLayout: ({ columnCount, mode }) => console.log(columnCount, mode),

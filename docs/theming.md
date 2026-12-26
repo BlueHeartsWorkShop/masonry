@@ -2,7 +2,7 @@
 
 [한국어](./theming.ko.md) · [← README](../README.md)
 
-`@blueheart0/svelte-masonry` styles layout and image loading only. Card colors, typography, and themes belong to your app.
+`@blueheartsworkshop/svelte-masonry` styles layout and image loading only. Card colors, typography, and themes belong to your app.
 
 ## Custom properties
 

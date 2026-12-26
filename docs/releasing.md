@@ -2,7 +2,7 @@
 
 [한국어](./releasing.ko.md) · [← README](../README.md)
 
-This procedure publishes the single `@blueheart0/svelte-masonry` package and creates the corresponding GitHub release with the [Release workflow](../.github/workflows/release.yml).
+This procedure publishes the single `@blueheartsworkshop/svelte-masonry` package and creates the corresponding GitHub release with the [Release workflow](../.github/workflows/release.yml).
 
 ## Prepare the version
 
@@ -54,11 +54,11 @@ pnpm lint && pnpm check:release && pnpm build && pnpm typecheck && pnpm test:cov
 
 The package exports these targets:
 
-| Package export                          | Build targets                                                             |
-| --------------------------------------- | ------------------------------------------------------------------------- |
-| `@blueheart0/svelte-masonry`            | `dist/index.d.ts` for `types`, `dist/index.js` for `svelte` and `default` |
-| `@blueheart0/svelte-masonry/core`       | `dist/core/index.d.ts` for `types`, `dist/core/index.js` for `default`    |
-| `@blueheart0/svelte-masonry/styles.css` | `dist/styles/masonry.css`                                                 |
+| Package export                                  | Build targets                                                             |
+| ----------------------------------------------- | ------------------------------------------------------------------------- |
+| `@blueheartsworkshop/svelte-masonry`            | `dist/index.d.ts` for `types`, `dist/index.js` for `svelte` and `default` |
+| `@blueheartsworkshop/svelte-masonry/core`       | `dist/core/index.d.ts` for `types`, `dist/core/index.js` for `default`    |
+| `@blueheartsworkshop/svelte-masonry/styles.css` | `dist/styles/masonry.css`                                                 |
 
 ## Workflows
 
@@ -86,7 +86,7 @@ The Release workflow is started manually and runs only on `main`, on Node 24, in
 4. Verify the version on the registry:
 
    ```sh
-   npm view "@blueheart0/svelte-masonry@X.Y.Z" version
+   npm view "@blueheartsworkshop/svelte-masonry@X.Y.Z" version
    ```
 
 With `publish=true`, the workflow:

@@ -2,7 +2,7 @@
 
 [한국어](./comparison.ko.md) · [← README](../README.md)
 
-There are several ways to lay out cards of different heights. This page compares `@blueheart0/svelte-masonry` with the common alternatives.
+There are several ways to lay out cards of different heights. This page compares `@blueheartsworkshop/svelte-masonry` with the common alternatives.
 
 ## At a glance
 

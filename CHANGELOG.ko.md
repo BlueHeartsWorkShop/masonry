@@ -2,7 +2,7 @@
 
 [English](./CHANGELOG.md)
 
-`@blueheart0/svelte-masonry`의 주요 변경 사항을 이 문서에 기록합니다. 형식은 [Keep a Changelog 1.1.0](https://keepachangelog.com/ko/1.1.0/)을 따르며, 버전은 [유의적 버전](https://semver.org/lang/ko/)으로 관리합니다.
+`@blueheartsworkshop/svelte-masonry`의 주요 변경 사항을 이 문서에 기록합니다. 형식은 [Keep a Changelog 1.1.0](https://keepachangelog.com/ko/1.1.0/)을 따르며, 버전은 [유의적 버전](https://semver.org/lang/ko/)으로 관리합니다.
 
 ## [Unreleased]
 
@@ -10,7 +10,7 @@
 
 ### 추가
 
-- `@blueheart0/svelte-masonry`의 첫 클린룸 구현 릴리스.
+- `@blueheartsworkshop/svelte-masonry`의 첫 클린룸 구현 릴리스.
 - `@amiceli/vitest-cucumber` BDD 명세와 코어 대상 Stryker 뮤테이션 테스트.
 - CSS Grid와 `margin-block-start`로 한 번에 세로 배치를 계산하는 프레임워크 독립형 `MasonryEngine`과 `computeMasonryOffsets`.
 - JavaScript 배치 중 창 또는 요소 스크롤 컨테이너에서 기준 카드를 고정하는 `ScrollPreserver`.
@@ -27,5 +27,5 @@
 - v8 커버리지 보고서를 포함한 Vitest 단위·SSR 테스트.
 - Playwright Chromium E2E 테스트와 `@axe-core/playwright`를 사용한 데모 LTR·RTL 모드의 WCAG 2.1 A 및 AA 자동 검사.
 
-[Unreleased]: https://github.com/blueheart0/svelte-masonry/compare/v0.1.0...HEAD
-[0.1.0]: https://github.com/blueheart0/svelte-masonry/releases/tag/v0.1.0
+[Unreleased]: https://github.com/BlueHeartsWorkShop/svelte-masonry/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/BlueHeartsWorkShop/svelte-masonry/releases/tag/v0.1.0

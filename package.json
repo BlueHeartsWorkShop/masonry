@@ -1,5 +1,5 @@
 {
-  "name": "@blueheart0/svelte-masonry",
+  "name": "@blueheartsworkshop/svelte-masonry",
   "version": "0.1.0",
   "description": "Responsive masonry for Svelte 5 with scroll preservation, native CSS enhancement, and a framework-agnostic core.",
   "keywords": [
@@ -18,13 +18,13 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/blueheart0/svelte-masonry.git"
+    "url": "git+https://github.com/BlueHeartsWorkShop/svelte-masonry.git"
   },
-  "homepage": "https://github.com/blueheart0/svelte-masonry#readme",
+  "homepage": "https://github.com/BlueHeartsWorkShop/svelte-masonry#readme",
   "bugs": {
-    "url": "https://github.com/blueheart0/svelte-masonry/issues"
+    "url": "https://github.com/BlueHeartsWorkShop/svelte-masonry/issues"
   },
-  "author": "blueheart0 (https://github.com/blueheart0)",
+  "author": "BlueHeartsWorkShop (https://github.com/BlueHeartsWorkShop)",
   "publishConfig": {
     "access": "public"
   },

@@ -34,7 +34,7 @@ Make an above-the-fold hero card eager when its image is likely to be the Larges
 
 ```svelte
 <script>
-  import { MasonryImage } from '@blueheart0/svelte-masonry';
+  import { MasonryImage } from '@blueheartsworkshop/svelte-masonry';
 </script>
 
 <MasonryImage

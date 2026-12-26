@@ -13,15 +13,15 @@ const config: StorybookConfig = {
       resolve: {
         alias: [
           {
-            find: /^@blueheart0\/svelte-masonry$/,
+            find: /^@blueheartsworkshop\/svelte-masonry$/,
             replacement: fileURLToPath(new URL("../src/lib/index.ts", import.meta.url)),
           },
           {
-            find: /^@blueheart0\/svelte-masonry\/core$/,
+            find: /^@blueheartsworkshop\/svelte-masonry\/core$/,
             replacement: fileURLToPath(new URL("../src/lib/core/index.ts", import.meta.url)),
           },
           {
-            find: /^@blueheart0\/svelte-masonry\/styles\.css$/,
+            find: /^@blueheartsworkshop\/svelte-masonry\/styles\.css$/,
             replacement: fileURLToPath(new URL("../src/lib/styles/masonry.css", import.meta.url)),
           },
         ],

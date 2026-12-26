@@ -2,7 +2,7 @@
 
 [English](./comparison.md) · [← README](../README.md)
 
-높이가 다른 카드를 배치하는 방법은 여러 가지입니다. 이 문서는 `@blueheart0/svelte-masonry`를 흔히 쓰는 대안과 비교합니다.
+높이가 다른 카드를 배치하는 방법은 여러 가지입니다. 이 문서는 `@blueheartsworkshop/svelte-masonry`를 흔히 쓰는 대안과 비교합니다.
 
 ## 한눈에 보기
 

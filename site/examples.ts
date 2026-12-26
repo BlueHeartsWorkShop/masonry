@@ -41,7 +41,7 @@ export function buildExamples({ columns, minColumnWidth, gap, dir, native, prese
 
   return [
     `<script lang="ts">
-  import { Masonry } from '@blueheart0/svelte-masonry';
+  import { Masonry } from '@blueheartsworkshop/svelte-masonry';
 
   const cards = [
     { id: 1, title: 'Dunes', height: 160 },
@@ -62,7 +62,7 @@ ${props}
   {/snippet}
 </Masonry>`,
     `<script lang="ts">
-  import { Masonry, MasonryImage } from '@blueheart0/svelte-masonry';
+  import { Masonry, MasonryImage } from '@blueheartsworkshop/svelte-masonry';
 
   let { photos }: {
     photos: {
@@ -102,8 +102,8 @@ ${props}
 </div>
 
 <script type="module">
-  import { createMasonry } from '@blueheart0/svelte-masonry/core';
-  import '@blueheart0/svelte-masonry/styles.css';
+  import { createMasonry } from '@blueheartsworkshop/svelte-masonry/core';
+  import '@blueheartsworkshop/svelte-masonry/styles.css';
 
   const engine = createMasonry(document.querySelector('#gallery'), {
     native: '${native}',

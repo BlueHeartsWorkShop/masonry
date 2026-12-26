@@ -1,6 +1,6 @@
 # AGENTS.md
 
-`blueheart0/svelte-masonry` 저장소에서 작업하는 AI 에이전트를 위한 프로젝트 안내서입니다.
+`BlueHeartsWorkShop/svelte-masonry` 저장소에서 작업하는 AI 에이전트를 위한 프로젝트 안내서입니다.
 
 ## 프로젝트 개요
 
@@ -13,14 +13,14 @@
 ### 라이브러리
 
 - `src/lib/index.ts` — Svelte 컴포넌트와 코어 API를 공개하는 패키지 진입점입니다.
-- `src/lib/core/` — 1패스 배치 엔진, 네이티브 지원 감지, 스크롤 앵커 보정, 지연 이미지 관찰자와 공개 타입입니다. `@blueheart0/svelte-masonry/core`에서 내보냅니다.
+- `src/lib/core/` — 1패스 배치 엔진, 네이티브 지원 감지, 스크롤 앵커 보정, 지연 이미지 관찰자와 공개 타입입니다. `@blueheartsworkshop/svelte-masonry/core`에서 내보냅니다.
 - `src/lib/components/` — Svelte 5 Runes와 Snippets 기반의 `Masonry`, `MasonryImage`입니다.
-- `src/lib/styles/masonry.css` — 그리드, 컨테이너 쿼리, 네이티브 레이아웃 전환을 위한 스타일입니다. `@blueheart0/svelte-masonry/styles.css`에서 내보냅니다.
+- `src/lib/styles/masonry.css` — 그리드, 컨테이너 쿼리, 네이티브 레이아웃 전환을 위한 스타일입니다. `@blueheartsworkshop/svelte-masonry/styles.css`에서 내보냅니다.
 
 ### 데모, Playground, Storybook
 
 - `demo/`, `index.html` — `pnpm dev`로 실행하는 Vite 데모입니다. E2E 테스트의 대상이기도 합니다.
-- `site/` — GitHub Pages [인터랙티브 Playground](https://blueheart0.github.io/svelte-masonry/)입니다. 패키지 import를 `src/lib`로 alias하며 `site-dist/`에 빌드합니다. `site/App.svelte`에는 버전 배지가 있습니다.
+- `site/` — GitHub Pages [인터랙티브 Playground](https://blueheartsworkshop.github.io/svelte-masonry/)입니다. 패키지 import를 `src/lib`로 alias하며 `site-dist/`에 빌드합니다. `site/App.svelte`에는 버전 배지가 있습니다.
 - `stories/`, `.storybook/` — Storybook 11 스토리, MDX 소개 문서, 설정과 테마입니다. 배포본은 Playground 하위의 `/storybook/`입니다. `.storybook/storybook.lock`은 Storybook CLI만 쓰는 파일이므로 직접 수정하지 않습니다.
 
 ### 도구와 설정
