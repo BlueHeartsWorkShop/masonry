@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="@blueheartsworkshop/masonry, responsive multi-framework masonry layout">
+  <rect width="1200" height="630" fill="#f8fafc"/>
+  <rect width="1200" height="10" fill="#ad391f"/>
+
+  <!-- Masonry card motif -->
+  <g transform="translate(820 58)">
+    <g fill="#ffffff" stroke="#e2e8f0" stroke-width="2">
+      <rect x="0" y="0" width="92" height="150" rx="14"/>
+      <rect x="108" y="0" width="92" height="94" rx="14"/>
+      <rect x="216" y="0" width="92" height="124" rx="14"/>
+      <rect x="0" y="166" width="92" height="96" rx="14"/>
+      <rect x="216" y="140" width="92" height="88" rx="14"/>
+    </g>
+    <rect x="108" y="110" width="92" height="132" rx="14" fill="#ad391f"/>
+    <rect x="0" y="278" width="92" height="70" rx="14" fill="#f3d5cd"/>
+    <rect x="108" y="258" width="92" height="90" rx="14" fill="#e2e8f0"/>
+    <rect x="216" y="244" width="92" height="104" rx="14" fill="#334155"/>
+  </g>
+
+  <g font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+    <g transform="translate(72 70)">
+      <rect width="56" height="56" rx="14" fill="#ad391f"/>
+      <path transform="translate(4 4) scale(2)" fill="#ffffff" d="M3 3h8v12H3zm10 0h8v7h-8zM3 17h8v4H3zm10-5h8v9h-8z"/>
+      <text x="74" y="37" font-size="28" font-weight="600" fill="#475569">@blueheartsworkshop</text>
+    </g>
+    <text x="68" y="236" font-size="104" font-weight="800" letter-spacing="-3" fill="#0f172a">/masonry</text>
+    <text x="72" y="300" font-size="33" font-weight="600" fill="#ad391f">Responsive Multi-Framework Masonry Layout</text>
+    <rect x="72" y="338" width="72" height="5" rx="2.5" fill="#ad391f"/>
+
+    <rect x="72" y="434" width="1056" height="62" rx="31" fill="#0f172a"/>
+    <text x="600" y="474" text-anchor="middle" font-size="26" font-weight="600" fill="#f8fafc">React 18/19 · Vue 3 · Svelte 5 · Web Components · Vanilla JS</text>
+    <rect x="72" y="514" width="1056" height="62" rx="31" fill="#ffffff" stroke="#ad391f" stroke-width="2"/>
+    <text x="600" y="553" text-anchor="middle" font-size="23" font-weight="600" fill="#334155">Scroll Preservation · CSS Grid Lanes · DOM Virtualization · 0 Runtime Deps</text>
+  </g>
+</svg>

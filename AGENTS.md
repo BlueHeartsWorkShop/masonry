@@ -62,7 +62,7 @@
 | `troubleshooting`                  | 모드 선택, 장애 대응, 접근성, CSP, 마이그레이션 | 컴포넌트와 코어 전반                                         |
 | `releasing`                        | 릴리스 절차                                     | `scripts/check-release.mjs`, `release.yml`                   |
 
-문서를 추가하거나 이름을 바꾸면 `site/docs.ts`의 `docs`, `scripts/prerender-site.mjs`의 `slugs`(필요 시 `pageDescriptions`), `README.md`와 `README.ko.md`의 문서 링크, 이 표를 함께 갱신합니다.
+문서를 추가하거나 이름을 바꾸면 `site/docs.ts`의 `docs`, `scripts/prerender-site.mjs`의 `slugs`, `site/public/llms.txt`, (필요 시) `site/seo-data.js`의 `pageDescriptions`, `README.md`와 `README.ko.md`의 문서 링크, 이 표를 함께 갱신합니다.
 
 ## 스크립트
 

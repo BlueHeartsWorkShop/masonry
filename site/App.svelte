@@ -9,6 +9,7 @@ import { gallery, makeItems } from "./gallery";
 import type { Language } from "./i18n";
 import { messages } from "./i18n";
 import { base, matchRoute, type Route } from "./router";
+import { syncSeo } from "./seo";
 
 type Theme = "light" | "system" | "dark";
 
@@ -84,12 +85,6 @@ const theme = $derived(themeChoice === "system" ? (systemDark ? "dark" : "light"
 
 let route = $state.raw<Route>(matchRoute(location.pathname) ?? { view: "playground" });
 const home = $derived(route.view === "playground" ? "#top" : base);
-const pageTitle = $derived.by(() => {
-  if (route.view === "playground") return "masonry · Docs & Playground";
-  const { slug } = route;
-  const doc = docs.find((entry) => entry.slug === slug);
-  return `${language === "ko" ? doc?.koTitle : doc?.enTitle} · masonry`;
-});
 
 let settings = $state({ ...defaults });
 let items = $state(makeItems(0, initialCount));
@@ -153,7 +148,13 @@ onMount(() => {
 });
 
 $effect(() => {
-  document.title = pageTitle;
+  let docTitle: string | undefined;
+  if (route.view === "docs") {
+    const { slug } = route;
+    const doc = docs.find((entry) => entry.slug === slug);
+    docTitle = language === "ko" ? doc?.koTitle : doc?.enTitle;
+  }
+  syncSeo(route, language, docTitle);
 });
 
 onMount(() => {
@@ -165,7 +166,6 @@ onMount(() => {
 });
 
 $effect(() => {
-  document.documentElement.lang = language;
   savePreference("language", language);
 });
 

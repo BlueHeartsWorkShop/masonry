@@ -1,0 +1,150 @@
+# @blueheartsworkshop/masonry
+
+> Responsive multi-framework masonry layout for React 18/19, Vue 3, Svelte 5, Web Components, and Vanilla JS. Version 0.1.0, MIT license, ESM only, zero runtime dependencies.
+
+Features:
+
+- One-pass packing on CSS Grid that keeps DOM order, with RTL support through logical CSS properties.
+- Scroll preservation: a visible anchor card stays in place while the JavaScript fallback repacks.
+- Progressive enhancement: `native="auto"` prefers CSS Grid Lanes, then CSS Masonry, then JavaScript. `native="off"` forces JavaScript.
+- DOM virtualization (`virtual`, `overscan`, `estimatedItemHeight`) or `content-visibility` (`contentVisibility`, `intrinsicSize`) for large feeds.
+- Lazy images with reserved aspect ratio and skeleton placeholders.
+- Container queries (`@container masonry`), SSR-safe imports, TypeScript types.
+
+Framework packages declare only their host framework as a peer dependency. The core and Web Components packages have no external dependencies.
+
+## Documentation
+
+- [API reference](https://blueheartsworkshop.github.io/masonry/docs/api/): props, events, custom elements, CSS variables, core API, and types
+- [Layout and scroll behavior](https://blueheartsworkshop.github.io/masonry/docs/behavior/): packing pipeline, scroll preservation, virtualization, observers
+- [Comparison](https://blueheartsworkshop.github.io/masonry/docs/comparison/): other masonry approaches
+- [Customization](https://blueheartsworkshop.github.io/masonry/docs/customizing/): column setup and scroll container recipes
+- [Theming](https://blueheartsworkshop.github.io/masonry/docs/theming/): CSS variables, classes, data attributes, specificity
+- [Performance](https://blueheartsworkshop.github.io/masonry/docs/performance/): rendering performance
+- [Storybook](https://blueheartsworkshop.github.io/masonry/docs/storybook/): the Storybook catalog
+- [Troubleshooting](https://blueheartsworkshop.github.io/masonry/docs/troubleshooting/): mode selection, failures, accessibility, CSP, migration
+- [Releasing](https://blueheartsworkshop.github.io/masonry/docs/releasing/): release procedure
+
+## Links
+
+- [Interactive Playground](https://blueheartsworkshop.github.io/masonry/)
+- [Storybook 11](https://blueheartsworkshop.github.io/masonry/storybook/)
+- [GitHub repository](https://github.com/BlueHeartsWorkShop/masonry)
+
+## Packages
+
+| npm package | Target | Install | Entry points |
+| --- | --- | --- | --- |
+| [@blueheartsworkshop/masonry](https://www.npmjs.com/package/@blueheartsworkshop/masonry) | Core / Vanilla JS | `pnpm add @blueheartsworkshop/masonry` | `.`, `./styles.css` |
+| [@blueheartsworkshop/masonry-react](https://www.npmjs.com/package/@blueheartsworkshop/masonry-react) | React 18/19 | `pnpm add @blueheartsworkshop/masonry-react` | `.`, `./styles.css` |
+| [@blueheartsworkshop/masonry-vue](https://www.npmjs.com/package/@blueheartsworkshop/masonry-vue) | Vue 3.5+ | `pnpm add @blueheartsworkshop/masonry-vue` | `.`, `./styles.css` |
+| [@blueheartsworkshop/masonry-svelte](https://www.npmjs.com/package/@blueheartsworkshop/masonry-svelte) | Svelte 5 | `pnpm add @blueheartsworkshop/masonry-svelte` | `.`, `./styles.css` |
+| [@blueheartsworkshop/masonry-wc](https://www.npmjs.com/package/@blueheartsworkshop/masonry-wc) | Web Components | `pnpm add @blueheartsworkshop/masonry-wc` | `.`, `./styles.css` |
+
+Every framework package also re-exports all core exports.
+
+## Key APIs
+
+- `Masonry` (React, Vue, Svelte): `columns`, `minColumnWidth`, `gap`, `rowGap`, `columnGap`, `native`, `preserveScroll`, `scrollContainer`, `virtual`, `overscan`, `estimatedItemHeight`, `contentVisibility`, `intrinsicSize`, `loading`, `hasMore`. Reach-end: React `onReachEnd`, Vue `@reachend`, Svelte `onreachend`. Method: `relayout()`.
+- `MasonryImage`: `src`, `alt` (required), `width`, `height`, `aspectRatio`, `eager`, `rootMargin`, `sizes`.
+- `<bh-masonry>`: attributes such as `columns`, `min-column-width`, `gap`, `native`, `virtual`; properties `items`, `keyFn`, `renderItem`, `scrollContainer`; events `masonry-layout`, `masonry-reachend`.
+- `<bh-masonry-image>`: attributes `src`, `srcset`, `sizes`, `alt`, `width`, `height`, `aspect-ratio`, `eager`, `fetchpriority`, `root-margin`; events `image-load`, `image-error`.
+- `createMasonry(element, options?)` returns a `MasonryEngine` (`layout`, `scheduleLayout`, `refresh`, `getMetrics`, `destroy`).
+- `computeMasonryOffsets(heights, colCount, rowGap)`: pure offset calculation.
+- `VirtualMasonryController`: `measure`, `getHeight`, `prune`, `clear`, `compute`.
+- `ScrollPreserver`: `capture`, `restore`.
+- `observeLazyImage(element, onEnter, options?)`: shared IntersectionObserver; returns a cleanup function.
+
+## CSS custom properties
+
+- `--masonry-columns`: `grid-template-columns` value
+- `--masonry-min-col-width`: minimum column width of the default template (`16rem`)
+- `--masonry-gap`: gap on both axes (`1rem`)
+- `--masonry-row-gap`: block-axis override
+- `--masonry-col-gap`: inline-axis override
+- `--masonry-intrinsic-size`: `contain-intrinsic-size` of items under content-visibility (`auto none auto 280px`)
+
+## Quick start
+
+### React
+
+```tsx
+import { Masonry, MasonryImage } from "@blueheartsworkshop/masonry-react";
+
+export function Gallery({ items }: { items: { id: string; src: string; alt: string; width: number; height: number }[] }) {
+  return (
+    <Masonry
+      items={items}
+      getKey={(item) => item.id}
+      minColumnWidth="14rem"
+      gap="1rem"
+      renderItem={(item) => <MasonryImage src={item.src} alt={item.alt} width={item.width} height={item.height} />}
+    />
+  );
+}
+```
+
+### Vue 3
+
+```vue
+<script setup lang="ts">
+import { Masonry, MasonryImage } from "@blueheartsworkshop/masonry-vue";
+defineProps<{ items: { id: string; src: string; alt: string; width: number; height: number }[] }>();
+</script>
+
+<template>
+  <Masonry :items="items" :item-key="(item) => item.id" min-column-width="14rem" gap="1rem">
+    <template #item="{ item }">
+      <MasonryImage :src="item.src" :alt="item.alt" :width="item.width" :height="item.height" />
+    </template>
+  </Masonry>
+</template>
+```
+
+### Svelte 5
+
+```svelte
+<script lang="ts">
+  import { Masonry, MasonryImage } from "@blueheartsworkshop/masonry-svelte";
+  let { items } = $props();
+</script>
+
+<Masonry {items} key={(item) => item.id} minColumnWidth="14rem" gap="1rem">
+  {#snippet item(card)}
+    <MasonryImage src={card.src} alt={card.alt} width={card.width} height={card.height} />
+  {/snippet}
+</Masonry>
+```
+
+### Web Components
+
+```html
+<script type="module">
+  import "@blueheartsworkshop/masonry-wc";
+  import "@blueheartsworkshop/masonry-wc/styles.css";
+</script>
+
+<bh-masonry min-column-width="14rem" gap="1rem">
+  <article>Ridge trail</article>
+  <article>Forest loop</article>
+</bh-masonry>
+```
+
+### Vanilla JavaScript
+
+```html
+<div class="bh-masonry-wrapper">
+  <div id="gallery" class="bh-masonry">
+    <article>Ridge trail</article>
+    <article>Forest loop</article>
+  </div>
+</div>
+```
+
+```js
+import { createMasonry } from "@blueheartsworkshop/masonry";
+import "@blueheartsworkshop/masonry/styles.css";
+
+const engine = createMasonry(document.getElementById("gallery"));
+// Call engine.destroy() when unmounting.
+```
