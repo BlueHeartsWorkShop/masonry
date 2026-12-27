@@ -1,10 +1,6 @@
 <script lang="ts">
-import { Masonry, MasonryImage } from "@blueheartsworkshop/svelte-masonry";
-import type {
-  MasonryLayoutMetrics,
-  NativeMasonryMode,
-  ScrollPreserveStrategy,
-} from "@blueheartsworkshop/svelte-masonry/core";
+import type { MasonryLayoutMetrics, NativeMasonryMode, ScrollPreserveStrategy } from "@blueheartsworkshop/masonry";
+import { Masonry, MasonryImage } from "@blueheartsworkshop/masonry-svelte";
 import { artwork } from "./artwork.js";
 
 interface Props {

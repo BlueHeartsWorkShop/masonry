@@ -1,7 +1,7 @@
+import { Masonry, MasonryImage } from "@blueheartsworkshop/masonry-svelte";
 import { cleanup, fireEvent, render } from "@testing-library/svelte";
 import { createRawSnippet, tick } from "svelte";
 import { afterEach, expect, it, vi } from "vitest";
-import { Masonry, MasonryImage } from "../../src/lib/index.js";
 
 afterEach(() => {
   cleanup();
@@ -112,7 +112,7 @@ it("reserves space for lazy images and sets the source on intersection", async (
 it("renders children directly in the grid", () => {
   const children = createRawSnippet(() => ({ render: () => "<article>Child card</article>" }));
   const { container, getByText } = render(Masonry, { children });
-  const grid = container.querySelector(".sm-masonry-wrapper > .sm-masonry");
+  const grid = container.querySelector(".bh-masonry-wrapper > .bh-masonry");
   expect(grid).not.toBeNull();
   expect(getByText("Child card").parentElement).toBe(grid);
 });
@@ -135,10 +135,10 @@ it("wraps data items and disconnects observers on unmount", () => {
     item,
     native: "off",
   });
-  const grid = container.querySelector<HTMLElement>(".sm-masonry");
-  if (!grid) throw new Error("Expected a .sm-masonry grid");
+  const grid = container.querySelector<HTMLElement>(".bh-masonry");
+  if (!grid) throw new Error("Expected a .bh-masonry grid");
   const wrappers = Array.from(grid.children);
-  expect(wrappers.map((element) => element.className)).toEqual(["sm-masonry-item", "sm-masonry-item"]);
+  expect(wrappers.map((element) => element.className)).toEqual(["bh-masonry-item", "bh-masonry-item"]);
   expect(wrappers.map((element) => element.textContent)).toEqual(["0: Alpha", "1: Beta"]);
   expect(observe).toHaveBeenCalledWith(grid);
   expect(observe).toHaveBeenCalledWith(wrappers[0], { box: "border-box" });
@@ -148,7 +148,7 @@ it("wraps data items and disconnects observers on unmount", () => {
 
   expect(disconnect).toHaveBeenCalledOnce();
   expect(grid.hasAttribute("data-masonry-mode")).toBe(false);
-  expect(container.querySelector(".sm-masonry-wrapper")).toBeNull();
+  expect(container.querySelector(".bh-masonry-wrapper")).toBeNull();
 });
 
 it("forwards sizing props to CSS variables and floors the column count", async () => {
@@ -162,8 +162,8 @@ it("forwards sizing props to CSS variables and floors the column count", async (
     class: "gallery",
     native: "off",
   });
-  const grid = requireElement(container, ".sm-masonry");
-  const wrapper = requireElement(container, ".sm-masonry-wrapper");
+  const grid = requireElement(container, ".bh-masonry");
+  const wrapper = requireElement(container, ".bh-masonry-wrapper");
   const property = (name: string) => grid.style.getPropertyValue(name);
 
   expect(property("--masonry-columns")).toBe("repeat(2, minmax(0, 1fr))");
@@ -217,7 +217,7 @@ it("reports the end of the list through a sentinel observer", () => {
   const onreachend = vi.fn();
   const sentinel = createRawSnippet(() => ({ render: () => "<span>More</span>" }));
   const { container, unmount } = render(Masonry, { onreachend, sentinel });
-  const element = requireElement(container, ".sm-masonry-sentinel");
+  const element = requireElement(container, ".bh-masonry-sentinel");
 
   expect(element.textContent).toBe("More");
   expect(instances).toHaveLength(1);
@@ -333,7 +333,7 @@ it("applies content-visibility and contain-intrinsic-size when enabled", async (
     contentVisibility: true,
     estimatedItemHeight: 320,
   });
-  const grid = requireElement(container, ".sm-masonry");
+  const grid = requireElement(container, ".bh-masonry");
   expect(grid.getAttribute("data-masonry-content-visibility")).toBe("auto");
   expect(grid.style.getPropertyValue("--masonry-intrinsic-size")).toBe("auto none auto 320px");
 
@@ -356,7 +356,7 @@ it("guards onreachend against duplicate triggers, loading state, and hasMore=fal
     loading: false,
     hasMore: true,
   });
-  const sentinel = requireElement(container, ".sm-masonry-sentinel");
+  const sentinel = requireElement(container, ".bh-masonry-sentinel");
   expect(sentinel.hasAttribute("aria-busy")).toBe(false);
   expect(instances).toHaveLength(1);
 
@@ -411,7 +411,7 @@ it("virtualizes large item lists, reacts to scroll and resize, and cleans up", a
   let gridTop = 0;
   vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(function (this: HTMLElement) {
     if (this === scrollContainer) return new DOMRect(0, 0, 632, 300);
-    if (this.classList.contains("sm-masonry")) return new DOMRect(0, gridTop, 632, 2000);
+    if (this.classList.contains("bh-masonry")) return new DOMRect(0, gridTop, 632, 2000);
     return new DOMRect(0, 0, 200, 180);
   });
 
@@ -430,11 +430,11 @@ it("virtualizes large item lists, reacts to scroll and resize, and cleans up", a
   });
   await tick();
 
-  const grid = requireElement(container, ".sm-masonry");
+  const grid = requireElement(container, ".bh-masonry");
   expect(grid.getAttribute("data-masonry-mode")).toBe("virtual");
   expect(grid.hasAttribute("data-masonry-content-visibility")).toBe(false);
 
-  const initialRendered = grid.querySelectorAll(".sm-masonry-item");
+  const initialRendered = grid.querySelectorAll(".bh-masonry-item");
   expect(initialRendered.length).toBeGreaterThan(0);
   expect(initialRendered.length).toBeLessThan(items.length);
   expect(onlayout).toHaveBeenLastCalledWith(
@@ -452,7 +452,7 @@ it("virtualizes large item lists, reacts to scroll and resize, and cleans up", a
   flush();
   await tick();
 
-  const scrolledIndices = Array.from(grid.querySelectorAll<HTMLElement>(".sm-masonry-item")).map((el) =>
+  const scrolledIndices = Array.from(grid.querySelectorAll<HTMLElement>(".bh-masonry-item")).map((el) =>
     Number(el.dataset.masonryIndex),
   );
   expect(scrolledIndices[0]).toBeGreaterThan(0);
@@ -474,7 +474,7 @@ it("virtualizes large item lists, reacts to scroll and resize, and cleans up", a
     scrollContainer: null,
   });
   await tick();
-  const rtlItem = requireElement(grid, ".sm-masonry-item");
+  const rtlItem = requireElement(grid, ".bh-masonry-item");
   expect(rtlItem.style.transform).toContain("translate3d(");
 
   // Fallback without requestAnimationFrame and px length parsing

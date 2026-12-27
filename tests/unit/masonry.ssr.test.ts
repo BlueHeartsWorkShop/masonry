@@ -1,8 +1,9 @@
 // @vitest-environment node
+
+import { Masonry, MasonryImage } from "@blueheartsworkshop/masonry-svelte";
 import { createRawSnippet } from "svelte";
 import { render } from "svelte/server";
 import { expect, it } from "vitest";
-import { Masonry, MasonryImage } from "../../src/lib/index.js";
 
 it("renders both components on the server without browser globals", () => {
   expect(typeof window).toBe("undefined");
@@ -10,8 +11,8 @@ it("renders both components on the server without browser globals", () => {
   const children = createRawSnippet(() => ({ render: () => "<article>Server card</article>" }));
 
   const { body: grid } = render(Masonry, { props: { children } });
-  expect(grid).toContain('class="sm-masonry-wrapper"');
-  expect(grid).toContain('class="sm-masonry"');
+  expect(grid).toContain('class="bh-masonry-wrapper"');
+  expect(grid).toContain('class="bh-masonry"');
   expect(grid).toContain("<article>Server card</article>");
 
   const { body: image } = render(MasonryImage, {

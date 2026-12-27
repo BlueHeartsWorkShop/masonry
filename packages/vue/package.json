@@ -1,0 +1,56 @@
+{
+  "name": "@blueheartsworkshop/masonry-vue",
+  "version": "0.1.0",
+  "description": "Responsive masonry for Vue 3 with scroll preservation, native CSS enhancement, DOM virtualization, and lazy image loading.",
+  "keywords": [
+    "vue",
+    "vue-3",
+    "masonry",
+    "css-grid",
+    "grid-lanes",
+    "layout",
+    "virtualization",
+    "scroll-preservation",
+    "typescript"
+  ],
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/BlueHeartsWorkShop/masonry.git",
+    "directory": "packages/vue"
+  },
+  "homepage": "https://github.com/BlueHeartsWorkShop/masonry#readme",
+  "bugs": {
+    "url": "https://github.com/BlueHeartsWorkShop/masonry/issues"
+  },
+  "author": "BlueHeartsWorkShop (https://github.com/BlueHeartsWorkShop)",
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./styles.css": "./dist/styles.css"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "dependencies": {
+    "@blueheartsworkshop/masonry": "workspace:*"
+  },
+  "peerDependencies": {
+    "vue": "^3.5.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && node -e \"const fs=require('node:fs');fs.copyFileSync('../core/src/styles.css','dist/styles.css')\"",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  }
+}

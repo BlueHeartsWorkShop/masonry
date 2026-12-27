@@ -1,11 +1,11 @@
 import { describeFeature, loadFeature } from "@amiceli/vitest-cucumber";
 import { expect, vi } from "vitest";
-import { shouldUseNativeMasonry } from "../../src/lib/core/detect.js";
-import { computeMasonryOffsets } from "../../src/lib/core/engine.js";
-import { observeLazyImage } from "../../src/lib/core/lazy-image.js";
-import { ScrollPreserver, type Snapshot } from "../../src/lib/core/scroll.js";
-import type { NativeMasonryMode, VirtualWindow } from "../../src/lib/core/types.js";
-import { computeVirtualLayout, sliceVirtualWindow, VirtualMasonryController } from "../../src/lib/core/virtual.js";
+import { shouldUseNativeMasonry } from "../../packages/core/src/detect.js";
+import { computeMasonryOffsets } from "../../packages/core/src/engine.js";
+import { observeLazyImage } from "../../packages/core/src/lazy-image.js";
+import { ScrollPreserver, type Snapshot } from "../../packages/core/src/scroll.js";
+import type { NativeMasonryMode, VirtualWindow } from "../../packages/core/src/types.js";
+import { computeVirtualLayout, sliceVirtualWindow, VirtualMasonryController } from "../../packages/core/src/virtual.js";
 
 const feature = await loadFeature("tests/bdd/masonry.feature");
 

@@ -5,7 +5,7 @@ export default {
   plugins: ["@stryker-mutator/vitest-runner"],
   vitest: { configFile: "vitest.stryker.config.ts", related: false },
   coverageAnalysis: "perTest",
-  mutate: ["src/lib/core/**/*.ts", "!src/lib/core/index.ts", "!src/lib/core/types.ts"],
+  mutate: ["packages/core/src/**/*.ts", "!packages/core/src/index.ts", "!packages/core/src/types.ts"],
   ignorePatterns: [
     ".codegraph/**",
     "docs/**",
@@ -13,6 +13,7 @@ export default {
     "reports/**",
     ".stryker-tmp/**",
     "dist/**",
+    "packages/*/dist/**",
     "site-dist/**",
     "storybook-static/**",
   ],

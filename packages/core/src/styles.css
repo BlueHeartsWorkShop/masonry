@@ -1,0 +1,91 @@
+.bh-masonry-wrapper {
+  container: masonry / inline-size;
+}
+
+.bh-masonry {
+  display: grid;
+  grid-template-columns: var(
+      --masonry-columns,
+      repeat(auto-fill, minmax(min(100%, var(--masonry-min-col-width, 16rem)), 1fr))
+    );
+  row-gap: var(--masonry-row-gap, var(--masonry-gap, 1rem));
+  column-gap: var(--masonry-col-gap, var(--masonry-gap, 1rem));
+}
+
+.bh-masonry > * {
+  align-self: start;
+  min-inline-size: 0;
+  overflow-anchor: auto;
+}
+
+@supports (display: grid-lanes) {
+  .bh-masonry[data-masonry-native="true"] {
+    display: grid-lanes;
+  }
+}
+
+@supports (grid-template-rows: masonry) and (not (display: grid-lanes)) {
+  .bh-masonry[data-masonry-native="true"] {
+    grid-template-rows: masonry;
+  }
+}
+
+.bh-masonry[data-masonry-mode="virtual"] {
+  display: block;
+  position: relative;
+}
+
+.bh-masonry[data-masonry-mode="virtual"] > .bh-masonry-item {
+  position: absolute;
+  top: 0;
+  left: 0;
+  will-change: transform;
+}
+
+.bh-masonry[data-masonry-content-visibility="auto"] > * {
+  content-visibility: auto;
+  contain-intrinsic-size: var(--masonry-intrinsic-size, auto none auto 280px);
+}
+
+.bh-masonry-sentinel {
+  min-block-size: 1px;
+  overflow-anchor: none;
+}
+
+.bh-masonry-image {
+  overflow: hidden;
+}
+
+.bh-masonry-image.pending {
+  background: linear-gradient(100deg, #e5e7eb 20%, #f3f4f6 45%, #e5e7eb 70%) 100% / 220% 100%;
+  animation: bh-masonry-shimmer 1.5s linear infinite;
+}
+
+.bh-masonry-image img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+
+.bh-masonry-image img.loaded {
+  opacity: 1;
+}
+
+@keyframes bh-masonry-shimmer {
+  to {
+    background-position: -100% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bh-masonry-image.pending {
+    animation: none;
+  }
+
+  .bh-masonry-image img {
+    transition: none;
+  }
+}

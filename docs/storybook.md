@@ -2,7 +2,7 @@
 
 [한국어](./storybook.ko.md) · [← README](../README.md)
 
-Storybook 11 shows the `@blueheartsworkshop/svelte-masonry` components in isolation. A published copy is available at [blueheartsworkshop.github.io/svelte-masonry/storybook](https://blueheartsworkshop.github.io/svelte-masonry/storybook/).
+Storybook 11 shows the `@blueheartsworkshop/masonry-svelte` components in isolation. A published copy is available at [blueheartsworkshop.github.io/masonry/storybook](https://blueheartsworkshop.github.io/masonry/storybook/).
 
 ![Storybook 11 Masonry component showcase with live controls](./images/storybook-showcases.png)
 

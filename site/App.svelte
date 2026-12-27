@@ -1,6 +1,6 @@
 <script lang="ts">
-import { Masonry, MasonryImage } from "@blueheartsworkshop/svelte-masonry";
-import type { MasonryLayoutMetrics } from "@blueheartsworkshop/svelte-masonry/core";
+import type { MasonryLayoutMetrics } from "@blueheartsworkshop/masonry";
+import { Masonry, MasonryImage } from "@blueheartsworkshop/masonry-svelte";
 import { flushSync, onMount, tick } from "svelte";
 import Docs from "./Docs.svelte";
 import { docs } from "./docs";
@@ -12,7 +12,7 @@ import { base, matchRoute, type Route } from "./router";
 
 type Theme = "light" | "system" | "dark";
 
-const github = "https://github.com/BlueHeartsWorkShop/svelte-masonry";
+const github = "https://github.com/BlueHeartsWorkShop/masonry";
 const themeQuery = matchMedia("(prefers-color-scheme: dark)");
 const initialCount = 12;
 const apiGroups = [
@@ -46,7 +46,7 @@ const apiGroups = [
     ],
   },
   {
-    name: "@blueheartsworkshop/svelte-masonry/core",
+    name: "@blueheartsworkshop/masonry",
     rows: [
       ["createMasonry(element, options?)", null],
       ["computeMasonryOffsets(heights, colCount, rowGap)", null],
@@ -57,7 +57,7 @@ const apiGroups = [
 
 function readPreference(key: string) {
   try {
-    return localStorage.getItem(`svelte-masonry:${key}`);
+    return localStorage.getItem(`bh-masonry:${key}`);
   } catch {
     return null;
   }
@@ -65,7 +65,7 @@ function readPreference(key: string) {
 
 function savePreference(key: string, value: string) {
   try {
-    localStorage.setItem(`svelte-masonry:${key}`, value);
+    localStorage.setItem(`bh-masonry:${key}`, value);
   } catch {
     // Preferences still apply for the current visit.
   }
@@ -85,10 +85,10 @@ const theme = $derived(themeChoice === "system" ? (systemDark ? "dark" : "light"
 let route = $state.raw<Route>(matchRoute(location.pathname) ?? { view: "playground" });
 const home = $derived(route.view === "playground" ? "#top" : base);
 const pageTitle = $derived.by(() => {
-  if (route.view === "playground") return "svelte-masonry · Docs & Playground";
+  if (route.view === "playground") return "masonry · Docs & Playground";
   const { slug } = route;
   const doc = docs.find((entry) => entry.slug === slug);
-  return `${language === "ko" ? doc?.koTitle : doc?.enTitle} · svelte-masonry`;
+  return `${language === "ko" ? doc?.koTitle : doc?.enTitle} · masonry`;
 });
 
 let settings = $state({ ...defaults });
@@ -250,7 +250,7 @@ async function copyCode() {
   <div class="container header-inner">
     <a class="brand" href={home}>
       <span class="brand-mark">{@render mark()}</span>
-      svelte-masonry
+      masonry
     </a>
     <span class="version">v0.1.0</span>
 
@@ -512,7 +512,7 @@ async function copyCode() {
     <div class="section-heading">
       <h2 id="api-title">{t.api}</h2>
       <p>{t.apiIntro}</p>
-      <code class="install">pnpm add @blueheartsworkshop/svelte-masonry</code>
+      <code class="install">pnpm add @blueheartsworkshop/masonry-react # or -vue / -svelte / -wc</code>
     </div>
     {#each apiGroups as group, index}
       <div class="api-group">
@@ -541,7 +541,7 @@ async function copyCode() {
 
 <footer class="site-footer">
   <div class="container footer-inner">
-    <a class="brand" href={home}>{@render mark()} svelte-masonry</a>
+    <a class="brand" href={home}>{@render mark()} masonry</a>
     <span>{t.footer}</span>
     <a href={github}>GitHub {@render icon('M7 17 17 7M7 7h10v10')}</a>
   </div>

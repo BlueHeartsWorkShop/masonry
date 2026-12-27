@@ -1,0 +1,54 @@
+{
+  "name": "@blueheartsworkshop/masonry-wc",
+  "version": "0.1.0",
+  "description": "Responsive masonry Web Components (<bh-masonry>, <bh-masonry-image>) with scroll preservation, native CSS enhancement, DOM virtualization, and lazy image loading.",
+  "keywords": [
+    "web-components",
+    "custom-elements",
+    "masonry",
+    "css-grid",
+    "grid-lanes",
+    "layout",
+    "virtualization",
+    "scroll-preservation",
+    "typescript"
+  ],
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/BlueHeartsWorkShop/masonry.git",
+    "directory": "packages/wc"
+  },
+  "homepage": "https://github.com/BlueHeartsWorkShop/masonry#readme",
+  "bugs": {
+    "url": "https://github.com/BlueHeartsWorkShop/masonry/issues"
+  },
+  "author": "BlueHeartsWorkShop (https://github.com/BlueHeartsWorkShop)",
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": [
+    "**/*.css",
+    "./dist/index.js"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./styles.css": "./dist/styles.css"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "dependencies": {
+    "@blueheartsworkshop/masonry": "workspace:*"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && node -e \"const fs=require('node:fs');fs.copyFileSync('../core/src/styles.css','dist/styles.css')\"",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  }
+}

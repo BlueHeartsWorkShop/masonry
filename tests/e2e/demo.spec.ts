@@ -9,7 +9,7 @@ async function gapBetween(first: Locator, next: Locator): Promise<number> {
 
 test("packs cards after resize, new items, and direction changes", async ({ page }) => {
   await page.goto("/");
-  const grid = page.locator(".sm-masonry");
+  const grid = page.locator(".bh-masonry");
   const cards = grid.locator("article");
 
   await expect(grid).toHaveAttribute("data-masonry-mode", "js");
@@ -48,7 +48,7 @@ test("loads inline images in and near the viewport", async ({ page }) => {
 
 test("preserves the viewport anchor when a card above it expands", async ({ page }) => {
   await page.goto("/");
-  const cards = page.locator(".sm-masonry article");
+  const cards = page.locator(".bh-masonry article");
   const topCard = cards.first();
   await expect.poll(() => gapBetween(topCard, cards.nth(3))).toBe(16);
   const initialBox = await topCard.boundingBox();
@@ -85,8 +85,8 @@ test("preserves the viewport anchor when a card above it expands", async ({ page
 
 test("switches layout modes when the browser supports native masonry", async ({ page }) => {
   await page.goto("/");
-  const grid = page.locator(".sm-masonry");
-  const packedCard = grid.locator(".sm-masonry-item").nth(5);
+  const grid = page.locator(".bh-masonry");
+  const packedCard = grid.locator(".bh-masonry-item").nth(5);
   await expect(packedCard).toHaveCSS("margin-block-start", /^-/);
   const packedMargin = await packedCard.evaluate((card) => getComputedStyle(card).marginBlockStart);
 
@@ -104,8 +104,8 @@ test("switches layout modes when the browser supports native masonry", async ({ 
 
 test("virtualizes a large feed and updates mounted cards on scroll", async ({ page }) => {
   await page.goto("/");
-  const grid = page.locator(".sm-masonry");
-  const items = grid.locator(".sm-masonry-item");
+  const grid = page.locator(".bh-masonry");
+  const items = grid.locator(".bh-masonry-item");
 
   await page.getByRole("button", { name: "Load 120 items" }).click();
   await expect(items).toHaveCount(120);
@@ -128,8 +128,8 @@ test("virtualizes a large feed and updates mounted cards on scroll", async ({ pa
 
 test("applies content-visibility and contain-intrinsic-size when enabled", async ({ page }) => {
   await page.goto("/");
-  const grid = page.locator(".sm-masonry");
-  const firstItem = grid.locator(".sm-masonry-item").first();
+  const grid = page.locator(".bh-masonry");
+  const firstItem = grid.locator(".bh-masonry-item").first();
 
   await page.getByLabel("Content visibility").check();
   await expect(grid).toHaveAttribute("data-masonry-content-visibility", "auto");

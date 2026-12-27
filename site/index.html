@@ -3,13 +3,13 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Documentation and interactive playground for svelte-masonry, a responsive masonry layout library for Svelte 5." />
-    <title>svelte-masonry · Docs & Playground</title>
+    <meta name="description" content="Documentation and interactive playground for @blueheartsworkshop/masonry, a responsive multi-framework masonry layout library for React, Vue 3, Svelte 5, and Web Components." />
+    <title>masonry · Docs & Playground</title>
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ad391f'/%3E%3Cpath d='M7 7h8v12H7zm10 0h8v7h-8zM7 21h8v4H7zm10-5h8v9h-8z' fill='%23fff'/%3E%3C/svg%3E" />
     <script>
       const preferredTheme = matchMedia('(prefers-color-scheme: dark)');
       let savedTheme;
-      try { savedTheme = localStorage.getItem('svelte-masonry:theme'); } catch {}
+      try { savedTheme = localStorage.getItem('bh-masonry:theme'); } catch {}
       document.documentElement.classList.add(
         savedTheme === 'dark' || (savedTheme !== 'light' && preferredTheme.matches) ? 'dark' : 'light'
       );

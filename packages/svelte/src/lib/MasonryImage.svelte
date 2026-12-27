@@ -1,6 +1,7 @@
 <script lang="ts">
+import { observeLazyImage } from "@blueheartsworkshop/masonry";
 import { untrack } from "svelte";
-import { observeLazyImage } from "../core/lazy-image.js";
+import "@blueheartsworkshop/masonry/styles.css";
 
 interface Props {
   src: string;
@@ -70,7 +71,7 @@ function settle(request: typeof source, loaded: boolean): void {
 </script>
 
 <div
-  class={['sm-masonry-image', className, { pending: settled?.source !== source }]}
+  class={['bh-masonry-image', className, { pending: settled?.source !== source }]}
   bind:this={wrapper}
   style:aspect-ratio={ratio}
 >
@@ -96,36 +97,3 @@ function settle(request: typeof source, loaded: boolean): void {
     />
   {/key}
 </div>
-
-<style>
-  .sm-masonry-image {
-    overflow: hidden;
-  }
-
-  .pending {
-    background: linear-gradient(100deg, #e5e7eb 20%, #f3f4f6 45%, #e5e7eb 70%) 100% / 220% 100%;
-    animation: shimmer 1.5s linear infinite;
-  }
-
-  img {
-    display: block;
-    inline-size: 100%;
-    block-size: 100%;
-    object-fit: cover;
-    opacity: 0;
-    transition: opacity 200ms ease;
-  }
-
-  img.loaded {
-    opacity: 1;
-  }
-
-  @keyframes shimmer {
-    to { background-position: -100% 0; }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .pending { animation: none; }
-    img { transition: none; }
-  }
-</style>

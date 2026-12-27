@@ -45,7 +45,7 @@ jobs:
             pnpm check:release
             pnpm check:release --release || echo "::warning::Resolve the release check errors before publishing."
           fi
-          echo "VERSION=$(node -p "require('./package.json').version")" >> "$GITHUB_ENV"
+          echo "VERSION=$(node -p "require('./packages/core/package.json').version")" >> "$GITHUB_ENV"
 
       - run: pnpm lint
       - run: pnpm build
@@ -58,18 +58,20 @@ jobs:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
           PUBLISH: ${{ inputs.publish }}
         run: |
-          name=$(node -p "require('./package.json').name")
           flags=(--access public --no-git-checks)
           case "${VERSION%%+*}" in *-*) flags+=(--tag next) ;; esac
-          if [ "$PUBLISH" = "true" ]; then
-            if npm view "${name}@${VERSION}" version >/dev/null 2>&1; then
-              echo "Skipping ${name}@${VERSION}, already published."
+          for pkg in packages/core packages/react packages/vue packages/svelte packages/wc; do
+            name=$(node -p "require('./${pkg}/package.json').name")
+            if [ "$PUBLISH" = "true" ]; then
+              if npm view "${name}@${VERSION}" version >/dev/null 2>&1; then
+                echo "Skipping ${name}@${VERSION}, already published."
+              else
+                pnpm --dir "$pkg" publish "${flags[@]}" --provenance
+              fi
             else
-              pnpm publish "${flags[@]}" --provenance
+              pnpm --dir "$pkg" publish "${flags[@]}" --dry-run
             fi
-          else
-            pnpm publish "${flags[@]}" --dry-run
-          fi
+          done
 
       - name: Tag and create GitHub release
         if: inputs.publish

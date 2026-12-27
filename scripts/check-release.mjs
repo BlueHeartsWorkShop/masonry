@@ -15,7 +15,13 @@ if (flags.some((flag) => flag !== "--release") || (notesIndex >= 0 && (!notesFil
   process.exit(1);
 }
 
-const { version } = JSON.parse(read("package.json"));
+const packageDirs = ["packages/core", "packages/react", "packages/vue", "packages/svelte", "packages/wc"];
+const versions = packageDirs.map((dir) => ({
+  dir,
+  version: JSON.parse(read(`${dir}/package.json`)).version,
+}));
+const version = versions[0].version;
+
 const number = "(?:0|[1-9][0-9]*)";
 const prerelease = `(?:${number}|[0-9A-Za-z-]*[A-Za-z-][0-9A-Za-z-]*)`;
 const semver = new RegExp(
@@ -27,6 +33,12 @@ if (typeof version !== "string" || version !== version.trim() || !semver.test(ve
 }
 
 const errors = [];
+for (const entry of versions) {
+  if (entry.version !== version) {
+    errors.push(`${entry.dir}/package.json version "${entry.version}" does not match core version "${version}"`);
+  }
+}
+
 const site = "site/App.svelte";
 const badge = `>v${version}<`;
 if (existsSync(path.join(root, site)) && !read(site).includes(badge)) {
@@ -70,4 +82,4 @@ if (errors.length) {
 }
 
 if (notesFile) writeFileSync(notesFile, `${notes}\n`);
-console.log(`Release check passed (${version})`);
+console.log(`Release check passed (${version} across ${versions.length} packages)`);

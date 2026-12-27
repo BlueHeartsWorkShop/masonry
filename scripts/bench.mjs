@@ -1,9 +1,9 @@
 import { existsSync } from "node:fs";
 import { performance } from "node:perf_hooks";
 
-const entry = new URL("../dist/core/index.js", import.meta.url);
+const entry = new URL("../packages/core/dist/index.js", import.meta.url);
 if (!existsSync(entry)) {
-  console.error("dist/core/index.js is missing. Run `pnpm build` first.");
+  console.error("packages/core/dist/index.js is missing. Run `pnpm build` first.");
   process.exit(1);
 }
 const { computeMasonryOffsets } = await import(entry.href);

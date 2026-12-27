@@ -4,7 +4,7 @@ import {
   resolveColumnGeometry,
   sliceVirtualWindow,
   VirtualMasonryController,
-} from "../../src/lib/core/virtual.js";
+} from "../../packages/core/src/virtual.js";
 
 describe("resolveColumnGeometry", () => {
   it("returns a single zero-width column for non-positive or non-finite widths", () => {

@@ -4,11 +4,11 @@
 
 ## Entry points
 
-| Import                                          | Exports and usage                                                                                                                      |
-| ----------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| `@blueheartsworkshop/svelte-masonry`            | `Masonry`, `MasonryImage`, and all core exports. Importing `Masonry` brings in the layout stylesheet. The components require Svelte 5. |
-| `@blueheartsworkshop/svelte-masonry/core`       | Framework-independent engine, helpers, and TypeScript types. Import the stylesheet separately when using the bundled grid styles.      |
-| `@blueheartsworkshop/svelte-masonry/styles.css` | Grid layout, named query container, native layout rules, and sentinel styles. Image styles are scoped inside `MasonryImage`.           |
+| Import                                   | Exports and usage                                                                                                                      |
+| ---------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| `@blueheartsworkshop/masonry-svelte`     | `Masonry`, `MasonryImage`, and all core exports. Importing `Masonry` brings in the layout stylesheet. The components require Svelte 5. |
+| `@blueheartsworkshop/masonry`            | Framework-independent engine, helpers, and TypeScript types. Import the stylesheet separately when using the bundled grid styles.      |
+| `@blueheartsworkshop/masonry/styles.css` | Grid layout, named query container, native layout rules, and sentinel styles. Image styles are scoped inside `MasonryImage`.           |
 
 ## `<Masonry>`
 
@@ -18,7 +18,7 @@
 | --------------------- | ---------------------------------------------- | ------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `items`               | `T[]`                                          | `undefined`                                | Data for keyed rendering. Supply `item` as well.                                                                                                                                        |
 | `key`                 | `(item: T, index: number) => string \| number` | Item index                                 | Returns the key for each item. Use a stable unique ID for lists that reorder or insert items.                                                                                           |
-| `item`                | `Snippet<[T, number]>`                         | `undefined`                                | Renders an item and its zero-based index inside a `.sm-masonry-item` wrapper.                                                                                                           |
+| `item`                | `Snippet<[T, number]>`                         | `undefined`                                | Renders an item and its zero-based index inside a `.bh-masonry-item` wrapper.                                                                                                           |
 | `children`            | `Snippet`                                      | `undefined`                                | Renders directly inside the grid when `items` and `item` are not both supplied. Use one direct HTML element per card.                                                                   |
 | `columns`             | `number`                                       | `undefined` (fluid CSS tracks)             | A finite value of at least `1` sets `repeat(floor(columns), minmax(0, 1fr))` with the integer substituted. Other values leave the CSS override unset.                                   |
 | `minColumnWidth`      | `string`                                       | `undefined` (CSS fallback `16rem`)         | Minimum track width in fluid mode, capped at the grid width by the default track template.                                                                                              |
@@ -30,12 +30,12 @@
 | `scrollContainer`     | `HTMLElement \| Window \| null`                | `undefined` (grid's window)                | Scroll target for anchor preservation. An element also becomes the end sentinel's observer root. Omission or `null` uses the window for preservation and the viewport for intersection. |
 | `observeItemResize`   | `boolean`                                      | `undefined` (effectively `true`)           | Observes changes to direct items' border boxes. The grid itself is still observed when this is `false`.                                                                                 |
 | `dir`                 | `'ltr' \| 'rtl' \| 'auto'`                     | `undefined` (inherits)                     | Sets HTML direction on the outer wrapper.                                                                                                                                               |
-| `class`               | `string`                                       | `undefined`                                | Adds classes to `.sm-masonry-wrapper`.                                                                                                                                                  |
+| `class`               | `string`                                       | `undefined`                                | Adds classes to `.bh-masonry-wrapper`.                                                                                                                                                  |
 | `onlayout`            | `(metrics: MasonryLayoutMetrics) => void`      | `undefined`                                | Receives a metrics snapshot after each completed layout pass.                                                                                                                           |
 | `onreachend`          | `() => void`                                   | `undefined`                                | Called once per intersection entry when the end sentinel enters range while `hasMore` is `true` and `loading` is `false`.                                                               |
 | `reachEndMargin`      | `string`                                       | `'200px 0px'`                              | Sets the end sentinel observer's `rootMargin`.                                                                                                                                          |
-| `sentinel`            | `Snippet`                                      | `undefined`                                | Renders into `.sm-masonry-sentinel` after the grid. The wrapper exists if either `sentinel` or `onreachend` is supplied.                                                                |
-| `loading`             | `boolean`                                      | `false`                                    | Suppresses `onreachend` calls while a page request is in flight and sets `aria-busy="true"` on `.sm-masonry-sentinel`.                                                                  |
+| `sentinel`            | `Snippet`                                      | `undefined`                                | Renders into `.bh-masonry-sentinel` after the grid. The wrapper exists if either `sentinel` or `onreachend` is supplied.                                                                |
+| `loading`             | `boolean`                                      | `false`                                    | Suppresses `onreachend` calls while a page request is in flight and sets `aria-busy="true"` on `.bh-masonry-sentinel`.                                                                  |
 | `hasMore`             | `boolean`                                      | `true`                                     | Disconnects the `onreachend` observer once set to `false` while keeping the optional `sentinel` snippet rendered.                                                                       |
 | `virtual`             | `boolean`                                      | `false`                                    | Enables DOM virtualization (`position: absolute` + `translate3d`) so only items intersecting the viewport plus `overscan` are mounted. Requires `items` and `item`.                     |
 | `overscan`            | `number`                                       | `300`                                      | Extra pixels kept mounted above and below the viewport in `virtual` mode.                                                                                                               |
@@ -49,17 +49,17 @@
 
 | Selector or attribute             | Meaning                                                                                                                                                                                                               |
 | --------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `.sm-masonry-wrapper`             | Outer element with named inline-size query container `masonry`.                                                                                                                                                       |
-| `.sm-masonry`                     | Inner layout grid.                                                                                                                                                                                                    |
-| `.sm-masonry-item`                | Item wrapper generated in data mode.                                                                                                                                                                                  |
-| `.sm-masonry-sentinel`            | Optional sibling after the grid. It has a minimum block size of `1px` and is excluded from browser scroll anchoring.                                                                                                  |
+| `.bh-masonry-wrapper`             | Outer element with named inline-size query container `masonry`.                                                                                                                                                       |
+| `.bh-masonry`                     | Inner layout grid.                                                                                                                                                                                                    |
+| `.bh-masonry-item`                | Item wrapper generated in data mode.                                                                                                                                                                                  |
+| `.bh-masonry-sentinel`            | Optional sibling after the grid. It has a minimum block size of `1px` and is excluded from browser scroll anchoring.                                                                                                  |
 | `data-masonry-mode`               | Set to `"native"`, `"js"`, or `"virtual"` on the grid.                                                                                                                                                                |
 | `data-masonry-native`             | The component initially renders `"true"` for `'auto'` or `'force'` (non-virtual) so CSS can apply native rules before hydration. Once attached, the engine keeps `"true"` for native mode and removes it for JS mode. |
 | `data-masonry-content-visibility` | Set to `"auto"` when `contentVisibility` is enabled in non-virtual mode.                                                                                                                                              |
 
 ### CSS custom properties
 
-Set these on `.sm-masonry` or inherit them from an ancestor. Explicit styling props set inline custom properties on the grid. Omit the corresponding props to let your stylesheet control those values.
+Set these on `.bh-masonry` or inherit them from an ancestor. Explicit styling props set inline custom properties on the grid. Omit the corresponding props to let your stylesheet control those values.
 
 | Property                   | Prop             | CSS fallback                                                                     |
 | -------------------------- | ---------------- | -------------------------------------------------------------------------------- |
@@ -92,10 +92,10 @@ Set these on `.sm-masonry` or inherit them from an ancestor. Explicit styling pr
 
 | Selector                       | Styles and state                                                                                                                                    |
 | ------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `.sm-masonry-image`            | Wrapper with `overflow: hidden` and an inline `aspect-ratio` when available.                                                                        |
-| `.sm-masonry-image.pending`    | Wrapper while the current source is unsettled. The skeleton runs a `1.5s linear infinite` shimmer and stops on load or error.                       |
-| `.sm-masonry-image img`        | Fills the wrapper along both logical axes with `object-fit: cover`, starts at `opacity: 0`, and uses `decoding="async"`.                            |
-| `.sm-masonry-image img.loaded` | Successful load sets `opacity: 1` with a `200ms ease` opacity transition. Reduced-motion preferences disable the built-in animation and transition. |
+| `.bh-masonry-image`            | Wrapper with `overflow: hidden` and an inline `aspect-ratio` when available.                                                                        |
+| `.bh-masonry-image.pending`    | Wrapper while the current source is unsettled. The skeleton runs a `1.5s linear infinite` shimmer and stops on load or error.                       |
+| `.bh-masonry-image img`        | Fills the wrapper along both logical axes with `object-fit: cover`, starts at `opacity: 0`, and uses `decoding="async"`.                            |
+| `.bh-masonry-image img.loaded` | Successful load sets `opacity: 1` with a `200ms ease` opacity transition. Reduced-motion preferences disable the built-in animation and transition. |
 
 ## Core API
 
@@ -106,7 +106,7 @@ new MasonryEngine(container: HTMLElement, options?: MasonryOptions)
 createMasonry(container: HTMLElement, options?: MasonryOptions): MasonryEngine
 ```
 
-Both forms attach the engine to an existing grid element, set its mode attributes, and schedule an initial pass. With the bundled stylesheet, give the element `class="sm-masonry"`. The engine selects direct HTML element children in DOM order, optionally filtered by `itemSelector`. Reserve their inline `margin-block-start` for packing.
+Both forms attach the engine to an existing grid element, set its mode attributes, and schedule an initial pass. With the bundled stylesheet, give the element `class="bh-masonry"`. The engine selects direct HTML element children in DOM order, optionally filtered by `itemSelector`. Reserve their inline `margin-block-start` for packing.
 
 | Method                               | Behavior                                                                                                      |
 | ------------------------------------ | ------------------------------------------------------------------------------------------------------------- |
@@ -132,7 +132,7 @@ controller.measure(key, height);
 const window = controller.compute(keys, options, viewportTop, viewportHeight);
 ```
 
-Pure, DOM-free windowing primitives exported from `@blueheartsworkshop/svelte-masonry/core`. `computeVirtualLayout` assigns each item to the shortest column with physical `left`/`top` coordinates (supporting `rtl`), and `sliceVirtualWindow` binary-searches each column in $O(C \log(N/C))$ to return only items intersecting `[viewportTop - overscan, viewportTop + viewportHeight + overscan]` sorted in source index order.
+Pure, DOM-free windowing primitives exported from `@blueheartsworkshop/masonry`. `computeVirtualLayout` assigns each item to the shortest column with physical `left`/`top` coordinates (supporting `rtl`), and `sliceVirtualWindow` binary-searches each column in $O(C \log(N/C))$ to return only items intersecting `[viewportTop - overscan, viewportTop + viewportHeight + overscan]` sorted in source index order.
 
 ### `ScrollPreserver`
 
@@ -160,13 +160,13 @@ Omission or `null` uses the global `window` when available. `capture` chooses an
 
 Available from both JavaScript entry points via type imports.
 
-| Type                     | Definition                                                                                                                                                                                                                                 |
-| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `NativeMasonryMode`      | `'auto' \| 'force' \| 'off'`                                                                                                                                                                                                               |
-| `NativeMasonrySupport`   | `'grid-lanes' \| 'masonry' \| 'none'`                                                                                                                                                                                                      |
-| `ScrollPreserveStrategy` | `'anchor' \| 'none'`                                                                                                                                                                                                                       |
-| `MasonryLayoutMetrics`   | `{ columnCount: number; itemCount: number; mode: 'native' \| 'js' }`                                                                                                                                                                       |
-| `Snapshot`               | `{ anchor: HTMLElement \| null; beforeTop: number; scrollTop: number }`. The scroll snapshot is exported as `Snapshot`. Use `import type { Snapshot as ScrollSnapshot } from '@blueheartsworkshop/svelte-masonry/core'` for a local alias. |
+| Type                     | Definition                                                                                                                                                                                                                     |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `NativeMasonryMode`      | `'auto' \| 'force' \| 'off'`                                                                                                                                                                                                   |
+| `NativeMasonrySupport`   | `'grid-lanes' \| 'masonry' \| 'none'`                                                                                                                                                                                          |
+| `ScrollPreserveStrategy` | `'anchor' \| 'none'`                                                                                                                                                                                                           |
+| `MasonryLayoutMetrics`   | `{ columnCount: number; itemCount: number; mode: 'native' \| 'js' }`                                                                                                                                                           |
+| `Snapshot`               | `{ anchor: HTMLElement \| null; beforeTop: number; scrollTop: number }`. The scroll snapshot is exported as `Snapshot`. Use `import type { Snapshot as ScrollSnapshot } from '@blueheartsworkshop/masonry'` for a local alias. |
 
 ### `MasonryOptions`
 

@@ -1,9 +1,9 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { detectNativeMasonry, shouldUseNativeMasonry } from "../../src/lib/core/detect.js";
-import { computeMasonryOffsets, createMasonry, MasonryEngine } from "../../src/lib/core/engine.js";
-import { observeLazyImage } from "../../src/lib/core/lazy-image.js";
-import { ScrollPreserver } from "../../src/lib/core/scroll.js";
-import type { MasonryOptions } from "../../src/lib/core/types.js";
+import { detectNativeMasonry, shouldUseNativeMasonry } from "../../packages/core/src/detect.js";
+import { computeMasonryOffsets, createMasonry, MasonryEngine } from "../../packages/core/src/engine.js";
+import { observeLazyImage } from "../../packages/core/src/lazy-image.js";
+import { ScrollPreserver } from "../../packages/core/src/scroll.js";
+import type { MasonryOptions } from "../../packages/core/src/types.js";
 
 afterEach(() => {
   // Unstub first: a stubbed global may be covering a spied window method.

@@ -34,7 +34,7 @@ JavaScript 배치는 크기와 위치를 먼저 한꺼번에 읽은 뒤 여백�
 
 ```svelte
 <script>
-  import { MasonryImage } from '@blueheartsworkshop/svelte-masonry';
+  import { MasonryImage } from '@blueheartsworkshop/masonry-svelte';
 </script>
 
 <MasonryImage

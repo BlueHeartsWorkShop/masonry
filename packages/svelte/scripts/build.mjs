@@ -1,12 +1,13 @@
 import { execFileSync } from "node:child_process";
-import { copyFileSync, existsSync, readdirSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, readdirSync } from "node:fs";
 import path from "node:path";
 
-const root = path.resolve(import.meta.dirname, "..");
-const dist = path.join(root, "dist");
+const pkgRoot = path.resolve(import.meta.dirname, "..");
+const dist = path.join(pkgRoot, "dist");
+const coreStyles = path.resolve(pkgRoot, "../core/src/styles.css");
 
 execFileSync("pnpm", ["exec", "svelte-package", "-i", "src/lib", "-o", "dist"], {
-  cwd: root,
+  cwd: pkgRoot,
   stdio: "inherit",
 });
 
@@ -19,6 +20,4 @@ for (const entry of readdirSync(dist, { recursive: true, withFileTypes: true }))
   if (!existsSync(target)) copyFileSync(source, target);
 }
 
-// Masonry's generated declaration imports this stylesheet for its side effects.
-const stylesheetTypes = path.join(dist, "styles", "masonry.d.css.ts");
-if (!existsSync(stylesheetTypes)) writeFileSync(stylesheetTypes, "export {};\n");
+copyFileSync(coreStyles, path.join(dist, "styles.css"));

@@ -17,7 +17,7 @@ function writePage(route, title) {
   // A relative SITE_BASE has to climb back to the site root from the nested page.
   const up = "../".repeat(route.split("/").length);
   const html = template
-    .replace(/<title>[^<]*<\/title>/, () => `<title>${escaped} · svelte-masonry</title>`)
+    .replace(/<title>[^<]*<\/title>/, () => `<title>${escaped} · masonry</title>`)
     .replace(/\b(src|href)="\.\//g, `$1="${up}`);
   mkdirSync(path.join(output, route), { recursive: true });
   writeFileSync(path.join(output, route, "index.html"), html);

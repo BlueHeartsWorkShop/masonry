@@ -1,5 +1,5 @@
 <script lang="ts">
-import { Masonry, MasonryImage } from "@blueheartsworkshop/svelte-masonry";
+import { Masonry, MasonryImage } from "@blueheartsworkshop/masonry-svelte";
 import { SvelteSet } from "svelte/reactivity";
 import { artwork } from "./artwork.js";
 

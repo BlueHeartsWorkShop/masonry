@@ -1,5 +1,5 @@
 <script lang="ts">
-import { Masonry, MasonryImage } from "../src/lib/index.js";
+import { Masonry, MasonryImage } from "@blueheartsworkshop/masonry-svelte";
 
 const heights = [220, 305, 165, 275, 195, 335, 235, 170];
 const colors = ["#326c68", "#575b97", "#a95741", "#316486"];

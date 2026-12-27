@@ -1,31 +1,32 @@
 # AGENTS.md
 
-`BlueHeartsWorkShop/svelte-masonry` 저장소에서 작업하는 AI 에이전트를 위한 프로젝트 안내서입니다.
+`BlueHeartsWorkShop/masonry` 저장소에서 작업하는 AI 에이전트를 위한 프로젝트 안내서입니다.
 
 ## 프로젝트 개요
 
-- **목적** — CSS Grid 기반의 반응형 masonry 배치와 스크롤 앵커 보존을 제공하는 Svelte 5 라이브러리입니다. 코어는 프레임워크와 독립적으로 사용할 수 있습니다.
-- **현재 버전** — `0.1.0`.
-- **런타임 및 개발 도구** — Node `>=22`(CI는 Node 22·24 매트릭스, Pages·Release는 Node 24), `pnpm@12.29.0`, ESM 전용. Svelte 컴포넌트의 피어 의존성은 `svelte ^5.0.0`입니다.
+- **목적** — CSS Grid 기반의 반응형 masonry 배치, 스크롤 앵커 보존, DOM 가상화를 제공하는 멀티 프레임워크 모노레포입니다 (`@blueheartsworkshop/masonry`, `-react`, `-vue`, `-svelte`, `-wc`).
+- **현재 버전** — `0.1.0` (5개 패키지 동일 버전 유지).
+- **런타임 및 개발 도구** — Node `>=22`(CI는 Node 22·24 매트릭스, Pages·Release는 Node 24), `pnpm@12.29.0`, ESM 전용. 각 프레임워크 패키지는 해당 프레임워크만 피어 의존성으로 요구하며 코어·WC는 런타임 의존성 0개입니다.
 
 ## 저장소 구조
 
-### 라이브러리
+### 패키지 (`packages/*`)
 
-- `src/lib/index.ts` — Svelte 컴포넌트와 코어 API를 공개하는 패키지 진입점입니다.
-- `src/lib/core/` — 1패스 배치 엔진, 네이티브 지원 감지, 스크롤 앵커 보정, 지연 이미지 관찰자와 공개 타입입니다. `@blueheartsworkshop/svelte-masonry/core`에서 내보냅니다.
-- `src/lib/components/` — Svelte 5 Runes와 Snippets 기반의 `Masonry`, `MasonryImage`입니다.
-- `src/lib/styles/masonry.css` — 그리드, 컨테이너 쿼리, 네이티브 레이아웃 전환을 위한 스타일입니다. `@blueheartsworkshop/svelte-masonry/styles.css`에서 내보냅니다.
+- `packages/core` (`@blueheartsworkshop/masonry`) — 1패스 배치 엔진, 가상화 컨트롤러, 네이티브 지원 감지, 스크롤 앵커 보정, 지연 이미지 관찰자, DOM 옵저버 헬퍼(`dom.ts`), 통합 스타일시트(`styles.css`, `.bh-masonry*`).
+- `packages/react` (`@blueheartsworkshop/masonry-react`) — React 18/19 `Masonry`, `MasonryImage` (`tsc` 빌드).
+- `packages/vue` (`@blueheartsworkshop/masonry-vue`) — Vue 3.5+ `Masonry`, `MasonryImage` (`defineComponent` + `h()` render function, `tsc` 빌드).
+- `packages/svelte` (`@blueheartsworkshop/masonry-svelte`) — Svelte 5 Runes·Snippets 기반 `Masonry`, `MasonryImage` (`svelte-package` 빌드).
+- `packages/wc` (`@blueheartsworkshop/masonry-wc`) — Light DOM Custom Elements `<bh-masonry>`, `<bh-masonry-image>` (`tsc` 빌드).
 
 ### 데모, Playground, Storybook
 
 - `demo/`, `index.html` — `pnpm dev`로 실행하는 Vite 데모입니다. E2E 테스트의 대상이기도 합니다.
-- `site/` — GitHub Pages [인터랙티브 Playground](https://blueheartsworkshop.github.io/svelte-masonry/)입니다. 패키지 import를 `src/lib`로 alias하며 `site-dist/`에 빌드합니다. `site/App.svelte`에는 버전 배지가 있습니다.
+- `site/` — GitHub Pages [인터랙티브 Playground](https://blueheartsworkshop.github.io/masonry/)입니다. 패키지 import를 `packages/*`로 alias하며 `site-dist/`에 빌드합니다. `site/App.svelte`에는 버전 배지가 있습니다.
 - `stories/`, `.storybook/` — Storybook 11 스토리, MDX 소개 문서, 설정과 테마입니다. 배포본은 Playground 하위의 `/storybook/`입니다. `.storybook/storybook.lock`은 Storybook CLI만 쓰는 파일이므로 직접 수정하지 않습니다.
 
 ### 도구와 설정
 
-- `scripts/build.mjs` — `svelte-package` 실행 후 `.d.svelte.ts`와 `masonry.d.css.ts` 선언을 보충합니다.
+- `packages/svelte/scripts/build.mjs` — `svelte-package` 실행 후 `.d.svelte.ts` 선언과 `styles.css`를 보충합니다.
 - `scripts/check-release.mjs`, `scripts/check-packages.mjs` — 릴리스 검사와 패키지 검사입니다. 상세 내용은 `docs/releasing.ko.md`를 참고합니다.
 - `biome.json` — Biome lint·format 설정입니다(공백 2칸, 줄 폭 120, 큰따옴표, 세미콜론, trailing comma, import 정리).
 - `vite.config.ts` — 데모 개발 서버와 Vitest(jsdom, v8 coverage) 설정입니다.
@@ -36,7 +37,7 @@
 
 - `tests/unit/` — Vitest 단위·SSR 테스트입니다.
 - `tests/bdd/` — `@amiceli/vitest-cucumber` 기반 Gherkin 명세(`masonry.feature`)와 구현입니다.
-- `stryker.config.mjs`, `vitest.stryker.config.ts` — `src/lib/core/`의 뮤테이션 테스트 설정입니다. 보고서는 `reports/mutation/`에 생성합니다.
+- `stryker.config.mjs`, `vitest.stryker.config.ts` — `packages/core/src/`의 뮤테이션 테스트 설정입니다. 보고서는 `reports/mutation/`에 생성합니다.
 - `.github/workflows/mutation.yml` — 코어 또는 Stryker 설정 변경 시 뮤테이션 테스트를 실행합니다.
 - `tests/e2e/demo.spec.ts` — Playwright Chromium 동작 테스트입니다.
 - `tests/e2e/a11y.spec.ts` — `@axe-core/playwright`로 데모의 LTR·RTL 모드에서 WCAG 2.1 A·AA(2.0 태그 포함) 위반을 검사합니다.

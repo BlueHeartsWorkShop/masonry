@@ -4,11 +4,11 @@
 
 ## 진입점
 
-| 가져오기 경로                                   | 내보내는 항목과 용도                                                                                                                                                      |
-| ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `@blueheartsworkshop/svelte-masonry`            | `Masonry`, `MasonryImage`, 모든 코어 API를 제공합니다. `Masonry`를 가져오면 레이아웃 스타일시트도 로드됩니다. 컴포넌트에는 Svelte 5가 필요합니다.                         |
-| `@blueheartsworkshop/svelte-masonry/core`       | 프레임워크에 의존하지 않는 엔진, 헬퍼, TypeScript 타입을 제공합니다. 기본 그리드 스타일을 사용하려면 스타일시트를 별도로 가져옵니다.                                      |
-| `@blueheartsworkshop/svelte-masonry/styles.css` | 그리드 레이아웃, 이름이 지정된 쿼리 컨테이너, 네이티브 레이아웃 규칙, 끝 표시 요소 스타일을 제공합니다. 이미지 스타일은 `MasonryImage` 내부에 스코프가 지정되어 있습니다. |
+| 가져오기 경로                            | 내보내는 항목과 용도                                                                                                                                                      |
+| ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `@blueheartsworkshop/masonry-svelte`     | `Masonry`, `MasonryImage`, 모든 코어 API를 제공합니다. `Masonry`를 가져오면 레이아웃 스타일시트도 로드됩니다. 컴포넌트에는 Svelte 5가 필요합니다.                         |
+| `@blueheartsworkshop/masonry`            | 프레임워크에 의존하지 않는 엔진, 헬퍼, TypeScript 타입을 제공합니다. 기본 그리드 스타일을 사용하려면 스타일시트를 별도로 가져옵니다.                                      |
+| `@blueheartsworkshop/masonry/styles.css` | 그리드 레이아웃, 이름이 지정된 쿼리 컨테이너, 네이티브 레이아웃 규칙, 끝 표시 요소 스타일을 제공합니다. 이미지 스타일은 `MasonryImage` 내부에 스코프가 지정되어 있습니다. |
 
 ## `<Masonry>`
 
@@ -18,7 +18,7 @@
 | --------------------- | ---------------------------------------------- | ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `items`               | `T[]`                                          | `undefined`                              | 키를 기준으로 렌더링할 데이터입니다. `item`도 함께 전달합니다.                                                                                                                  |
 | `key`                 | `(item: T, index: number) => string \| number` | 항목 인덱스                              | 항목별 키를 반환합니다. 순서가 바뀌거나 중간에 삽입되는 목록에는 고유하고 안정적인 ID를 사용합니다.                                                                             |
-| `item`                | `Snippet<[T, number]>`                         | `undefined`                              | 항목과 0부터 시작하는 인덱스를 받아 `.sm-masonry-item` 래퍼 안에 렌더링합니다.                                                                                                  |
+| `item`                | `Snippet<[T, number]>`                         | `undefined`                              | 항목과 0부터 시작하는 인덱스를 받아 `.bh-masonry-item` 래퍼 안에 렌더링합니다.                                                                                                  |
 | `children`            | `Snippet`                                      | `undefined`                              | `items`와 `item` 중 하나라도 생략하면 그리드 안에 직접 렌더링합니다. 카드마다 직접 자식 HTML 요소 하나를 사용합니다.                                                            |
 | `columns`             | `number`                                       | `undefined` (CSS 가변 열)                | `1` 이상의 유한한 수를 내림한 정수로 `repeat(열 수, minmax(0, 1fr))`를 설정합니다. 나머지 값은 CSS 속성을 설정하지 않습니다.                                                    |
 | `minColumnWidth`      | `string`                                       | `undefined` (CSS 대체값 `16rem`)         | 가변 열의 최소 너비입니다. 기본 열 템플릿에서는 그리드 너비를 넘지 않습니다.                                                                                                    |
@@ -30,12 +30,12 @@
 | `scrollContainer`     | `HTMLElement \| Window \| null`                | `undefined` (그리드의 window)            | 스크롤 위치를 보존할 대상입니다. 요소를 전달하면 끝 표시 요소의 관찰 루트로도 사용합니다. 생략하거나 `null`을 넘기면 스크롤 보존에는 window, 교차 감지에는 뷰포트를 사용합니다. |
 | `observeItemResize`   | `boolean`                                      | `undefined` (동작상 `true`)              | 직접 자식 항목의 테두리 상자 크기 변화를 관찰합니다. `false`여도 그리드 자체는 관찰합니다.                                                                                      |
 | `dir`                 | `'ltr' \| 'rtl' \| 'auto'`                     | `undefined` (상속)                       | 바깥 래퍼에 HTML 방향을 지정합니다.                                                                                                                                             |
-| `class`               | `string`                                       | `undefined`                              | `.sm-masonry-wrapper`에 클래스를 추가합니다.                                                                                                                                    |
+| `class`               | `string`                                       | `undefined`                              | `.bh-masonry-wrapper`에 클래스를 추가합니다.                                                                                                                                    |
 | `onlayout`            | `(metrics: MasonryLayoutMetrics) => void`      | `undefined`                              | 레이아웃 계산이 완료될 때마다 지표의 스냅샷을 받습니다.                                                                                                                         |
 | `onreachend`          | `() => void`                                   | `undefined`                              | `hasMore`가 `true`이고 `loading`이 `false`일 때 끝 표시 요소가 교차 진입할 때마다 한 번 호출됩니다.                                                                             |
 | `reachEndMargin`      | `string`                                       | `'200px 0px'`                            | 끝 표시 요소를 감지하는 관찰자의 `rootMargin`입니다.                                                                                                                            |
-| `sentinel`            | `Snippet`                                      | `undefined`                              | 그리드 뒤의 `.sm-masonry-sentinel` 안에 렌더링합니다. `sentinel` 또는 `onreachend`가 있으면 해당 래퍼가 생성됩니다.                                                             |
-| `loading`             | `boolean`                                      | `false`                                  | 다음 페이지 요청 중 `onreachend` 중복 호출을 차단하고 `.sm-masonry-sentinel`에 `aria-busy="true"`를 설정합니다.                                                                 |
+| `sentinel`            | `Snippet`                                      | `undefined`                              | 그리드 뒤의 `.bh-masonry-sentinel` 안에 렌더링합니다. `sentinel` 또는 `onreachend`가 있으면 해당 래퍼가 생성됩니다.                                                             |
+| `loading`             | `boolean`                                      | `false`                                  | 다음 페이지 요청 중 `onreachend` 중복 호출을 차단하고 `.bh-masonry-sentinel`에 `aria-busy="true"`를 설정합니다.                                                                 |
 | `hasMore`             | `boolean`                                      | `true`                                   | `false`로 바꾸면 `onreachend` 관찰을 해제합니다. 선택적 `sentinel` 스니펫은 완료 안내 표시를 위해 유지됩니다.                                                                   |
 | `virtual`             | `boolean`                                      | `false`                                  | DOM 가상화(`position: absolute` + `translate3d` 윈도윙)를 켜 뷰포트와 `overscan` 범위의 항목만 마운트합니다. `items`와 `item`이 필요합니다.                                     |
 | `overscan`            | `number`                                       | `300`                                    | `virtual` 모드에서 뷰포트 위·아래로 여유 있게 유지할 픽셀 범위입니다.                                                                                                           |
@@ -49,17 +49,17 @@
 
 | 선택자 또는 속성                  | 의미                                                                                                                                                                                                                   |
 | --------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `.sm-masonry-wrapper`             | `masonry`라는 이름의 인라인 크기 쿼리 컨테이너 역할을 하는 바깥 요소입니다.                                                                                                                                            |
-| `.sm-masonry`                     | 내부 레이아웃 그리드입니다.                                                                                                                                                                                            |
-| `.sm-masonry-item`                | 데이터 모드에서 생성하는 항목 래퍼입니다.                                                                                                                                                                              |
-| `.sm-masonry-sentinel`            | 그리드 뒤에 선택적으로 렌더링하는 형제 요소입니다. 최소 블록 크기는 `1px`이며 브라우저 스크롤 앵커 후보에서 제외됩니다.                                                                                                |
+| `.bh-masonry-wrapper`             | `masonry`라는 이름의 인라인 크기 쿼리 컨테이너 역할을 하는 바깥 요소입니다.                                                                                                                                            |
+| `.bh-masonry`                     | 내부 레이아웃 그리드입니다.                                                                                                                                                                                            |
+| `.bh-masonry-item`                | 데이터 모드에서 생성하는 항목 래퍼입니다.                                                                                                                                                                              |
+| `.bh-masonry-sentinel`            | 그리드 뒤에 선택적으로 렌더링하는 형제 요소입니다. 최소 블록 크기는 `1px`이며 브라우저 스크롤 앵커 후보에서 제외됩니다.                                                                                                |
 | `data-masonry-mode`               | 그리드에 `"native"`, `"js"`, 또는 `"virtual"`이 설정됩니다.                                                                                                                                                            |
 | `data-masonry-native`             | 비가상화 모드에서 `'auto'` 또는 `'force'`일 때 처음에 `"true"`를 렌더링해 하이드레이션 전에도 CSS가 네이티브 규칙을 적용할 수 있게 합니다. 연결된 엔진은 네이티브 모드에서 `"true"`를 유지하고 JS 모드에서 제거합니다. |
 | `data-masonry-content-visibility` | 비가상화 모드에서 `contentVisibility`가 켜지면 `"auto"`로 설정됩니다.                                                                                                                                                  |
 
 ### CSS 사용자 정의 속성
 
-`.sm-masonry`에 지정하거나 상위 요소에서 상속할 수 있습니다. 스타일 관련 prop을 전달하면 그리드에 인라인 사용자 정의 속성이 지정됩니다. 스타일시트에서 관리할 값은 해당 prop을 생략합니다.
+`.bh-masonry`에 지정하거나 상위 요소에서 상속할 수 있습니다. 스타일 관련 prop을 전달하면 그리드에 인라인 사용자 정의 속성이 지정됩니다. 스타일시트에서 관리할 값은 해당 prop을 생략합니다.
 
 | 속성                       | Prop             | CSS 대체값                                                                       |
 | -------------------------- | ---------------- | -------------------------------------------------------------------------------- |
@@ -92,10 +92,10 @@
 
 | 선택자                         | 스타일과 상태                                                                                                                           |
 | ------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------- |
-| `.sm-masonry-image`            | `overflow: hidden`을 사용하는 래퍼입니다. 종횡비를 알 수 있으면 인라인 `aspect-ratio`를 지정합니다.                                     |
-| `.sm-masonry-image.pending`    | 현재 소스의 로드 결과를 기다리는 래퍼입니다. 스켈레톤에 `1.5s linear infinite` 애니메이션이 적용되며 로드 성공 또는 오류 시 중지됩니다. |
-| `.sm-masonry-image img`        | `object-fit: cover`로 래퍼의 두 논리 축을 채우고, 처음에는 `opacity: 0`이며 `decoding="async"`를 사용합니다.                            |
-| `.sm-masonry-image img.loaded` | 로드에 성공하면 `200ms ease` 전환으로 `opacity: 1`이 됩니다. 모션 감소 설정은 기본 애니메이션과 전환을 끕니다.                          |
+| `.bh-masonry-image`            | `overflow: hidden`을 사용하는 래퍼입니다. 종횡비를 알 수 있으면 인라인 `aspect-ratio`를 지정합니다.                                     |
+| `.bh-masonry-image.pending`    | 현재 소스의 로드 결과를 기다리는 래퍼입니다. 스켈레톤에 `1.5s linear infinite` 애니메이션이 적용되며 로드 성공 또는 오류 시 중지됩니다. |
+| `.bh-masonry-image img`        | `object-fit: cover`로 래퍼의 두 논리 축을 채우고, 처음에는 `opacity: 0`이며 `decoding="async"`를 사용합니다.                            |
+| `.bh-masonry-image img.loaded` | 로드에 성공하면 `200ms ease` 전환으로 `opacity: 1`이 됩니다. 모션 감소 설정은 기본 애니메이션과 전환을 끕니다.                          |
 
 ## 코어 API
 
@@ -106,7 +106,7 @@ new MasonryEngine(container: HTMLElement, options?: MasonryOptions)
 createMasonry(container: HTMLElement, options?: MasonryOptions): MasonryEngine
 ```
 
-두 방식 모두 기존 그리드 요소에 엔진을 연결하고 모드 속성을 설정한 뒤 첫 레이아웃을 예약합니다. 기본 스타일시트를 쓰려면 요소에 `class="sm-masonry"`를 지정합니다. 엔진은 직접 자식 HTML 요소를 DOM 순서대로 선택하며 `itemSelector`로 필터링할 수 있습니다. 항목의 인라인 `margin-block-start`는 배치에 사용합니다.
+두 방식 모두 기존 그리드 요소에 엔진을 연결하고 모드 속성을 설정한 뒤 첫 레이아웃을 예약합니다. 기본 스타일시트를 쓰려면 요소에 `class="bh-masonry"`를 지정합니다. 엔진은 직접 자식 HTML 요소를 DOM 순서대로 선택하며 `itemSelector`로 필터링할 수 있습니다. 항목의 인라인 `margin-block-start`는 배치에 사용합니다.
 
 | 메서드                               | 동작                                                                                                                 |
 | ------------------------------------ | -------------------------------------------------------------------------------------------------------------------- |
@@ -132,7 +132,7 @@ controller.measure(key, height);
 const window = controller.compute(keys, options, viewportTop, viewportHeight);
 ```
 
-`@blueheartsworkshop/svelte-masonry/core`에서 제공하는 DOM 독립 윈도윙 프리미티브입니다. `computeVirtualLayout`은 가장 짧은 열에 항목을 배치해 물리적 `left`/`top` 좌표(`rtl` 지원)를 계산하고, `sliceVirtualWindow`는 열별 이진 탐색($O(C \log(N/C))$)으로 `[viewportTop - overscan, viewportTop + viewportHeight + overscan]`과 겹치는 항목만 원본 인덱스 순으로 반환합니다.
+`@blueheartsworkshop/masonry`에서 제공하는 DOM 독립 윈도윙 프리미티브입니다. `computeVirtualLayout`은 가장 짧은 열에 항목을 배치해 물리적 `left`/`top` 좌표(`rtl` 지원)를 계산하고, `sliceVirtualWindow`는 열별 이진 탐색($O(C \log(N/C))$)으로 `[viewportTop - overscan, viewportTop + viewportHeight + overscan]`과 겹치는 항목만 원본 인덱스 순으로 반환합니다.
 
 ### `ScrollPreserver`
 
@@ -160,13 +160,13 @@ restore(snapshot: Snapshot): number
 
 두 JavaScript 진입점에서 타입으로 가져올 수 있습니다.
 
-| 타입                     | 정의                                                                                                                                                                                                                                                    |
-| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `NativeMasonryMode`      | `'auto' \| 'force' \| 'off'`                                                                                                                                                                                                                            |
-| `NativeMasonrySupport`   | `'grid-lanes' \| 'masonry' \| 'none'`                                                                                                                                                                                                                   |
-| `ScrollPreserveStrategy` | `'anchor' \| 'none'`                                                                                                                                                                                                                                    |
-| `MasonryLayoutMetrics`   | `{ columnCount: number; itemCount: number; mode: 'native' \| 'js' }`                                                                                                                                                                                    |
-| `Snapshot`               | `{ anchor: HTMLElement \| null; beforeTop: number; scrollTop: number }`. 스크롤 스냅샷의 export 이름은 `Snapshot`입니다. 로컬 이름을 바꾸려면 `import type { Snapshot as ScrollSnapshot } from '@blueheartsworkshop/svelte-masonry/core'`를 사용합니다. |
+| 타입                     | 정의                                                                                                                                                                                                                                        |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `NativeMasonryMode`      | `'auto' \| 'force' \| 'off'`                                                                                                                                                                                                                |
+| `NativeMasonrySupport`   | `'grid-lanes' \| 'masonry' \| 'none'`                                                                                                                                                                                                       |
+| `ScrollPreserveStrategy` | `'anchor' \| 'none'`                                                                                                                                                                                                                        |
+| `MasonryLayoutMetrics`   | `{ columnCount: number; itemCount: number; mode: 'native' \| 'js' }`                                                                                                                                                                        |
+| `Snapshot`               | `{ anchor: HTMLElement \| null; beforeTop: number; scrollTop: number }`. 스크롤 스냅샷의 export 이름은 `Snapshot`입니다. 로컬 이름을 바꾸려면 `import type { Snapshot as ScrollSnapshot } from '@blueheartsworkshop/masonry'`를 사용합니다. |
 
 ### `MasonryOptions`
 

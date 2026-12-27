@@ -1,11 +1,24 @@
 <script lang="ts" generics="T">
+import type {
+  MasonryEngine,
+  MasonryLayoutMetrics,
+  NativeMasonryMode,
+  ScrollPreserveStrategy,
+} from "@blueheartsworkshop/masonry";
+import {
+  createMasonry,
+  observeSentinel,
+  observeVirtualItemHeight,
+  observeVirtualViewport,
+  readVirtualViewportMetrics,
+  resolveColumnGeometry,
+  resolveColumnTracks,
+  resolveIntrinsicSize,
+  VirtualMasonryController,
+} from "@blueheartsworkshop/masonry";
 import type { Snippet } from "svelte";
 import { untrack } from "svelte";
-import type { MasonryEngine } from "../core/engine.js";
-import { createMasonry } from "../core/engine.js";
-import type { MasonryLayoutMetrics, NativeMasonryMode, ScrollPreserveStrategy } from "../core/types.js";
-import { resolveColumnGeometry, VirtualMasonryController } from "../core/virtual.js";
-import "../styles/masonry.css";
+import "@blueheartsworkshop/masonry/styles.css";
 
 interface Props {
   items?: T[];
@@ -65,15 +78,6 @@ let {
   hasMore = true,
 }: Props = $props();
 
-function parseCssLength(value: string | undefined, rootFontSize: number, fallback: number): number {
-  if (!value) return fallback;
-  const trimmed = value.trim();
-  const numeric = Number.parseFloat(trimmed);
-  if (!Number.isFinite(numeric)) return fallback;
-  if (trimmed.endsWith("rem")) return numeric * rootFontSize;
-  return numeric;
-}
-
 let grid = $state<HTMLDivElement>();
 let sentinelElement = $state<HTMLDivElement>();
 let engine = $state.raw<MasonryEngine>();
@@ -92,14 +96,8 @@ let measureVersion = $state(0);
 const keys = $derived(items?.map((value, index) => key?.(value, index) ?? index) ?? []);
 const isVirtual = $derived(Boolean(virtual && items && item));
 const useContentVisibility = $derived(!isVirtual && (contentVisibility === true || contentVisibility === "auto"));
-const resolvedIntrinsicSize = $derived(
-  useContentVisibility ? (intrinsicSize ?? `auto none auto ${estimatedItemHeight}px`) : undefined,
-);
-const columnTracks = $derived(
-  columns !== undefined && Number.isFinite(columns) && columns >= 1
-    ? `repeat(${Math.floor(columns)}, minmax(0, 1fr))`
-    : undefined,
-);
+const resolvedIntrinsicSize = $derived(resolveIntrinsicSize(useContentVisibility, intrinsicSize, estimatedItemHeight));
+const columnTracks = $derived(resolveColumnTracks(columns));
 
 const virtualGeometry = $derived(
   resolveColumnGeometry(containerWidth, columns, resolvedMinColWidth, resolvedColumnGap),
@@ -123,52 +121,11 @@ const virtualWindow = $derived.by(() => {
   );
 });
 
-function readVirtualMetrics(element: HTMLElement): void {
-  const view = element.ownerDocument.defaultView;
-  if (!view) return;
-
-  const style = view.getComputedStyle(element);
-  const rootFontSize = Number.parseFloat(view.getComputedStyle(element.ownerDocument.documentElement).fontSize) || 16;
-  const gridRect = element.getBoundingClientRect();
-  const width = element.clientWidth || gridRect.width;
-  if (width > 0) containerWidth = width;
-
-  resolvedRowGap = parseCssLength(rowGap ?? gap ?? style.rowGap, rootFontSize, 16);
-  resolvedColumnGap = parseCssLength(columnGap ?? gap ?? style.columnGap, rootFontSize, 16);
-  resolvedMinColWidth = parseCssLength(minColumnWidth, rootFontSize, 16 * rootFontSize);
-  isRtl = dir === "rtl" || (dir !== "ltr" && style.direction === "rtl");
-
-  const scroller = scrollContainer;
-  if (scroller && !("scrollY" in scroller)) {
-    const scrollerRect = scroller.getBoundingClientRect();
-    viewportTop = Math.max(0, scrollerRect.top - gridRect.top);
-    viewportHeight = scroller.clientHeight || scrollerRect.height || 600;
-  } else {
-    viewportTop = Math.max(0, -gridRect.top);
-    viewportHeight = view.innerHeight || 900;
-  }
-}
-
 function measureVirtualItem(itemKey: string | number) {
-  return (node: HTMLElement) => {
-    const height = node.getBoundingClientRect().height;
-    if (virtualController.measure(itemKey, height)) {
+  return (node: HTMLElement) =>
+    observeVirtualItemHeight(node, itemKey, virtualController, () => {
       measureVersion += 1;
-    }
-
-    const observer =
-      typeof ResizeObserver === "undefined"
-        ? null
-        : new ResizeObserver((entries) => {
-            const entry = entries[0];
-            const nextHeight = entry?.borderBoxSize?.[0]?.blockSize ?? node.getBoundingClientRect().height;
-            if (virtualController.measure(itemKey, nextHeight)) {
-              measureVersion += 1;
-            }
-          });
-    observer?.observe(node, { box: "border-box" });
-    return () => observer?.disconnect();
-  };
+    });
 }
 
 $effect(() => {
@@ -193,39 +150,20 @@ $effect(() => {
   if (!grid || !isVirtual) return;
 
   const element = grid;
-  element.dataset.masonryMode = "virtual";
-  void [columns, minColumnWidth, gap, rowGap, columnGap, dir, scrollContainer];
-  const view = element.ownerDocument.defaultView;
-  let frame: number | null = null;
-
-  const scheduleRead = () => {
-    if (!view || frame !== null) return;
-    if (typeof view.requestAnimationFrame === "function") {
-      frame = view.requestAnimationFrame(() => {
-        frame = null;
-        readVirtualMetrics(element);
-      });
-    } else {
-      readVirtualMetrics(element);
-    }
-  };
-
-  readVirtualMetrics(element);
-
-  const resizeObserver = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(scheduleRead);
-  resizeObserver?.observe(element);
-
-  const scrollTarget: EventTarget | null = scrollContainer ?? view;
-  scrollTarget?.addEventListener("scroll", scheduleRead, { passive: true });
-  view?.addEventListener("resize", scheduleRead, { passive: true });
-
-  return () => {
-    if (frame !== null) view?.cancelAnimationFrame(frame);
-    resizeObserver?.disconnect();
-    scrollTarget?.removeEventListener("scroll", scheduleRead);
-    view?.removeEventListener("resize", scheduleRead);
-    if (element.dataset.masonryMode === "virtual") delete element.dataset.masonryMode;
-  };
+  void columns;
+  return observeVirtualViewport(
+    element,
+    { minColumnWidth, gap, rowGap, columnGap, dir, scrollContainer },
+    (metrics) => {
+      containerWidth = metrics.containerWidth;
+      resolvedRowGap = metrics.rowGap;
+      resolvedColumnGap = metrics.columnGap;
+      resolvedMinColWidth = metrics.minColWidth;
+      isRtl = metrics.isRtl;
+      viewportTop = metrics.viewportTop;
+      viewportHeight = metrics.viewportHeight;
+    },
+  );
 });
 
 $effect(() => {
@@ -262,29 +200,27 @@ $effect(() => {
   const element = sentinelElement;
   const callback = onreachend;
   void keys.length;
-  if (!element || !callback || !hasMore || loading || typeof IntersectionObserver === "undefined") return;
+  if (!element || !callback) return;
 
-  const root = scrollContainer && !("scrollY" in scrollContainer) ? scrollContainer : null;
-  let triggered = false;
-  const observer = new IntersectionObserver(
-    (entries) => {
-      const intersecting = entries.some((entry) => entry.isIntersecting);
-      if (intersecting && !triggered) {
-        triggered = true;
-        callback();
-      } else if (!intersecting) {
-        triggered = false;
-      }
-    },
-    { root, rootMargin: reachEndMargin },
-  );
-  observer.observe(element);
-  return () => observer.disconnect();
+  return observeSentinel(element, { scrollContainer, rootMargin: reachEndMargin, hasMore, loading }, callback);
 });
 
 export function relayout(): void {
   if (isVirtual && grid) {
-    readVirtualMetrics(grid);
+    const metrics = readVirtualViewportMetrics(
+      grid,
+      { minColumnWidth, gap, rowGap, columnGap, dir, scrollContainer },
+      containerWidth,
+    );
+    if (metrics) {
+      containerWidth = metrics.containerWidth;
+      resolvedRowGap = metrics.rowGap;
+      resolvedColumnGap = metrics.columnGap;
+      resolvedMinColWidth = metrics.minColWidth;
+      isRtl = metrics.isRtl;
+      viewportTop = metrics.viewportTop;
+      viewportHeight = metrics.viewportHeight;
+    }
     measureVersion += 1;
   } else {
     engine?.refresh();
@@ -292,9 +228,9 @@ export function relayout(): void {
 }
 </script>
 
-<div class={['sm-masonry-wrapper', className]} {dir}>
+<div class={['bh-masonry-wrapper', className]} {dir}>
   <div
-    class="sm-masonry"
+    class="bh-masonry"
     bind:this={grid}
     data-masonry-mode={isVirtual ? 'virtual' : undefined}
     data-masonry-native={!isVirtual && native !== 'off' ? 'true' : undefined}
@@ -310,7 +246,7 @@ export function relayout(): void {
     {#if isVirtual && items && item}
       {#each virtualWindow.items as entry (keys[entry.index])}
         <div
-          class="sm-masonry-item"
+          class="bh-masonry-item"
           data-masonry-index={entry.index}
           style:width={`${entry.width}px`}
           style:transform={`translate3d(${entry.left}px, ${entry.top}px, 0)`}
@@ -321,7 +257,7 @@ export function relayout(): void {
       {/each}
     {:else if items && item}
       {#each items as value, index (keys[index])}
-        <div class="sm-masonry-item">
+        <div class="bh-masonry-item">
           {@render item(value, index)}
         </div>
       {/each}
@@ -331,7 +267,7 @@ export function relayout(): void {
   </div>
 
   {#if onreachend || sentinel}
-    <div class="sm-masonry-sentinel" aria-busy={loading ? 'true' : undefined} bind:this={sentinelElement}>
+    <div class="bh-masonry-sentinel" aria-busy={loading ? 'true' : undefined} bind:this={sentinelElement}>
       {@render sentinel?.()}
     </div>
   {/if}

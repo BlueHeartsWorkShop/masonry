@@ -1,0 +1,56 @@
+{
+  "name": "@blueheartsworkshop/masonry-react",
+  "version": "0.1.0",
+  "description": "Responsive masonry for React 18/19 with scroll preservation, native CSS enhancement, DOM virtualization, and lazy image loading.",
+  "keywords": [
+    "react",
+    "masonry",
+    "css-grid",
+    "grid-lanes",
+    "layout",
+    "virtualization",
+    "scroll-preservation",
+    "typescript"
+  ],
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/BlueHeartsWorkShop/masonry.git",
+    "directory": "packages/react"
+  },
+  "homepage": "https://github.com/BlueHeartsWorkShop/masonry#readme",
+  "bugs": {
+    "url": "https://github.com/BlueHeartsWorkShop/masonry/issues"
+  },
+  "author": "BlueHeartsWorkShop (https://github.com/BlueHeartsWorkShop)",
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./styles.css": "./dist/styles.css"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "dependencies": {
+    "@blueheartsworkshop/masonry": "workspace:*"
+  },
+  "peerDependencies": {
+    "react": "^18.0.0 || ^19.0.0",
+    "react-dom": "^18.0.0 || ^19.0.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && node -e \"const fs=require('node:fs');fs.copyFileSync('../core/src/styles.css','dist/styles.css')\"",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  }
+}

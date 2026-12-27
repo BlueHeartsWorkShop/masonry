@@ -2,7 +2,7 @@
 
 [한국어](./CHANGELOG.ko.md)
 
-All notable changes to `@blueheartsworkshop/svelte-masonry` are recorded here. The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
+All notable changes to `@blueheartsworkshop/masonry` and its framework adapters (`-react`, `-vue`, `-svelte`, `-wc`) are recorded here. The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
@@ -10,7 +10,8 @@ All notable changes to `@blueheartsworkshop/svelte-masonry` are recorded here. T
 
 ### Added
 
-- Initial clean-room release of `@blueheartsworkshop/svelte-masonry`.
+- Initial multi-framework monorepo release: `@blueheartsworkshop/masonry` (core), `@blueheartsworkshop/masonry-react`, `@blueheartsworkshop/masonry-vue`, `@blueheartsworkshop/masonry-svelte`, and `@blueheartsworkshop/masonry-wc`.
+- DOM virtualization (`VirtualMasonryController`, `virtual`, `overscan`, `estimatedItemHeight`), lightweight `content-visibility: auto` + `contain-intrinsic-size`, and pagination sentinel guards (`loading`, `hasMore`) across all adapters.
 - BDD specs with `@amiceli/vitest-cucumber` and Stryker mutation testing of the core.
 - Framework-agnostic `MasonryEngine` and `computeMasonryOffsets` for one-pass vertical packing with CSS Grid and `margin-block-start`.
 - `ScrollPreserver` for anchor-based scroll compensation in the window or an element scroll container during JavaScript packing.
@@ -27,5 +28,5 @@ All notable changes to `@blueheartsworkshop/svelte-masonry` are recorded here. T
 - Vitest unit and SSR tests with v8 coverage reports.
 - Playwright end-to-end tests in Chromium, including automated WCAG 2.1 A and AA checks with `@axe-core/playwright` for the demo in LTR and RTL.
 
-[Unreleased]: https://github.com/BlueHeartsWorkShop/svelte-masonry/compare/v0.1.0...HEAD
-[0.1.0]: https://github.com/BlueHeartsWorkShop/svelte-masonry/releases/tag/v0.1.0
+[Unreleased]: https://github.com/BlueHeartsWorkShop/masonry/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/BlueHeartsWorkShop/masonry/releases/tag/v0.1.0

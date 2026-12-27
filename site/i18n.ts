@@ -13,7 +13,7 @@ export const messages = {
     theme: "Theme",
     themes: { light: "Light", system: "System", dark: "Dark" },
     heroLead: "Masonry for",
-    heroAccent: "Svelte 5.",
+    heroAccent: "every framework.",
     introduction:
       "Pack cards of any height, keep your scroll position, and use native CSS where the browser supports it.",
     tryPlayground: "Try the playground",
@@ -78,7 +78,7 @@ export const messages = {
     ],
     api: "Quick API reference",
     apiIntro:
-      "Install the package, then use the Svelte components or attach the framework-independent engine to a grid.",
+      "Install the adapter for React, Vue 3, Svelte 5, or Web Components — or attach the framework-independent core directly to a grid.",
     entity: "Prop or API",
     defaults: "Default",
     description: "Description",
@@ -113,7 +113,7 @@ export const messages = {
         "Framework-agnostic height cache and O(C log(N/C)) viewport window slicer.",
       ],
     ],
-    footer: "MIT licensed · Built for Svelte 5",
+    footer: "MIT licensed · React · Vue 3 · Svelte 5 · Web Components",
   },
   ko: {
     skip: "본문으로 건너뛰기",
@@ -126,7 +126,7 @@ export const messages = {
     language: "언어",
     theme: "테마",
     themes: { light: "라이트", system: "시스템", dark: "다크" },
-    heroLead: "Svelte 5용",
+    heroLead: "멀티 프레임워크",
     heroAccent: "masonry",
     introduction:
       "높이가 다른 카드를 촘촘히 배치하고 스크롤 위치를 보존하며, 브라우저가 지원하면 네이티브 CSS masonry를 사용합니다.",
@@ -185,7 +185,8 @@ export const messages = {
       ["이미지 지연 로딩", "MasonryImage는 이미지 크기에 맞춰 공간을 확보하고 뷰포트에 가까워지면 로딩을 시작합니다."],
     ],
     api: "빠른 API 레퍼런스",
-    apiIntro: "패키지를 설치한 뒤 Svelte 컴포넌트를 사용하거나 프레임워크 독립 엔진을 그리드에 연결하세요.",
+    apiIntro:
+      "React · Vue 3 · Svelte 5 · Web Components 어댑터를 설치하거나 프레임워크 독립 코어를 그리드에 직접 연결하세요.",
     entity: "속성 또는 API",
     defaults: "기본값",
     description: "설명",
@@ -220,6 +221,6 @@ export const messages = {
         "프레임워크 독립 높이 캐시 및 O(C log(N/C)) 뷰포트 윈도윙 컨트롤러입니다.",
       ],
     ],
-    footer: "MIT 라이선스 · Svelte 5 지원",
+    footer: "MIT 라이선스 · React · Vue 3 · Svelte 5 · Web Components",
   },
 };

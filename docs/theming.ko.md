@@ -2,7 +2,7 @@
 
 [English](./theming.md) · [← README](../README.md)
 
-`@blueheartsworkshop/svelte-masonry`는 레이아웃과 이미지 로딩 스타일만 제공합니다. 카드 색상, 타이포그래피, 테마는 앱에서 정합니다.
+`@blueheartsworkshop/masonry-svelte`는 레이아웃과 이미지 로딩 스타일만 제공합니다. 카드 색상, 타이포그래피, 테마는 앱에서 정합니다.
 
 ## 사용자 정의 속성
 
@@ -22,12 +22,12 @@
 
 ```svelte
 <style>
-  :global(.gallery > .sm-masonry) {
+  :global(.gallery > .bh-masonry) {
     --masonry-gap: 0.75rem;
   }
 
   @container masonry (inline-size >= 48rem) {
-    :global(.gallery > .sm-masonry) {
+    :global(.gallery > .bh-masonry) {
       --masonry-gap: 1.25rem;
     }
   }
@@ -42,7 +42,7 @@
 <MasonryImage class="photo" src="/photos/coast.jpg" alt="바위 해안" width={1200} height={800} />
 
 <style>
-  :global(:root.dark .photo.sm-masonry-image.pending) {
+  :global(:root.dark .photo.bh-masonry-image.pending) {
     background: linear-gradient(100deg, #2b2d27 20%, #3a3c34 45%, #2b2d27 70%) 100% / 220% 100%;
   }
 </style>
@@ -60,17 +60,17 @@
 
 ```svelte
 <style>
-  :global(.photo.sm-masonry-image.pending) {
+  :global(.photo.bh-masonry-image.pending) {
     background: #e8e2d8;
     animation: none;
   }
 
-  :global(.photo.sm-masonry-image img) {
+  :global(.photo.bh-masonry-image img) {
     transition-duration: 320ms;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    :global(.photo.sm-masonry-image img) {
+    :global(.photo.bh-masonry-image img) {
       transition: none;
     }
   }

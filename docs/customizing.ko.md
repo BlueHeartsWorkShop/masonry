@@ -8,7 +8,7 @@
 
 ```svelte
 <script>
-  import { Masonry } from '@blueheartsworkshop/svelte-masonry';
+  import { Masonry } from '@blueheartsworkshop/masonry-svelte';
 </script>
 
 <Masonry class="gallery">
@@ -18,20 +18,20 @@
 </Masonry>
 
 <style>
-  :global(.gallery > .sm-masonry) {
+  :global(.gallery > .bh-masonry) {
     --masonry-columns: minmax(0, 1fr);
     --masonry-gap: 0.75rem;
   }
 
   @container masonry (inline-size >= 32rem) {
-    :global(.gallery > .sm-masonry) {
+    :global(.gallery > .bh-masonry) {
       --masonry-columns: repeat(2, minmax(0, 1fr));
       --masonry-col-gap: 1rem;
     }
   }
 
   @container masonry (inline-size >= 56rem) {
-    :global(.gallery > .sm-masonry) {
+    :global(.gallery > .bh-masonry) {
       --masonry-columns: repeat(3, minmax(0, 1fr));
       --masonry-row-gap: 1.25rem;
     }
@@ -47,7 +47,7 @@
 | 중단점별로 열 개수 지정           | 위 예시처럼 `@container` 규칙에서 `--masonry-columns`를 설정합니다.                                                                            |
 | 가용 너비에 들어가는 만큼 열 생성 | `columns`와 `--masonry-columns`를 생략하고 `minColumnWidth="14rem"` 또는 CSS의 `--masonry-min-col-width`를 사용합니다. 기본값은 `16rem`입니다. |
 
-가변 열 템플릿은 `auto-fill`을 사용하며 최소 너비를 `100%`로 제한해 좁은 그리드에도 한 열이 들어갈 수 있습니다. `--masonry-gap`은 두 축에 공통으로 적용됩니다. 축마다 조절하려면 `--masonry-row-gap` 또는 `--masonry-col-gap`을 설정합니다. 코어 API에서는 `@blueheartsworkshop/svelte-masonry/styles.css`를 가져온 뒤 `.sm-masonry`를 `.sm-masonry-wrapper`로 감싸면 같은 이름의 쿼리 컨테이너를 사용할 수 있습니다.
+가변 열 템플릿은 `auto-fill`을 사용하며 최소 너비를 `100%`로 제한해 좁은 그리드에도 한 열이 들어갈 수 있습니다. `--masonry-gap`은 두 축에 공통으로 적용됩니다. 축마다 조절하려면 `--masonry-row-gap` 또는 `--masonry-col-gap`을 설정합니다. 코어 API에서는 `@blueheartsworkshop/masonry/styles.css`를 가져온 뒤 `.bh-masonry`를 `.bh-masonry-wrapper`로 감싸면 같은 이름의 쿼리 컨테이너를 사용할 수 있습니다.
 
 ## 중첩 스크롤 컨테이너
 
@@ -55,7 +55,7 @@
 
 ```svelte
 <script lang="ts">
-  import { Masonry } from '@blueheartsworkshop/svelte-masonry';
+  import { Masonry } from '@blueheartsworkshop/masonry-svelte';
 
   let panel = $state<HTMLDivElement>();
 </script>
@@ -84,7 +84,7 @@
 ```svelte
 <script lang="ts">
   import { untrack } from 'svelte';
-  import { Masonry } from '@blueheartsworkshop/svelte-masonry';
+  import { Masonry } from '@blueheartsworkshop/masonry-svelte';
 
   type Card = { id: string; title: string };
   type Page = { cards: Card[]; nextCursor: string | null };
@@ -149,7 +149,7 @@
 ```svelte
 <script lang="ts">
   import { tick } from 'svelte';
-  import { Masonry } from '@blueheartsworkshop/svelte-masonry';
+  import { Masonry } from '@blueheartsworkshop/masonry-svelte';
 
   let grid: { relayout(): void } | undefined = $state();
   let expanded = $state(false);
@@ -179,7 +179,7 @@
 
 ```svelte
 <script>
-  import { MasonryImage } from '@blueheartsworkshop/svelte-masonry';
+  import { MasonryImage } from '@blueheartsworkshop/masonry-svelte';
 </script>
 
 <MasonryImage
@@ -192,13 +192,13 @@
 />
 
 <style>
-  :global(.gallery-photo.sm-masonry-image.pending) {
+  :global(.gallery-photo.bh-masonry-image.pending) {
     background: linear-gradient(100deg, #dce5ee 20%, #f3f8fc 45%, #dce5ee 70%)
       100% / 220% 100%;
     animation: photo-shimmer 1.8s linear infinite;
   }
 
-  :global(.gallery-photo.sm-masonry-image img) {
+  :global(.gallery-photo.bh-masonry-image img) {
     transition: opacity 320ms ease-out;
   }
 
@@ -207,8 +207,8 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    :global(.gallery-photo.sm-masonry-image.pending) { animation: none; }
-    :global(.gallery-photo.sm-masonry-image img) { transition: none; }
+    :global(.gallery-photo.bh-masonry-image.pending) { animation: none; }
+    :global(.gallery-photo.bh-masonry-image img) { transition: none; }
   }
 </style>
 ```

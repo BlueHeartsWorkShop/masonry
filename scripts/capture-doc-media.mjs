@@ -75,7 +75,7 @@ function serveStaticDir(dir) {
 
 async function waitForMasonryImages(page) {
   await page.evaluate(async () => {
-    const imgs = Array.from(document.querySelectorAll(".sm-masonry img"));
+    const imgs = Array.from(document.querySelectorAll(".bh-masonry img"));
     await Promise.all(
       imgs.map((img) =>
         img.complete
@@ -109,8 +109,8 @@ async function main() {
     async function capturePlayground(filename, { lang, theme, rtl = false }) {
       await page.addInitScript(
         ({ nextLang, nextTheme }) => {
-          localStorage.setItem("svelte-masonry:language", nextLang);
-          localStorage.setItem("svelte-masonry:theme", nextTheme);
+          localStorage.setItem("bh-masonry:language", nextLang);
+          localStorage.setItem("bh-masonry:theme", nextTheme);
         },
         { nextLang: lang, nextTheme: theme },
       );
@@ -130,7 +130,7 @@ async function main() {
 
       const playground = page
         .locator("#playground, section")
-        .filter({ has: page.locator(".sm-masonry") })
+        .filter({ has: page.locator(".bh-masonry") })
         .first();
       await playground.scrollIntoViewIfNeeded();
       await waitForMasonryImages(page);
@@ -147,8 +147,8 @@ async function main() {
 
     // Integrated Docs site screenshot (/docs/api/)
     await page.addInitScript(() => {
-      localStorage.setItem("svelte-masonry:language", "en");
-      localStorage.setItem("svelte-masonry:theme", "light");
+      localStorage.setItem("bh-masonry:language", "en");
+      localStorage.setItem("bh-masonry:theme", "light");
     });
     await page.goto(`${siteUrl}docs/api/`, { waitUntil: "networkidle" });
     await page.waitForTimeout(350);
@@ -163,15 +163,15 @@ async function main() {
     });
     const gifPage = await gifContext.newPage();
     await gifPage.addInitScript(() => {
-      localStorage.setItem("svelte-masonry:language", "en");
-      localStorage.setItem("svelte-masonry:theme", "light");
+      localStorage.setItem("bh-masonry:language", "en");
+      localStorage.setItem("bh-masonry:theme", "light");
     });
     await gifPage.goto(siteUrl, { waitUntil: "networkidle" });
     await gifPage.waitForTimeout(350);
 
     const playground = gifPage
       .locator("#playground, section")
-      .filter({ has: gifPage.locator(".sm-masonry") })
+      .filter({ has: gifPage.locator(".bh-masonry") })
       .first();
     await playground.scrollIntoViewIfNeeded();
     await waitForMasonryImages(gifPage);

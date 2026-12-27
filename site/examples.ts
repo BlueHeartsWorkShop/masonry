@@ -1,6 +1,8 @@
 export const exampleTabs = [
+  { title: "React", file: "Gallery.tsx" },
+  { title: "Vue 3", file: "Gallery.vue" },
   { title: "Svelte 5", file: "Gallery.svelte" },
-  { title: "MasonryImage", file: "ImageGallery.svelte" },
+  { title: "Web Components", file: "gallery-wc.html" },
   { title: "Vanilla Core", file: "gallery.html" },
 ];
 
@@ -26,11 +28,25 @@ export const defaults: Settings = {
 
 export function buildExamples({ columns, minColumnWidth, gap, dir, native, preserveScroll, rendering }: Settings) {
   const columnProp = columns === "auto" ? "" : `  columns={${columns}}\n`;
+  const vueColumnProp = columns === "auto" ? "" : `    :columns="${columns}"\n`;
+  const wcColumnAttr = columns === "auto" ? "" : ` columns="${columns}"`;
   const renderProps =
     rendering === "virtual"
       ? `\n  virtual\n  overscan={240}\n  estimatedItemHeight={260}`
       : rendering === "content-visibility"
         ? `\n  contentVisibility\n  estimatedItemHeight={260}`
+        : "";
+  const vueRenderProps =
+    rendering === "virtual"
+      ? `\n    virtual\n    :overscan="240"\n    :estimated-item-height="260"`
+      : rendering === "content-visibility"
+        ? `\n    content-visibility\n    :estimated-item-height="260"`
+        : "";
+  const wcRenderAttrs =
+    rendering === "virtual"
+      ? ` virtual overscan="240" estimated-item-height="260"`
+      : rendering === "content-visibility"
+        ? ` content-visibility="auto" estimated-item-height="260"`
         : "";
   const props = `${columnProp}  minColumnWidth="${minColumnWidth}px"
   gap="${gap}px"
@@ -40,8 +56,55 @@ export function buildExamples({ columns, minColumnWidth, gap, dir, native, prese
   const tracks = columns === "auto" ? "" : `\n  --masonry-columns: repeat(${columns}, minmax(0, 1fr));`;
 
   return [
+    `import { Masonry } from '@blueheartsworkshop/masonry-react';
+
+const cards = [
+  { id: 1, title: 'Dunes', height: 160 },
+  { id: 2, title: 'Tide pool', height: 240 },
+  { id: 3, title: 'Ridge', height: 190 },
+];
+
+export function Gallery() {
+  return (
+    <Masonry
+      items={cards}
+      getKey={(card) => card.id}
+${props}
+      renderItem={(card) => (
+        <article style={{ minHeight: card.height }}>{card.title}</article>
+      )}
+    />
+  );
+}`,
+    `<script setup lang="ts">
+import { Masonry } from '@blueheartsworkshop/masonry-vue';
+
+const cards = [
+  { id: 1, title: 'Dunes', height: 160 },
+  { id: 2, title: 'Tide pool', height: 240 },
+  { id: 3, title: 'Ridge', height: 190 },
+];
+</script>
+
+<template>
+  <Masonry
+    :items="cards"
+    :item-key="(card) => card.id"
+${vueColumnProp}    min-column-width="${minColumnWidth}px"
+    gap="${gap}px"
+    dir="${dir}"
+    native="${native}"
+    preserve-scroll="${preserveScroll}"${vueRenderProps}
+  >
+    <template #item="{ item }">
+      <article :style="{ minHeight: item.height + 'px' }">
+        {{ item.title }}
+      </article>
+    </template>
+  </Masonry>
+</template>`,
     `<script lang="ts">
-  import { Masonry } from '@blueheartsworkshop/svelte-masonry';
+  import { Masonry } from '@blueheartsworkshop/masonry-svelte';
 
   const cards = [
     { id: 1, title: 'Dunes', height: 160 },
@@ -61,33 +124,16 @@ ${props}
     </article>
   {/snippet}
 </Masonry>`,
-    `<script lang="ts">
-  import { Masonry, MasonryImage } from '@blueheartsworkshop/svelte-masonry';
-
-  let { photos }: {
-    photos: {
-      src: string;
-      alt: string;
-      width: number;
-      height: number;
-    }[];
-  } = $props();
+    `<script type="module">
+  import '@blueheartsworkshop/masonry-wc';
+  import '@blueheartsworkshop/masonry-wc/styles.css';
 </script>
 
-<Masonry
-  items={photos}
-  key={(photo) => photo.src}
-${props}
->
-  {#snippet item(photo)}
-    <MasonryImage
-      src={photo.src}
-      alt={photo.alt}
-      width={photo.width}
-      height={photo.height}
-    />
-  {/snippet}
-</Masonry>`,
+<bh-masonry${wcColumnAttr} min-column-width="${minColumnWidth}px" gap="${gap}px" dir="${dir}" native="${native}" preserve-scroll="${preserveScroll}"${wcRenderAttrs}>
+  <article style="min-height: 160px">Dunes</article>
+  <article style="min-height: 240px">Tide pool</article>
+  <article style="min-height: 190px">Ridge</article>
+</bh-masonry>`,
     `<style>
   #gallery {${tracks}
     --masonry-min-col-width: ${minColumnWidth}px;
@@ -95,15 +141,15 @@ ${props}
   }
 </style>
 
-<div id="gallery" class="sm-masonry" dir="${dir}">
+<div id="gallery" class="bh-masonry" dir="${dir}">
   <article style="min-height: 160px">Dunes</article>
   <article style="min-height: 240px">Tide pool</article>
   <article style="min-height: 190px">Ridge</article>
 </div>
 
 <script type="module">
-  import { createMasonry } from '@blueheartsworkshop/svelte-masonry/core';
-  import '@blueheartsworkshop/svelte-masonry/styles.css';
+  import { createMasonry } from '@blueheartsworkshop/masonry';
+  import '@blueheartsworkshop/masonry/styles.css';
 
   const engine = createMasonry(document.querySelector('#gallery'), {
     native: '${native}',
@@ -116,7 +162,8 @@ ${props}
 }
 
 export function highlight(code: string) {
-  const tokens = /\/\/[^\n]*|'[^'\n]*'|"[^"\n]*"|\b(?:import|from|const|let)\b|<\/?[a-zA-Z][\w-]*|\b\d+\b/g;
+  const tokens =
+    /\/\/[^\n]*|'[^'\n]*'|"[^"\n]*"|\b(?:import|from|const|let|export|function|return)\b|<\/?[a-zA-Z][\w-]*|\b\d+\b/g;
 
   return code.split(new RegExp(`(${tokens.source})`, "g")).map((value, index) => ({
     value,

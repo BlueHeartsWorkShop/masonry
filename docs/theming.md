@@ -2,7 +2,7 @@
 
 [한국어](./theming.ko.md) · [← README](../README.md)
 
-`@blueheartsworkshop/svelte-masonry` styles layout and image loading only. Card colors, typography, and themes belong to your app.
+`@blueheartsworkshop/masonry-svelte` styles layout and image loading only. Card colors, typography, and themes belong to your app.
 
 ## Custom properties
 
@@ -22,12 +22,12 @@ The wrapper is an inline-size query container named `masonry`, so styles can res
 
 ```svelte
 <style>
-  :global(.gallery > .sm-masonry) {
+  :global(.gallery > .bh-masonry) {
     --masonry-gap: 0.75rem;
   }
 
   @container masonry (inline-size >= 48rem) {
-    :global(.gallery > .sm-masonry) {
+    :global(.gallery > .bh-masonry) {
       --masonry-gap: 1.25rem;
     }
   }
@@ -42,7 +42,7 @@ The library ships no dark theme. The `MasonryImage` skeleton uses fixed light co
 <MasonryImage class="photo" src="/photos/coast.jpg" alt="A rocky coastline" width={1200} height={800} />
 
 <style>
-  :global(:root.dark .photo.sm-masonry-image.pending) {
+  :global(:root.dark .photo.bh-masonry-image.pending) {
     background: linear-gradient(100deg, #2b2d27 20%, #3a3c34 45%, #2b2d27 70%) 100% / 220% 100%;
   }
 </style>
@@ -60,17 +60,17 @@ A wrapper has the `pending` class until the current source loads or fails. Chang
 
 ```svelte
 <style>
-  :global(.photo.sm-masonry-image.pending) {
+  :global(.photo.bh-masonry-image.pending) {
     background: #e8e2d8;
     animation: none;
   }
 
-  :global(.photo.sm-masonry-image img) {
+  :global(.photo.bh-masonry-image img) {
     transition-duration: 320ms;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    :global(.photo.sm-masonry-image img) {
+    :global(.photo.bh-masonry-image img) {
       transition: none;
     }
   }

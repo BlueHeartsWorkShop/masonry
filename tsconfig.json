@@ -1,13 +1,11 @@
 {
+  "extends": "./tsconfig.base.json",
   "compilerOptions": {
-    "strict": true,
-    "target": "ES2022",
-    "module": "ESNext",
-    "moduleResolution": "bundler",
-    "verbatimModuleSyntax": true,
-    "isolatedModules": true,
-    "skipLibCheck": true,
+    "declaration": false,
+    "declarationMap": false,
+    "sourceMap": false,
+    "jsx": "react-jsx",
     "types": ["vitest/globals", "node"]
   },
-  "include": ["src/**/*", "demo/**/*", "tests/**/*", "vite.config.ts", "playwright.config.ts"]
+  "include": ["demo/**/*", "tests/**/*", "vite.config.ts", "playwright.config.ts"]
 }

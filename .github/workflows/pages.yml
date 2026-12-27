@@ -4,12 +4,11 @@ on:
   push:
     branches: [main]
     paths:
-      - "src/**"
+      - "packages/**"
       - "site/**"
       - "stories/**"
       - ".storybook/**"
       - "docs/**"
-      - "scripts/build.mjs"
       - "scripts/prerender-site.mjs"
       - "vite.site.config.ts"
       - "package.json"

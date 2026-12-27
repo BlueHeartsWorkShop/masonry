@@ -8,12 +8,23 @@ export default defineConfig({
   base: process.env.SITE_BASE ?? "./",
   build: { outDir: "../site-dist", emptyOutDir: true },
   resolve: {
-    alias: {
-      "@blueheartsworkshop/svelte-masonry/core": fileURLToPath(new URL("./src/lib/core/index.ts", import.meta.url)),
-      "@blueheartsworkshop/svelte-masonry/styles.css": fileURLToPath(
-        new URL("./src/lib/styles/masonry.css", import.meta.url),
-      ),
-      "@blueheartsworkshop/svelte-masonry": fileURLToPath(new URL("./src/lib/index.ts", import.meta.url)),
-    },
+    alias: [
+      {
+        find: /^@blueheartsworkshop\/masonry\/styles\.css$/,
+        replacement: fileURLToPath(new URL("./packages/core/src/styles.css", import.meta.url)),
+      },
+      {
+        find: /^@blueheartsworkshop\/masonry$/,
+        replacement: fileURLToPath(new URL("./packages/core/src/index.ts", import.meta.url)),
+      },
+      {
+        find: /^@blueheartsworkshop\/masonry-svelte\/styles\.css$/,
+        replacement: fileURLToPath(new URL("./packages/core/src/styles.css", import.meta.url)),
+      },
+      {
+        find: /^@blueheartsworkshop\/masonry-svelte$/,
+        replacement: fileURLToPath(new URL("./packages/svelte/src/lib/index.ts", import.meta.url)),
+      },
+    ],
   },
 });

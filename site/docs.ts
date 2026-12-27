@@ -19,7 +19,7 @@ export function isDocSlug(value: string): value is DocSlug {
 }
 
 const sources = import.meta.glob<string>("../docs/*.md", { query: "?raw", import: "default", eager: true });
-const repository = "https://github.com/BlueHeartsWorkShop/svelte-masonry/blob/main/";
+const repository = "https://github.com/BlueHeartsWorkShop/masonry/blob/main/";
 
 function escapeAttribute(value: string) {
   return value.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;");

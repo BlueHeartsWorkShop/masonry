@@ -1,0 +1,49 @@
+{
+  "name": "@blueheartsworkshop/masonry",
+  "version": "0.1.0",
+  "description": "Framework-agnostic masonry layout engine with native CSS Grid Lanes enhancement, scroll preservation, DOM virtualization, and lazy image loading.",
+  "keywords": [
+    "masonry",
+    "css-grid",
+    "grid-lanes",
+    "layout",
+    "virtualization",
+    "scroll-preservation",
+    "lazy-loading",
+    "typescript"
+  ],
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/BlueHeartsWorkShop/masonry.git",
+    "directory": "packages/core"
+  },
+  "homepage": "https://github.com/BlueHeartsWorkShop/masonry#readme",
+  "bugs": {
+    "url": "https://github.com/BlueHeartsWorkShop/masonry/issues"
+  },
+  "author": "BlueHeartsWorkShop (https://github.com/BlueHeartsWorkShop)",
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./styles.css": "./dist/styles.css"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && node -e \"const fs=require('node:fs');fs.copyFileSync('src/styles.css','dist/styles.css')\"",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  }
+}
