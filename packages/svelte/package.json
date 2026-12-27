@@ -5,12 +5,28 @@
   "keywords": [
     "svelte",
     "svelte-5",
+    "svelte5",
+    "svelte-masonry",
+    "sveltekit",
+    "svelte-component",
     "masonry",
+    "masonry-layout",
+    "masonry-grid",
+    "pinterest-layout",
+    "waterfall",
     "css-grid",
     "grid-lanes",
+    "responsive-grid",
     "layout",
     "virtualization",
+    "virtual-scroll",
+    "infinite-scroll",
     "scroll-preservation",
+    "lazy-loading",
+    "image-gallery",
+    "rtl",
+    "ssr",
+    "accessibility",
     "typescript"
   ],
   "type": "module",
@@ -20,7 +36,7 @@
     "url": "git+https://github.com/BlueHeartsWorkShop/masonry.git",
     "directory": "packages/svelte"
   },
-  "homepage": "https://github.com/BlueHeartsWorkShop/masonry#readme",
+  "homepage": "https://blueheartsworkshop.github.io/masonry/",
   "bugs": {
     "url": "https://github.com/BlueHeartsWorkShop/masonry/issues"
   },

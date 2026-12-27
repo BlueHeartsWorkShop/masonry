@@ -4,12 +4,27 @@
   "description": "Framework-agnostic masonry layout engine with native CSS Grid Lanes enhancement, scroll preservation, DOM virtualization, and lazy image loading.",
   "keywords": [
     "masonry",
+    "masonry-layout",
+    "masonry-grid",
+    "pinterest-layout",
+    "waterfall",
+    "waterfall-layout",
     "css-grid",
     "grid-lanes",
+    "responsive-grid",
     "layout",
     "virtualization",
+    "virtual-scroll",
+    "infinite-scroll",
     "scroll-preservation",
     "lazy-loading",
+    "image-gallery",
+    "gallery",
+    "rtl",
+    "ssr",
+    "accessibility",
+    "framework-agnostic",
+    "zero-dependency",
     "typescript"
   ],
   "type": "module",
@@ -19,7 +34,7 @@
     "url": "git+https://github.com/BlueHeartsWorkShop/masonry.git",
     "directory": "packages/core"
   },
-  "homepage": "https://github.com/BlueHeartsWorkShop/masonry#readme",
+  "homepage": "https://blueheartsworkshop.github.io/masonry/",
   "bugs": {
     "url": "https://github.com/BlueHeartsWorkShop/masonry/issues"
   },
