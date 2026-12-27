@@ -2,7 +2,7 @@
 
 [English](./comparison.md) · [← README](../README.md)
 
-높이가 다른 카드를 배치하는 방법은 여러 가지입니다. 이 문서는 `@blueheartsworkshop/masonry-svelte`를 흔히 쓰는 대안과 비교합니다.
+높이가 다른 카드를 배치하는 방법은 여러 가지입니다. 이 문서는 `@blueheartsworkshop/masonry`(React, Vue 3, Svelte 5, Web Components, vanilla JavaScript를 지원하는 멀티 프레임워크 제품군)를 흔히 쓰는 대안과 비교합니다.
 
 ## 한눈에 보기
 
@@ -40,4 +40,4 @@ Grid의 한 행은 높이를 공유하므로 짧은 카드 아래에 빈 공간�
 
 CSS Grid와 DOM 순서를 유지하면서 0 또는 음수의 `margin-block-start`로 카드를 위로 당깁니다. JS 모드에서는 재배치 중 화면에 보이는 스크롤 위치도 보존할 수 있습니다.
 
-대신 열 배정이 고정되어 카드는 항상 `i % 열 개수` 열에 놓입니다. 높은 카드가 한 열에 몰리면 열 끝이 고르지 않을 수 있습니다. 측정 비용은 [렌더링 성능](./performance.ko.md)을 참고합니다.
+대신 열 배정이 고정되어 JS 모드의 카드는 항상 `i % 열 개수` 열에 놓입니다. 높은 카드가 한 열에 몰리면 열 끝이 고르지 않을 수 있습니다. 선택 기능인 `virtual` 모드는 다릅니다. 가장 짧은 열에 카드를 절대 위치로 배치하며 `preserveScroll`을 사용하지 않습니다. 측정 비용은 [렌더링 성능](./performance.ko.md), 모드 선택은 [트러블슈팅 매뉴얼](./troubleshooting.ko.md)을 참고합니다.

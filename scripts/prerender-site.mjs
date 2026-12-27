@@ -4,7 +4,17 @@ import path from "node:path";
 const root = path.resolve(import.meta.dirname, "..");
 const output = path.join(root, "site-dist");
 const siteUrl = "https://blueheartsworkshop.github.io/masonry";
-const slugs = ["api", "behavior", "comparison", "customizing", "theming", "performance", "storybook", "releasing"];
+const slugs = [
+  "api",
+  "behavior",
+  "comparison",
+  "customizing",
+  "theming",
+  "performance",
+  "storybook",
+  "troubleshooting",
+  "releasing",
+];
 const pageDescriptions = {
   api: "Complete API reference for @blueheartsworkshop/masonry (Core, React, Vue 3, Svelte 5, and Web Components): props, methods, CSS custom properties, engine, virtualizer, and TypeScript types.",
   comparison:
@@ -15,6 +25,8 @@ const pageDescriptions = {
     "Rendering performance guide for @blueheartsworkshop/masonry: read-compute-write batching, CLS prevention, LCP priority, DOM virtualization, and packing benchmarks.",
   storybook:
     "Interactive Storybook 11 catalog for @blueheartsworkshop/masonry components, layout modes, RTL, virtualization, and image loading states.",
+  troubleshooting:
+    "Troubleshooting manual for @blueheartsworkshop/masonry: rendering mode selection, failure symptoms and fixes, accessibility contract, CSP notes, and migration from svelte-masonry.",
   releasing:
     "Release checklist and multi-package npm publishing workflow for @blueheartsworkshop/masonry across Core, React, Vue 3, Svelte 5, and Web Components.",
 };

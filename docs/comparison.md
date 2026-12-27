@@ -2,7 +2,7 @@
 
 [한국어](./comparison.ko.md) · [← README](../README.md)
 
-There are several ways to lay out cards of different heights. This page compares `@blueheartsworkshop/masonry-svelte` with the common alternatives.
+There are several ways to lay out cards of different heights. This page compares `@blueheartsworkshop/masonry` (the multi-framework suite for React, Vue 3, Svelte 5, Web Components, and vanilla JavaScript) with the common alternatives.
 
 ## At a glance
 
@@ -40,4 +40,4 @@ Grid rows share one height, which leaves space under the shorter cards in a row.
 
 It keeps CSS Grid and DOM order, and pulls each card up with a zero or negative `margin-block-start`. In JS mode it can also preserve the visible scroll position while repacking.
 
-The trade-off is fixed column assignment: a card always stays in column `i % count`. If one column receives several tall cards, the columns can end unevenly. See [rendering performance](./performance.md) for measurement costs.
+The trade-off is fixed column assignment: in JS mode, a card always stays in column `i % count`. If one column receives several tall cards, the columns can end unevenly. The opt-in `virtual` mode differs: it positions cards absolutely in the shortest column and does not use `preserveScroll`. See [rendering performance](./performance.md) for measurement costs and the [troubleshooting manual](./troubleshooting.md) for mode selection.

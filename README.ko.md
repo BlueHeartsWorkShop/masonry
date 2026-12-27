@@ -164,6 +164,7 @@ Playground는 오른쪽에서 왼쪽으로 배치하는 RTL 레이아웃도 지�
 - [테마](./docs/theming.ko.md) ([English](./docs/theming.md))
 - [성능](./docs/performance.ko.md) ([English](./docs/performance.md))
 - [Storybook](./docs/storybook.ko.md) ([English](./docs/storybook.md))
+- [트러블슈팅](./docs/troubleshooting.ko.md) ([English](./docs/troubleshooting.md))
 - [릴리스](./docs/releasing.ko.md) ([English](./docs/releasing.md))
 - [변경 이력](./CHANGELOG.ko.md) ([English](./CHANGELOG.md))
 

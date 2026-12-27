@@ -9,6 +9,7 @@ export const docs = [
   { slug: "theming", enTitle: "Theming", koTitle: "테마" },
   { slug: "performance", enTitle: "Performance", koTitle: "성능" },
   { slug: "storybook", enTitle: "Storybook", koTitle: "Storybook" },
+  { slug: "troubleshooting", enTitle: "Troubleshooting", koTitle: "트러블슈팅" },
   { slug: "releasing", enTitle: "Releasing", koTitle: "릴리스" },
 ] as const;
 

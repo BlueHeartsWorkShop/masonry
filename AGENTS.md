@@ -35,18 +35,34 @@
 
 ### 테스트, 문서, 워크플로
 
-- `tests/unit/` — Vitest 단위·SSR 테스트입니다.
+- `tests/unit/` — Vitest 단위·SSR 테스트입니다. `packages/*/src/**/*.test.{ts,tsx}`의 패키지 테스트도 `pnpm test`에 포함됩니다.
 - `tests/bdd/` — `@amiceli/vitest-cucumber` 기반 Gherkin 명세(`masonry.feature`)와 구현입니다.
 - `stryker.config.mjs`, `vitest.stryker.config.ts` — `packages/core/src/`의 뮤테이션 테스트 설정입니다. 보고서는 `reports/mutation/`에 생성합니다.
 - `.github/workflows/mutation.yml` — 코어 또는 Stryker 설정 변경 시 뮤테이션 테스트를 실행합니다.
 - `tests/e2e/demo.spec.ts` — Playwright Chromium 동작 테스트입니다.
 - `tests/e2e/a11y.spec.ts` — `@axe-core/playwright`로 데모의 LTR·RTL 모드에서 WCAG 2.1 A·AA(2.0 태그 포함) 위반을 검사합니다.
-- `docs/` — 영문·한국어 상세 문서입니다. `site/docs.ts`와 `scripts/prerender-site.mjs`가 같은 slug 목록으로 `/docs/<slug>/` 페이지를 만들므로, 문서를 추가하면 두 곳을 함께 갱신합니다.
+- `docs/` — 영문·한국어 상세 문서 9쌍입니다(아래 [문서 목록](#문서-목록)).
 - `docs/images/*.svg` — 아키텍처 다이어그램입니다.
 - `docs/images/*.png` — README에서 사용하는 Playground 스크린샷(라이트·다크·한국어·RTL)입니다.
 - `.github/workflows/ci.yml` — `main` 푸시 및 PR의 검증 절차입니다.
 - `.github/workflows/pages.yml` — Playground와 Storybook의 GitHub Pages 배포입니다. 테스트는 실행하지 않습니다.
 - `.github/workflows/release.yml` — 수동 실행하는 npm 배포 및 GitHub 릴리스입니다(기본값은 dry run).
+
+## 문서 목록
+
+| slug (`docs/<slug>.md` / `.ko.md`) | 내용                                            | 주로 대조할 소스                                             |
+| ---------------------------------- | ----------------------------------------------- | ------------------------------------------------------------ |
+| `api`                              | 공개 API 레퍼런스                               | 각 패키지의 `src/`, `types.ts`                               |
+| `behavior`                         | 배치 파이프라인, 스크롤 보존, 가상화, 관찰자    | `engine`, `scroll`, `virtual`, `detect`, `lazy-image`, `dom` |
+| `comparison`                       | 다른 masonry 방식과의 비교                      | —                                                            |
+| `customizing`                      | 열 구성과 스크롤 컨테이너 레시피                | 컴포넌트 prop                                                |
+| `theming`                          | CSS 변수, 클래스, 데이터 속성, 명시도           | `styles.css`, `dom.ts`                                       |
+| `performance`                      | 렌더링 성능                                     | `engine.ts`, `virtual.ts`, `scripts/bench.mjs`               |
+| `storybook`                        | Storybook 카탈로그                              | `stories/`, `.storybook/`                                    |
+| `troubleshooting`                  | 모드 선택, 장애 대응, 접근성, CSP, 마이그레이션 | 컴포넌트와 코어 전반                                         |
+| `releasing`                        | 릴리스 절차                                     | `scripts/check-release.mjs`, `release.yml`                   |
+
+문서를 추가하거나 이름을 바꾸면 `site/docs.ts`의 `docs`, `scripts/prerender-site.mjs`의 `slugs`(필요 시 `pageDescriptions`), `README.md`와 `README.ko.md`의 문서 링크, 이 표를 함께 갱신합니다.
 
 ## 스크립트
 
@@ -55,9 +71,9 @@
 | `pnpm dev`             | Vite 데모 실행                                                |
 | `pnpm lint`            | Biome lint·format·import 검사                                 |
 | `pnpm format`          | Biome 포맷 적용                                               |
-| `pnpm build`           | 라이브러리를 `dist/`에 빌드                                   |
-| `pnpm check`           | `svelte-check`                                                |
-| `pnpm typecheck`       | `svelte-check`와 `tsc --noEmit`                               |
+| `pnpm build`           | `packages/*`를 각 패키지의 `dist/`에 빌드                     |
+| `pnpm check`           | Svelte 패키지의 `typecheck`                                   |
+| `pnpm typecheck`       | 모든 패키지의 `typecheck` 후 루트 `tsc --noEmit`              |
 | `pnpm check:release`   | 버전, 변경 이력, 버전 배지 검사                               |
 | `pnpm check:packages`  | tarball을 `publint`, `attw`, 파일 목록으로 검사(`build` 선행) |
 | `pnpm test`            | Vitest 1회 실행                                               |
@@ -70,6 +86,7 @@
 | `pnpm build-storybook` | `storybook-static/`에 Storybook 빌드                          |
 | `pnpm build:site`      | `site-dist/`에 Playground와 `/docs/` 페이지 빌드              |
 | `pnpm bench`           | `computeMasonryOffsets` 벤치마크(`build` 선행)                |
+| `pnpm docs:media`      | `scripts/capture-doc-media.mjs`로 문서 미디어 캡처            |
 
 ## 검증 명령어 (CI 기준)
 
@@ -89,6 +106,10 @@ CI는 E2E 직전에 `pnpm exec playwright install --with-deps chromium`으로 �
 4. **`@supports` 기반 점진적 향상** — `native="auto"`에서 `display: grid-lanes`, `grid-template-rows: masonry`, JavaScript 순으로 선택합니다. `detectNativeMasonry()`와 CSS의 `@supports` 우선순위를 일치시키고 `native="off"`의 JavaScript 경로를 유지합니다.
 5. **SSR 안전성과 의존성** — 모듈을 불러올 때 브라우저 전용 전역에 접근하지 않습니다. Svelte의 브라우저 관찰 및 엔진 연결은 `$effect`에서 설정하고 해제합니다. 런타임 의존성 0개를 유지하며 Svelte는 피어 의존성으로 둡니다.
 6. **문서 동기화** — 공개 API, CSS 변수, 동작, 릴리스 변경 시 `README.md`와 `README.ko.md`, `CHANGELOG.md`와 `CHANGELOG.ko.md`, `docs/*.md`와 각 `docs/*.ko.md`를 함께 점검하고 해당하는 문서와 예제를 두 언어 모두 갱신합니다. 배치나 스크롤 동작이 바뀌면 관련 SVG도 함께 점검합니다. 화면이 바뀌면 `docs/images/*.png`도 점검하고, 버전을 바꾸면 `site/App.svelte`의 배지도 맞춥니다.
+7. **EN/KO 헤딩 대칭** — `docs/<slug>.md`와 `docs/<slug>.ko.md`는 헤딩의 개수, 순서, 레벨을 같게 유지합니다. 한쪽에 섹션을 추가하면 다른 쪽의 같은 위치에도 추가합니다.
+8. **런타임 의존성 0개** — 외부 라이브러리를 `dependencies`에 추가하지 않습니다. 프레임워크는 피어 의존성이며, 코어를 참조하는 workspace 의존성만 예외입니다.
+9. **CSS 사용자 정의 속성** — 공개 속성은 `--masonry-columns`, `--masonry-min-col-width`, `--masonry-gap`, `--masonry-row-gap`, `--masonry-col-gap`, `--masonry-intrinsic-size`입니다. 클래스 접두사는 `bh-masonry`, 데이터 속성 접두사는 `data-masonry-`입니다. 이름이나 기본값을 바꾸면 `styles.css`, 각 컴포넌트, `docs/theming.*`, `docs/api.*`를 함께 갱신합니다.
+10. **SSR 안전성** — import 시점과 서버 렌더링에서는 `window`, `document`, `CSS`, 관찰자 API에 접근하지 않거나 존재 여부를 먼저 확인합니다. WC는 `HTMLElement`와 `customElements`가 없는 환경에서도 import할 수 있어야 합니다.
 
 ## 개인 위키(`llm-wiki`) 연동 규칙 (로컬 공용)
 

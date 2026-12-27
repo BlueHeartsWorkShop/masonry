@@ -164,6 +164,7 @@ The Playground also supports right-to-left (RTL) layout. [RTL screenshot](./docs
 - [Theming](./docs/theming.md) ([한국어](./docs/theming.ko.md))
 - [Performance](./docs/performance.md) ([한국어](./docs/performance.ko.md))
 - [Storybook](./docs/storybook.md) ([한국어](./docs/storybook.ko.md))
+- [Troubleshooting](./docs/troubleshooting.md) ([한국어](./docs/troubleshooting.ko.md))
 - [Releasing](./docs/releasing.md) ([한국어](./docs/releasing.ko.md))
 - [Changelog](./CHANGELOG.md) ([한국어](./CHANGELOG.ko.md))
 
