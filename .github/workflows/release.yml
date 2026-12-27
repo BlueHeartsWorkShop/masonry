@@ -63,10 +63,15 @@ jobs:
           for pkg in packages/core packages/react packages/vue packages/svelte packages/wc; do
             name=$(node -p "require('./${pkg}/package.json').name")
             if [ "$PUBLISH" = "true" ]; then
-              if npm view "${name}@${VERSION}" version >/dev/null 2>&1; then
+              enc="${name/\//%2f}"
+              dist_tags=$(curl -fsS "https://registry.npmjs.org/-/package/${enc}/dist-tags" 2>/dev/null || true)
+              if echo "$dist_tags" | grep -q "\"${VERSION}\""; then
+                echo "Skipping ${name}@${VERSION}, already published."
+              elif [[ "$dist_tags" == \{* ]] && npm view "${name}@${VERSION}" version >/dev/null 2>&1; then
                 echo "Skipping ${name}@${VERSION}, already published."
               else
                 pnpm --dir "$pkg" publish "${flags[@]}" --provenance
+                sleep 5
               fi
             else
               pnpm --dir "$pkg" publish "${flags[@]}" --dry-run
