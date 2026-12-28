@@ -5,7 +5,7 @@
 ![Frameworks](https://img.shields.io/badge/React%20%C2%B7%20Vue%203%20%C2%B7%20Svelte%205%20%C2%B7%20WC-18181b)
 ![Zero Runtime Deps](https://img.shields.io/badge/runtime%20dependencies-0-0d9488)
 
-[한국어](./README.ko.md)
+[한국어](https://github.com/BlueHeartsWorkShop/masonry/blob/main/README.ko.md)
 
 Responsive multi-framework masonry for **React 18/19**, **Vue 3**, **Svelte 5**, **Web Components**, and **Vanilla JS** — with scroll preservation, native CSS Grid Lanes enhancement, DOM virtualization, and lazy image loading.
 
@@ -27,7 +27,7 @@ Responsive multi-framework masonry for **React 18/19**, **Vue 3**, **Svelte 5**,
 - **Pagination guard.** Pair `onReachEnd` / `@reachend` / `onreachend` / `masonry-reachend` with `loading` and `hasMore` to prevent duplicate fetches and expose `aria-busy` on the sentinel.
 - **Zero runtime dependencies.** Framework packages declare only their host framework as a peer dependency; the core and Web Components packages have zero external dependencies.
 
-![Standard CSS Grid leaves space under shorter cards. The JavaScript fallback calculates non-positive offsets to pack each column.](./docs/images/packing-flow-en.svg)
+![Standard CSS Grid leaves space under shorter cards. The JavaScript fallback calculates non-positive offsets to pack each column.](https://raw.githubusercontent.com/BlueHeartsWorkShop/masonry/main/docs/images/packing-flow-en.svg)
 
 ## Packages
 
@@ -155,22 +155,22 @@ Set `--masonry-columns` or `--masonry-min-col-width` on the grid to control its 
 
 ## Documentation
 
-The Playground also supports right-to-left (RTL) layout. [RTL screenshot](./docs/images/playground-rtl.png)
+The Playground also supports right-to-left (RTL) layout. [RTL screenshot](https://raw.githubusercontent.com/BlueHeartsWorkShop/masonry/main/docs/images/playground-rtl.png)
 
-- [API reference](./docs/api.md) ([한국어](./docs/api.ko.md))
-- [Layout and scroll behavior](./docs/behavior.md) ([한국어](./docs/behavior.ko.md))
-- [Comparison](./docs/comparison.md) ([한국어](./docs/comparison.ko.md))
-- [Customization](./docs/customizing.md) ([한국어](./docs/customizing.ko.md))
-- [Theming](./docs/theming.md) ([한국어](./docs/theming.ko.md))
-- [Performance](./docs/performance.md) ([한국어](./docs/performance.ko.md))
-- [Storybook](./docs/storybook.md) ([한국어](./docs/storybook.ko.md))
-- [Troubleshooting](./docs/troubleshooting.md) ([한국어](./docs/troubleshooting.ko.md))
-- [Releasing](./docs/releasing.md) ([한국어](./docs/releasing.ko.md))
-- [Changelog](./CHANGELOG.md) ([한국어](./CHANGELOG.ko.md))
+- [API reference](https://github.com/BlueHeartsWorkShop/masonry/blob/main/docs/api.md) ([한국어](https://github.com/BlueHeartsWorkShop/masonry/blob/main/docs/api.ko.md))
+- [Layout and scroll behavior](https://github.com/BlueHeartsWorkShop/masonry/blob/main/docs/behavior.md) ([한국어](https://github.com/BlueHeartsWorkShop/masonry/blob/main/docs/behavior.ko.md))
+- [Comparison](https://github.com/BlueHeartsWorkShop/masonry/blob/main/docs/comparison.md) ([한국어](https://github.com/BlueHeartsWorkShop/masonry/blob/main/docs/comparison.ko.md))
+- [Customization](https://github.com/BlueHeartsWorkShop/masonry/blob/main/docs/customizing.md) ([한국어](https://github.com/BlueHeartsWorkShop/masonry/blob/main/docs/customizing.ko.md))
+- [Theming](https://github.com/BlueHeartsWorkShop/masonry/blob/main/docs/theming.md) ([한국어](https://github.com/BlueHeartsWorkShop/masonry/blob/main/docs/theming.ko.md))
+- [Performance](https://github.com/BlueHeartsWorkShop/masonry/blob/main/docs/performance.md) ([한국어](https://github.com/BlueHeartsWorkShop/masonry/blob/main/docs/performance.ko.md))
+- [Storybook](https://github.com/BlueHeartsWorkShop/masonry/blob/main/docs/storybook.md) ([한국어](https://github.com/BlueHeartsWorkShop/masonry/blob/main/docs/storybook.ko.md))
+- [Troubleshooting](https://github.com/BlueHeartsWorkShop/masonry/blob/main/docs/troubleshooting.md) ([한국어](https://github.com/BlueHeartsWorkShop/masonry/blob/main/docs/troubleshooting.ko.md))
+- [Releasing](https://github.com/BlueHeartsWorkShop/masonry/blob/main/docs/releasing.md) ([한국어](https://github.com/BlueHeartsWorkShop/masonry/blob/main/docs/releasing.ko.md))
+- [Changelog](https://github.com/BlueHeartsWorkShop/masonry/blob/main/CHANGELOG.md) ([한국어](https://github.com/BlueHeartsWorkShop/masonry/blob/main/CHANGELOG.ko.md))
 
 ## Development
 
-Use Node 22 or later and `pnpm@12.29.0`. CI runs the following checks on Node 22 and 24. [CI workflow](./.github/workflows/ci.yml)
+Use Node 22 or later and `pnpm@12.29.0`. CI runs the following checks on Node 22 and 24. [CI workflow](https://github.com/BlueHeartsWorkShop/masonry/blob/main/.github/workflows/ci.yml)
 
 ```sh
 pnpm install --frozen-lockfile
@@ -186,6 +186,13 @@ pnpm exec playwright install --with-deps chromium
 pnpm test:e2e
 ```
 
+
+## Engineering Note
+
+Read the full architecture deep dive and design trade-offs on the engineering blog:
+
+- [Filling Gaps in a Masonry Grid Without Losing Your Scroll Position](https://blueheartsworkshop.github.io/notes/masonry-layout-engine.html)
+
 ## License
 
-[MIT](./LICENSE)
+[MIT](https://github.com/BlueHeartsWorkShop/masonry/blob/main/LICENSE)

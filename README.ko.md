@@ -5,7 +5,7 @@
 ![Frameworks](https://img.shields.io/badge/React%20%C2%B7%20Vue%203%20%C2%B7%20Svelte%205%20%C2%B7%20WC-18181b)
 ![Zero Runtime Deps](https://img.shields.io/badge/runtime%20dependencies-0-0d9488)
 
-[English](./README.md)
+[English](https://github.com/BlueHeartsWorkShop/masonry/blob/main/README.md)
 
 **React 18/19**, **Vue 3**, **Svelte 5**, **Web Components**, **Vanilla JS**를 모두 지원하는 반응형 멀티 프레임워크 masonry 레이아웃 라이브러리입니다. 스크롤 위치 보존, 네이티브 CSS Grid Lanes 점진적 향상, DOM 가상화, 이미지 지연 로딩을 제공합니다.
 
@@ -27,7 +27,7 @@
 - **페이지네이션 중복 호출 방지.** `onReachEnd` / `@reachend` / `onreachend` / `masonry-reachend`에 `loading`과 `hasMore`를 함께 전달해 중복 요청을 차단하고 센티넬에 `aria-busy`를 반영합니다.
 - **런타임 의존성 0개.** 각 프레임워크 패키지는 해당 프레임워크만 피어 의존성으로 요구하며, 코어와 Web Components 패키지는 외부 의존성이 없습니다.
 
-![기본 CSS Grid에서는 짧은 카드 아래에 빈 공간이 남습니다. JavaScript 폴백은 0 이하의 오프셋을 계산해 열마다 카드를 위로 당깁니다.](./docs/images/packing-flow-ko.svg)
+![기본 CSS Grid에서는 짧은 카드 아래에 빈 공간이 남습니다. JavaScript 폴백은 0 이하의 오프셋을 계산해 열마다 카드를 위로 당깁니다.](https://raw.githubusercontent.com/BlueHeartsWorkShop/masonry/main/docs/images/packing-flow-ko.svg)
 
 ## 패키지 구성
 
@@ -155,22 +155,22 @@ const engine = createMasonry(document.getElementById("gallery"), {
 
 ## 문서
 
-Playground는 오른쪽에서 왼쪽으로 배치하는 RTL 레이아웃도 지원합니다. [RTL 스크린샷](./docs/images/playground-rtl.png)
+Playground는 오른쪽에서 왼쪽으로 배치하는 RTL 레이아웃도 지원합니다. [RTL 스크린샷](https://raw.githubusercontent.com/BlueHeartsWorkShop/masonry/main/docs/images/playground-rtl.png)
 
-- [API 레퍼런스](./docs/api.ko.md) ([English](./docs/api.md))
-- [레이아웃 및 스크롤 동작](./docs/behavior.ko.md) ([English](./docs/behavior.md))
-- [비교](./docs/comparison.ko.md) ([English](./docs/comparison.md))
-- [커스터마이징](./docs/customizing.ko.md) ([English](./docs/customizing.md))
-- [테마](./docs/theming.ko.md) ([English](./docs/theming.md))
-- [성능](./docs/performance.ko.md) ([English](./docs/performance.md))
-- [Storybook](./docs/storybook.ko.md) ([English](./docs/storybook.md))
-- [트러블슈팅](./docs/troubleshooting.ko.md) ([English](./docs/troubleshooting.md))
-- [릴리스](./docs/releasing.ko.md) ([English](./docs/releasing.md))
-- [변경 이력](./CHANGELOG.ko.md) ([English](./CHANGELOG.md))
+- [API 레퍼런스](https://github.com/BlueHeartsWorkShop/masonry/blob/main/docs/api.ko.md) ([English](https://github.com/BlueHeartsWorkShop/masonry/blob/main/docs/api.md))
+- [레이아웃 및 스크롤 동작](https://github.com/BlueHeartsWorkShop/masonry/blob/main/docs/behavior.ko.md) ([English](https://github.com/BlueHeartsWorkShop/masonry/blob/main/docs/behavior.md))
+- [비교](https://github.com/BlueHeartsWorkShop/masonry/blob/main/docs/comparison.ko.md) ([English](https://github.com/BlueHeartsWorkShop/masonry/blob/main/docs/comparison.md))
+- [커스터마이징](https://github.com/BlueHeartsWorkShop/masonry/blob/main/docs/customizing.ko.md) ([English](https://github.com/BlueHeartsWorkShop/masonry/blob/main/docs/customizing.md))
+- [테마](https://github.com/BlueHeartsWorkShop/masonry/blob/main/docs/theming.ko.md) ([English](https://github.com/BlueHeartsWorkShop/masonry/blob/main/docs/theming.md))
+- [성능](https://github.com/BlueHeartsWorkShop/masonry/blob/main/docs/performance.ko.md) ([English](https://github.com/BlueHeartsWorkShop/masonry/blob/main/docs/performance.md))
+- [Storybook](https://github.com/BlueHeartsWorkShop/masonry/blob/main/docs/storybook.ko.md) ([English](https://github.com/BlueHeartsWorkShop/masonry/blob/main/docs/storybook.md))
+- [트러블슈팅](https://github.com/BlueHeartsWorkShop/masonry/blob/main/docs/troubleshooting.ko.md) ([English](https://github.com/BlueHeartsWorkShop/masonry/blob/main/docs/troubleshooting.md))
+- [릴리스](https://github.com/BlueHeartsWorkShop/masonry/blob/main/docs/releasing.ko.md) ([English](https://github.com/BlueHeartsWorkShop/masonry/blob/main/docs/releasing.md))
+- [변경 이력](https://github.com/BlueHeartsWorkShop/masonry/blob/main/CHANGELOG.ko.md) ([English](https://github.com/BlueHeartsWorkShop/masonry/blob/main/CHANGELOG.md))
 
 ## 개발
 
-Node 22 이상과 `pnpm@12.29.0`을 사용합니다. CI는 Node 22와 24에서 아래 명령을 실행합니다. [CI 워크플로](./.github/workflows/ci.yml)
+Node 22 이상과 `pnpm@12.29.0`을 사용합니다. CI는 Node 22와 24에서 아래 명령을 실행합니다. [CI 워크플로](https://github.com/BlueHeartsWorkShop/masonry/blob/main/.github/workflows/ci.yml)
 
 ```sh
 pnpm install --frozen-lockfile
@@ -186,6 +186,13 @@ pnpm exec playwright install --with-deps chromium
 pnpm test:e2e
 ```
 
+
+## 엔지니어링 노트
+
+설계 배경과 핵심 아키텍처 트레이드오프는 기술 블로그에서 자세히 다룹니다:
+
+- [핀터레스트 격자에서 빈틈을 메워도 보던 사진은 제자리에](https://blueheartsworkshop.github.io/notes/masonry-layout-engine.html)
+
 ## 라이선스
 
-[MIT](./LICENSE)
+[MIT](https://github.com/BlueHeartsWorkShop/masonry/blob/main/LICENSE)
