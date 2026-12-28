@@ -1,6 +1,6 @@
 {
   "name": "@blueheartsworkshop/masonry-vue",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Responsive masonry for Vue 3 with scroll preservation, native CSS enhancement, DOM virtualization, and lazy image loading.",
   "keywords": [
     "vue",

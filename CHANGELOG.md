@@ -1,10 +1,18 @@
 # Changelog
 
-[한국어](./CHANGELOG.ko.md)
+[한국어](https://github.com/BlueHeartsWorkShop/masonry/blob/main/CHANGELOG.ko.md)
 
 All notable changes to `@blueheartsworkshop/masonry` and its framework adapters (`-react`, `-vue`, `-svelte`, `-wc`) are recorded here. The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
+
+## [0.1.1] - 2026-12-28
+
+### Changed
+
+- Added Korean READMEs for all 5 sub-packages (`@blueheartsworkshop/masonry`, `-react`, `-vue`, `-svelte`, `-wc`) and fixed nested LICENSE badge links.
+- Added `CONTRIBUTING.md` and `SECURITY.md`, converted README/CHANGELOG links and HTML `<img>` `src` attributes to absolute GitHub URLs, and added engineering note links.
+- Fixed Biome formatting across documentation and updated the Playground version badge to `v0.1.1`.
 
 ## [0.1.0] - 2026-12-27
 
@@ -28,5 +36,6 @@ All notable changes to `@blueheartsworkshop/masonry` and its framework adapters 
 - Vitest unit and SSR tests with v8 coverage reports.
 - Playwright end-to-end tests in Chromium, including automated WCAG 2.1 A and AA checks with `@axe-core/playwright` for the demo in LTR and RTL.
 
-[Unreleased]: https://github.com/BlueHeartsWorkShop/masonry/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/BlueHeartsWorkShop/masonry/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/BlueHeartsWorkShop/masonry/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/BlueHeartsWorkShop/masonry/releases/tag/v0.1.0

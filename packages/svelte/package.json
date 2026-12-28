@@ -1,6 +1,6 @@
 {
   "name": "@blueheartsworkshop/masonry-svelte",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Responsive masonry for Svelte 5 with scroll preservation, native CSS enhancement, DOM virtualization, and lazy image loading.",
   "keywords": [
     "svelte",
