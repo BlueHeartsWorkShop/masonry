@@ -10,9 +10,9 @@
 **React 18/19**, **Vue 3**, **Svelte 5**, **Web Components**, **Vanilla JS**를 모두 지원하는 반응형 멀티 프레임워크 masonry 레이아웃 라이브러리입니다. 스크롤 위치 보존, 네이티브 CSS Grid Lanes 점진적 향상, DOM 가상화, 이미지 지연 로딩을 제공합니다.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./docs/images/playground-ko-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="./docs/images/playground-ko-light.png">
-  <img src="./docs/images/playground-ko-light.png" alt="레이아웃 설정과 카드 그리드를 보여 주는 한국어 Playground">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/BlueHeartsWorkShop/masonry/main/docs/images/playground-ko-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/BlueHeartsWorkShop/masonry/main/docs/images/playground-ko-light.png">
+  <img src="https://raw.githubusercontent.com/BlueHeartsWorkShop/masonry/main/docs/images/playground-ko-light.png" alt="레이아웃 설정과 카드 그리드를 보여 주는 한국어 Playground">
 </picture>
 
 [인터랙티브 Playground](https://blueheartsworkshop.github.io/masonry/) · [Storybook 11](https://blueheartsworkshop.github.io/masonry/storybook/)
@@ -185,7 +185,6 @@ pnpm build-storybook
 pnpm exec playwright install --with-deps chromium
 pnpm test:e2e
 ```
-
 
 ## 엔지니어링 노트
 

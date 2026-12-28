@@ -10,9 +10,9 @@
 Responsive multi-framework masonry for **React 18/19**, **Vue 3**, **Svelte 5**, **Web Components**, and **Vanilla JS** — with scroll preservation, native CSS Grid Lanes enhancement, DOM virtualization, and lazy image loading.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./docs/images/playground-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="./docs/images/playground-light.png">
-  <img src="./docs/images/playground-light.png" alt="Interactive masonry playground with layout controls and a card grid">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/BlueHeartsWorkShop/masonry/main/docs/images/playground-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/BlueHeartsWorkShop/masonry/main/docs/images/playground-light.png">
+  <img src="https://raw.githubusercontent.com/BlueHeartsWorkShop/masonry/main/docs/images/playground-light.png" alt="Interactive masonry playground with layout controls and a card grid">
 </picture>
 
 [Interactive Playground](https://blueheartsworkshop.github.io/masonry/) · [Storybook 11](https://blueheartsworkshop.github.io/masonry/storybook/)
@@ -185,7 +185,6 @@ pnpm build-storybook
 pnpm exec playwright install --with-deps chromium
 pnpm test:e2e
 ```
-
 
 ## Engineering Note
 
