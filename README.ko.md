@@ -1,7 +1,7 @@
 # @blueheartsworkshop/masonry
 
 [![CI](https://github.com/BlueHeartsWorkShop/masonry/actions/workflows/ci.yml/badge.svg)](https://github.com/BlueHeartsWorkShop/masonry/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](./LICENSE)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](https://github.com/BlueHeartsWorkShop/masonry/blob/main/LICENSE)
 ![Frameworks](https://img.shields.io/badge/React%20%C2%B7%20Vue%203%20%C2%B7%20Svelte%205%20%C2%B7%20WC-18181b)
 ![Zero Runtime Deps](https://img.shields.io/badge/runtime%20dependencies-0-0d9488)
 
