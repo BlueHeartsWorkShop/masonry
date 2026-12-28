@@ -31,14 +31,16 @@ export function computeVirtualLayout(
   heights: readonly number[],
   options: VirtualMasonryOptions,
 ): { items: VirtualItemLayout[]; columns: VirtualItemLayout[][]; totalHeight: number } {
-  if (options.itemCount <= 0) {
+  const itemCount = Number.isFinite(options.itemCount) ? Math.floor(options.itemCount) : 0;
+  if (itemCount <= 0) {
     return { items: [], columns: [], totalHeight: 0 };
   }
 
-  const colCount = Math.max(1, Math.floor(options.columnCount));
-  const colWidth = Math.max(0, options.columnWidth);
-  const rowGap = Math.max(0, options.rowGap);
-  const colGap = Math.max(0, options.columnGap);
+  const colCount =
+    Number.isFinite(options.columnCount) && options.columnCount >= 1 ? Math.floor(options.columnCount) : 1;
+  const colWidth = Number.isFinite(options.columnWidth) && options.columnWidth > 0 ? options.columnWidth : 0;
+  const rowGap = Number.isFinite(options.rowGap) && options.rowGap > 0 ? options.rowGap : 0;
+  const colGap = Number.isFinite(options.columnGap) && options.columnGap > 0 ? options.columnGap : 0;
   const fallbackHeight =
     Number.isFinite(options.estimatedItemHeight) && options.estimatedItemHeight > 0
       ? options.estimatedItemHeight
@@ -46,9 +48,9 @@ export function computeVirtualLayout(
 
   const colHeights = new Array<number>(colCount).fill(0);
   const columns: VirtualItemLayout[][] = Array.from({ length: colCount }, () => []);
-  const items: VirtualItemLayout[] = new Array(options.itemCount);
+  const items: VirtualItemLayout[] = new Array(itemCount);
 
-  for (let index = 0; index < options.itemCount; index++) {
+  for (let index = 0; index < itemCount; index++) {
     let col = 0;
     for (let c = 1; c < colCount; c++) {
       if (colHeights[c] < colHeights[col]) col = c;
@@ -92,9 +94,12 @@ export function sliceVirtualWindow(
   viewportHeight: number,
   overscan = DEFAULT_OVERSCAN,
 ): VirtualWindow {
+  const safeTotalHeight = Number.isFinite(totalHeight) && totalHeight > 0 ? totalHeight : 0;
+  const safeViewportTop = Number.isFinite(viewportTop) ? viewportTop : 0;
+  const safeViewportHeight = Number.isFinite(viewportHeight) && viewportHeight > 0 ? viewportHeight : 0;
   const pad = Number.isFinite(overscan) && overscan > 0 ? overscan : 0;
-  const minY = viewportTop - pad;
-  const maxY = viewportTop + Math.max(0, viewportHeight) + pad;
+  const minY = safeViewportTop - pad;
+  const maxY = safeViewportTop + safeViewportHeight + pad;
   const visible: VirtualItemLayout[] = [];
 
   for (const colItems of columns) {
@@ -109,7 +114,7 @@ export function sliceVirtualWindow(
   visible.sort((a, b) => a.index - b.index);
   return {
     items: visible,
-    totalHeight,
+    totalHeight: safeTotalHeight,
     startIndex: visible.length > 0 ? visible[0].index : 0,
     endIndex: visible.length > 0 ? visible[visible.length - 1].index : -1,
   };

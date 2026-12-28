@@ -192,7 +192,7 @@ $effect(() => {
 $effect(() => {
   if (isVirtual) return;
   // Style changes can affect packing even when the grid's border box stays constant.
-  void [columnTracks, minColumnWidth, gap, rowGap, columnGap, dir];
+  void [columnTracks, minColumnWidth, gap, rowGap, columnGap, dir, resolvedIntrinsicSize];
   engine?.scheduleLayout();
 });
 

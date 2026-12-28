@@ -6,6 +6,18 @@ All notable changes to `@blueheartsworkshop/masonry` and its framework adapters 
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-12-28
+
+### Fixed
+
+- Normalized non-finite, negative, and fractional inputs in `computeVirtualLayout` and `sliceVirtualWindow` to prevent `RangeError` crashes, `NaN` propagation, and unbounded DOM rendering.
+- Replaced the regex track counter in `MasonryEngine` with a parenthesis- and bracket-depth scanner to handle arbitrarily nested `repeat(...)`/`minmax(...)`/`min(...)` templates.
+- Guarded `MasonryEngine` constructor initialization so observers are disconnected when an invalid `itemSelector` throws during the initial refresh.
+- Rejected negative CSS lengths in `parseCssLength` (returning fallback while preserving `0px`) and clamped `rowGap` to non-negative values in `MasonryEngine`.
+- Added shared `resolveAspectRatio` helper requiring finite positive `width` and `height` across React, Svelte, Vue, and Web Component `MasonryImage` adapters.
+- Updated `.github/workflows/mutation.yml` `paths` filter to `packages/core/src/**`, `stryker*.mjs`, and `vitest.stryker.config.ts`.
+- Added `updated` hook to Vue's `measureItem` directive, included `resolvedIntrinsicSize` in Svelte's non-virtual relayout scheduling, and added shared `isSameVirtualViewportMetrics` to skip duplicate virtual viewport updates across React, Vue, and Web Components.
+
 ## [0.1.1] - 2026-12-28
 
 ### Changed
@@ -36,6 +48,7 @@ All notable changes to `@blueheartsworkshop/masonry` and its framework adapters 
 - Vitest unit and SSR tests with v8 coverage reports.
 - Playwright end-to-end tests in Chromium, including automated WCAG 2.1 A and AA checks with `@axe-core/playwright` for the demo in LTR and RTL.
 
-[Unreleased]: https://github.com/BlueHeartsWorkShop/masonry/compare/v0.1.1...HEAD
+[Unreleased]: https://github.com/BlueHeartsWorkShop/masonry/compare/v0.1.2...HEAD
+[0.1.2]: https://github.com/BlueHeartsWorkShop/masonry/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/BlueHeartsWorkShop/masonry/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/BlueHeartsWorkShop/masonry/releases/tag/v0.1.0

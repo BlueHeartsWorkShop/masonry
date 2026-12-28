@@ -1,4 +1,4 @@
-import { observeLazyImage } from "@blueheartsworkshop/masonry";
+import { observeLazyImage, resolveAspectRatio } from "@blueheartsworkshop/masonry";
 
 const sourceAttributes = ["src", "srcset", "sizes"];
 const imageAttributes = ["alt", "width", "height", "fetchpriority"];
@@ -68,8 +68,7 @@ export class BhMasonryImageElement extends HTMLElementBase {
     }
     const width = Number(this.getAttribute("width"));
     const height = Number(this.getAttribute("height"));
-    wrapper.style.aspectRatio =
-      this.getAttribute("aspect-ratio") ?? (width > 0 && height > 0 ? `${width} / ${height}` : "");
+    wrapper.style.aspectRatio = resolveAspectRatio(this.getAttribute("aspect-ratio") ?? undefined, width, height) ?? "";
 
     const eager = this.hasAttribute("eager") && this.getAttribute("eager") !== "false";
     image.loading = eager ? "eager" : "lazy";

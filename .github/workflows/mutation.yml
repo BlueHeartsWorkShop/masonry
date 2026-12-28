@@ -4,13 +4,15 @@ on:
   push:
     branches: [main]
     paths:
-      - "src/lib/core/**"
+      - "packages/core/src/**"
       - "stryker*.mjs"
+      - "vitest.stryker.config.ts"
   pull_request:
     branches: [main]
     paths:
-      - "src/lib/core/**"
+      - "packages/core/src/**"
       - "stryker*.mjs"
+      - "vitest.stryker.config.ts"
 
 permissions:
   contents: read

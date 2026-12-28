@@ -6,6 +6,18 @@
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-12-28
+
+### 수정
+
+- `computeVirtualLayout`과 `sliceVirtualWindow`에서 비유한(`NaN`/`Infinity`)·음수·소수 입력을 정규화해 `RangeError` 크래시, `NaN` 전파 및 전체 DOM 폭증을 방지했습니다.
+- `MasonryEngine`의 트랙 카운터를 정규식에서 괄호·대괄호 깊이 추적 스캐너(`splitTracks`)로 교체해 다중 중첩 `repeat(...)`/`minmax(...)`/`min(...)` 식을 정확히 파싱합니다.
+- `MasonryEngine` 생성자에서 잘못된 `itemSelector`로 초기 `refresh()`가 예외를 던질 때 `destroy()`로 옵저버를 정리하도록 보호했습니다.
+- `parseCssLength`에서 음수 입력 시 폴백을 반환(`0px`는 `0` 유지)하고 `MasonryEngine`의 `rowGap`을 `0` 이상으로 클램핑했습니다.
+- 공통 헬퍼 `resolveAspectRatio`를 도입해 React/Svelte/Vue/Web Component `MasonryImage` 어댑터 모두 유한 양수 `width`/`height`에서만 `aspect-ratio`를 생성합니다.
+- `.github/workflows/mutation.yml`의 `paths` 필터를 `packages/core/src/**`, `stryker*.mjs`, `vitest.stryker.config.ts`로 갱신했습니다.
+- Vue `measureItem` 디렉티브 `updated` 훅 추가, Svelte 비가상화 재스케줄 의존성에 `resolvedIntrinsicSize` 추가, 공통 `isSameVirtualViewportMetrics` 헬퍼로 React/Vue/Web Component 가상 뷰포트 중복 갱신을 방지했습니다.
+
 ## [0.1.1] - 2026-12-28
 
 ### 변경
@@ -36,6 +48,7 @@
 - v8 커버리지 보고서를 포함한 Vitest 단위·SSR 테스트.
 - Playwright Chromium E2E 테스트와 `@axe-core/playwright`를 사용한 데모 LTR·RTL 모드의 WCAG 2.1 A 및 AA 자동 검사.
 
-[Unreleased]: https://github.com/BlueHeartsWorkShop/masonry/compare/v0.1.1...HEAD
+[Unreleased]: https://github.com/BlueHeartsWorkShop/masonry/compare/v0.1.2...HEAD
+[0.1.2]: https://github.com/BlueHeartsWorkShop/masonry/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/BlueHeartsWorkShop/masonry/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/BlueHeartsWorkShop/masonry/releases/tag/v0.1.0

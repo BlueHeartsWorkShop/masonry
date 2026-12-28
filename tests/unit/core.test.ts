@@ -712,4 +712,24 @@ describe("MasonryEngine", () => {
     expect(engine).toBeInstanceOf(MasonryEngine);
     expect(onLayout).not.toHaveBeenCalled();
   });
+
+  it("parses deeply nested grid track functions and clamps negative rowGap", () => {
+    const t = setupEngine([100, 50, 10, 40], {
+      columns: "repeat(3, minmax(min(100%, 200px), 1fr))",
+      rowGap: "-20px",
+    });
+    const engine = t.create();
+    engine.layout();
+    expect(engine.getMetrics().columnCount).toBe(3);
+    // With rowGap clamped to 0, item 3 (col 0) pulls up to colBottom[0] = 100 from rowTop = 100 -> offset 0.
+    expect(t.margins()[3]).toBe("");
+  });
+
+  it("cleans up observers when constructor refresh throws on an invalid itemSelector", () => {
+    const t = setupEngine([100, 50]);
+    expect(() => t.create({ itemSelector: ":invalid-selector[" })).toThrow();
+    expect(t.resize.disconnect).toHaveBeenCalledOnce();
+    expect(t.mutation.disconnect).toHaveBeenCalledOnce();
+    expect(t.container.dataset.masonryMode).toBeUndefined();
+  });
 });

@@ -1,5 +1,5 @@
 <script lang="ts">
-import { observeLazyImage } from "@blueheartsworkshop/masonry";
+import { observeLazyImage, resolveAspectRatio } from "@blueheartsworkshop/masonry";
 import { untrack } from "svelte";
 import "@blueheartsworkshop/masonry/styles.css";
 
@@ -41,7 +41,7 @@ let nearViewport = $state(false);
 const source = $derived({ src, srcset, sizes });
 let settled = $state.raw<{ source: typeof source; loaded: boolean }>();
 const ready = $derived(eager || nearViewport);
-const ratio = $derived(aspectRatio ?? (width && height ? `${width} / ${height}` : undefined));
+const ratio = $derived(resolveAspectRatio(aspectRatio, width, height));
 
 $effect(() => {
   if (!wrapper || ready) return;

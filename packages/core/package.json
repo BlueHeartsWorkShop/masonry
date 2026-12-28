@@ -1,6 +1,6 @@
 {
   "name": "@blueheartsworkshop/masonry",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Framework-agnostic masonry layout engine with native CSS Grid Lanes enhancement, scroll preservation, DOM virtualization, and lazy image loading.",
   "keywords": [
     "masonry",

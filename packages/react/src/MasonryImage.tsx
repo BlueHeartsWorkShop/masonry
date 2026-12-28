@@ -1,4 +1,4 @@
-import { observeLazyImage } from "@blueheartsworkshop/masonry";
+import { observeLazyImage, resolveAspectRatio } from "@blueheartsworkshop/masonry";
 import * as React from "react";
 import "@blueheartsworkshop/masonry/styles.css";
 
@@ -41,7 +41,7 @@ export function MasonryImage({
   const [settled, setSettled] = React.useState<typeof lastResult.current>(null);
   const ready = eager || nearViewport;
   const result = settled?.source === source ? settled : null;
-  const ratio = aspectRatio ?? (width && height ? `${width} / ${height}` : undefined);
+  const ratio = resolveAspectRatio(aspectRatio, width, height);
 
   React.useEffect(() => {
     if (wrapper.current && !ready) {

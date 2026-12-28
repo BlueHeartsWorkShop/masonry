@@ -27,9 +27,53 @@ export function computeMasonryOffsets(heights: number[], colCount: number, rowGa
   return offsets;
 }
 
+function splitTracks(template: string): string[] {
+  const tokens: string[] = [];
+  let current = "";
+  let parenDepth = 0;
+  let bracketDepth = 0;
+
+  for (let i = 0; i < template.length; i++) {
+    const ch = template[i];
+    if (ch === "[" && parenDepth === 0) {
+      if (current.trim()) tokens.push(current.trim());
+      current = ch;
+      bracketDepth++;
+      continue;
+    }
+    if (bracketDepth > 0) {
+      current += ch;
+      if (ch === "]") {
+        bracketDepth--;
+        if (bracketDepth === 0) {
+          tokens.push(current.trim());
+          current = "";
+        }
+      }
+      continue;
+    }
+    if (ch === "(") {
+      parenDepth++;
+      current += ch;
+    } else if (ch === ")") {
+      parenDepth = Math.max(0, parenDepth - 1);
+      current += ch;
+    } else if (/\s/.test(ch) && parenDepth === 0) {
+      if (current.trim()) {
+        tokens.push(current.trim());
+        current = "";
+      }
+    } else {
+      current += ch;
+    }
+  }
+  if (current.trim()) tokens.push(current.trim());
+  return tokens;
+}
+
 function countTracks(template: string): number {
   // Resolved grid tracks are normally pixel lengths. Native layouts can retain track functions.
-  const tracks = template.match(/[^\s[(]+(?:\((?:[^()]|\([^()]*\))*\))?|\[[^\]]*\]/g) ?? [];
+  const tracks = splitTracks(template);
   let count = 0;
   for (const track of tracks) {
     if (track.startsWith("[") || track === "none") continue;
@@ -73,7 +117,12 @@ export class MasonryEngine {
         ? null
         : new MutationObserver(() => this.refresh());
     this.mutationObserver?.observe(container, { childList: true });
-    this.refresh();
+    try {
+      this.refresh();
+    } catch (error) {
+      this.destroy();
+      throw error;
+    }
   }
 
   layout(): void {
@@ -84,7 +133,7 @@ export class MasonryEngine {
 
     const style = this.view.getComputedStyle(this.container);
     const columnCount = Math.max(1, countTracks(style.gridTemplateColumns));
-    const rowGap = Number.parseFloat(style.rowGap) || 0;
+    const rowGap = Math.max(0, Number.parseFloat(style.rowGap) || 0);
     const margins = items.map((item) => item.style.marginBlockStart);
     const rects = this.native ? [] : items.map((item) => item.getBoundingClientRect());
     const snapshot = this.native ? undefined : this.scroll?.capture(items, rects);

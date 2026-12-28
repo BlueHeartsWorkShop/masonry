@@ -1,6 +1,6 @@
 {
   "name": "@blueheartsworkshop/masonry-react",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Responsive masonry for React 18/19 with scroll preservation, native CSS enhancement, DOM virtualization, and lazy image loading.",
   "keywords": [
     "react",

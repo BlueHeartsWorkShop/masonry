@@ -30,9 +30,40 @@ export function parseCssLength(value: string | undefined, rootFontSize: number, 
   if (!value) return fallback;
   const trimmed = value.trim();
   const numeric = Number.parseFloat(trimmed);
-  if (!Number.isFinite(numeric)) return fallback;
+  if (!Number.isFinite(numeric) || numeric < 0) return fallback;
   if (trimmed.endsWith("rem")) return numeric * rootFontSize;
   return numeric;
+}
+
+export function resolveAspectRatio(
+  aspectRatio: string | undefined,
+  width: number | undefined,
+  height: number | undefined,
+): string | undefined {
+  if (aspectRatio) return aspectRatio;
+  if (
+    typeof width === "number" &&
+    Number.isFinite(width) &&
+    width > 0 &&
+    typeof height === "number" &&
+    Number.isFinite(height) &&
+    height > 0
+  ) {
+    return `${width} / ${height}`;
+  }
+  return undefined;
+}
+
+export function isSameVirtualViewportMetrics(a: VirtualViewportMetrics, b: VirtualViewportMetrics): boolean {
+  return (
+    a.containerWidth === b.containerWidth &&
+    a.rowGap === b.rowGap &&
+    a.columnGap === b.columnGap &&
+    a.minColWidth === b.minColWidth &&
+    a.isRtl === b.isRtl &&
+    a.viewportTop === b.viewportTop &&
+    a.viewportHeight === b.viewportHeight
+  );
 }
 
 export function resolveColumnTracks(columns: number | undefined): string | undefined {

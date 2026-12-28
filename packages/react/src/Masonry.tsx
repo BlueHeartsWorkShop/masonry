@@ -1,5 +1,6 @@
 import {
   createMasonry,
+  isSameVirtualViewportMetrics,
   type MasonryEngine,
   type MasonryLayoutMetrics,
   type NativeMasonryMode,
@@ -192,7 +193,11 @@ function MasonryInner<T>(
   }, [columnTracks, minColumnWidth, gap, rowGap, columnGap, dir, resolvedIntrinsicSize]);
 
   React.useEffect(() => {
-    if (grid.current && isVirtual) return observeVirtualViewport(grid.current, viewportOptions, setViewport);
+    if (grid.current && isVirtual) {
+      return observeVirtualViewport(grid.current, viewportOptions, (metrics) => {
+        setViewport((previous) => (isSameVirtualViewportMetrics(previous, metrics) ? previous : metrics));
+      });
+    }
   }, [isVirtual, viewportOptions]);
 
   React.useEffect(() => {

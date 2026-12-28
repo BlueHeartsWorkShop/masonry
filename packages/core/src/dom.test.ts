@@ -1,10 +1,12 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
+  isSameVirtualViewportMetrics,
   observeSentinel,
   observeVirtualItemHeight,
   observeVirtualViewport,
   parseCssLength,
   readVirtualViewportMetrics,
+  resolveAspectRatio,
   resolveColumnTracks,
   resolveIntrinsicSize,
 } from "./dom.js";
@@ -16,11 +18,38 @@ afterEach(() => {
 });
 
 describe("dom helpers", () => {
-  it("parses px, rem, and invalid CSS lengths", () => {
+  it("parses px, rem, zero, negative, and invalid CSS lengths", () => {
     expect(parseCssLength(undefined, 16, 12)).toBe(12);
     expect(parseCssLength("invalid", 16, 12)).toBe(12);
+    expect(parseCssLength("0px", 16, 12)).toBe(0);
+    expect(parseCssLength("-16px", 16, 12)).toBe(12);
+    expect(parseCssLength("-1rem", 16, 12)).toBe(12);
     expect(parseCssLength("24px", 16, 12)).toBe(24);
     expect(parseCssLength("1.5rem", 16, 12)).toBe(24);
+  });
+
+  it("resolves aspect ratios only from finite positive dimensions or explicit values", () => {
+    expect(resolveAspectRatio("4 / 3", 100, 200)).toBe("4 / 3");
+    expect(resolveAspectRatio(undefined, 100, 200)).toBe("100 / 200");
+    expect(resolveAspectRatio(undefined, 0, 200)).toBeUndefined();
+    expect(resolveAspectRatio(undefined, -100, 200)).toBeUndefined();
+    expect(resolveAspectRatio(undefined, Number.POSITIVE_INFINITY, 200)).toBeUndefined();
+    expect(resolveAspectRatio(undefined, 100, Number.NaN)).toBeUndefined();
+  });
+
+  it("compares virtual viewport metrics field by field", () => {
+    const base = {
+      containerWidth: 640,
+      rowGap: 16,
+      columnGap: 16,
+      minColWidth: 256,
+      isRtl: false,
+      viewportTop: 0,
+      viewportHeight: 800,
+    };
+    expect(isSameVirtualViewportMetrics(base, { ...base })).toBe(true);
+    expect(isSameVirtualViewportMetrics(base, { ...base, viewportTop: 10 })).toBe(false);
+    expect(isSameVirtualViewportMetrics(base, { ...base, isRtl: true })).toBe(false);
   });
 
   it("resolves column tracks and intrinsic sizes", () => {

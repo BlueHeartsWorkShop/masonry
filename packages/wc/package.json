@@ -1,6 +1,6 @@
 {
   "name": "@blueheartsworkshop/masonry-wc",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Responsive masonry Web Components (<bh-masonry>, <bh-masonry-image>) with scroll preservation, native CSS enhancement, DOM virtualization, and lazy image loading.",
   "keywords": [
     "web-components",

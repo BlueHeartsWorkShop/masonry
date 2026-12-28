@@ -1,4 +1,4 @@
-import { observeLazyImage } from "@blueheartsworkshop/masonry";
+import { observeLazyImage, resolveAspectRatio } from "@blueheartsworkshop/masonry";
 import { computed, defineComponent, h, type PropType, shallowRef, watch, watchPostEffect } from "vue";
 import "@blueheartsworkshop/masonry/styles.css";
 
@@ -58,7 +58,7 @@ export const MasonryImage = defineComponent({
       const request = source.value;
       const current = settled.value?.source === request ? settled.value : undefined;
       const { alt, width, height, eager, fetchpriority, aspectRatio } = props;
-      const ratio = aspectRatio ?? (width && height ? `${width} / ${height}` : undefined);
+      const ratio = resolveAspectRatio(aspectRatio, width, height);
       return h(
         "div",
         { ref: wrapper, class: ["bh-masonry-image", { pending: !current }], style: { aspectRatio: ratio } },

@@ -6,6 +6,7 @@ import type {
 } from "@blueheartsworkshop/masonry";
 import {
   createMasonry,
+  isSameVirtualViewportMetrics,
   observeSentinel,
   observeVirtualItemHeight,
   observeVirtualViewport,
@@ -263,6 +264,7 @@ export class BhMasonryElement<T = unknown> extends HTMLElementBase {
       if (virtual) {
         if (!this.stopViewport) {
           this.stopViewport = observeVirtualViewport(grid, options, (metrics) => {
+            if (this.viewport && isSameVirtualViewportMetrics(this.viewport, metrics)) return;
             if (this.viewport) this.scheduleUpdate();
             this.viewport = metrics;
           });

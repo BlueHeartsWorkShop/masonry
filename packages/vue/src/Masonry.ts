@@ -1,5 +1,6 @@
 import {
   createMasonry,
+  isSameVirtualViewportMetrics,
   type MasonryEngine,
   type MasonryLayoutMetrics,
   type NativeMasonryMode,
@@ -125,18 +126,29 @@ export const Masonry = defineComponent({
       return { ...window, columnCount: geometry.columnCount };
     });
 
-    const measurements = new WeakMap<HTMLElement, () => void>();
+    const measurements = new WeakMap<HTMLElement, { key: ItemKey; stop: () => void }>();
     const measureItem: ObjectDirective<HTMLElement, ItemKey> = {
       mounted(node, { value }) {
-        measurements.set(
-          node,
-          observeVirtualItemHeight(node, value, controller, () => {
+        measurements.set(node, {
+          key: value,
+          stop: observeVirtualItemHeight(node, value, controller, () => {
             measureVersion.value += 1;
           }),
-        );
+        });
+      },
+      updated(node, { value }) {
+        const entry = measurements.get(node);
+        if (entry && Object.is(entry.key, value)) return;
+        entry?.stop();
+        measurements.set(node, {
+          key: value,
+          stop: observeVirtualItemHeight(node, value, controller, () => {
+            measureVersion.value += 1;
+          }),
+        });
       },
       beforeUnmount(node) {
-        measurements.get(node)?.();
+        measurements.get(node)?.stop();
         measurements.delete(node);
       },
     };
@@ -149,7 +161,9 @@ export const Masonry = defineComponent({
         void props.columns;
         onCleanup(
           observeVirtualViewport(element, viewportOptions.value, (metrics) => {
-            viewport.value = metrics;
+            if (!isSameVirtualViewportMetrics(viewport.value, metrics)) {
+              viewport.value = metrics;
+            }
           }),
         );
       } else {

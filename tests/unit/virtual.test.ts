@@ -115,6 +115,56 @@ describe("computeVirtualLayout", () => {
     ]);
     expect(totalHeight).toBe(840);
   });
+
+  it("normalizes NaN, Infinity, and fractional inputs without throwing or propagating NaN", () => {
+    expect(
+      computeVirtualLayout([100], {
+        itemCount: Number.NaN,
+        columnCount: 2,
+        columnWidth: 200,
+        rowGap: 10,
+        columnGap: 10,
+        estimatedItemHeight: 100,
+      }),
+    ).toEqual({ items: [], columns: [], totalHeight: 0 });
+
+    expect(
+      computeVirtualLayout([100], {
+        itemCount: Number.POSITIVE_INFINITY,
+        columnCount: 2,
+        columnWidth: 200,
+        rowGap: 10,
+        columnGap: 10,
+        estimatedItemHeight: 100,
+      }),
+    ).toEqual({ items: [], columns: [], totalHeight: 0 });
+
+    const { items, columns, totalHeight } = computeVirtualLayout([100, 120], {
+      itemCount: 2.9,
+      columnCount: Number.NaN,
+      columnWidth: Number.POSITIVE_INFINITY,
+      rowGap: Number.NaN,
+      columnGap: Number.NEGATIVE_INFINITY,
+      estimatedItemHeight: Number.NaN,
+    });
+    expect(items).toHaveLength(2);
+    expect(columns).toHaveLength(1);
+    expect(items[0]).toEqual({ index: 0, column: 0, top: 0, left: 0, width: 0, height: 100 });
+    expect(items[1]).toEqual({ index: 1, column: 0, top: 100, left: 0, width: 0, height: 120 });
+    expect(totalHeight).toBe(220);
+
+    const infCols = computeVirtualLayout([50], {
+      itemCount: 1,
+      columnCount: Number.POSITIVE_INFINITY,
+      columnWidth: Number.NaN,
+      rowGap: Number.POSITIVE_INFINITY,
+      columnGap: Number.NaN,
+      estimatedItemHeight: 50,
+    });
+    expect(infCols.columns).toHaveLength(1);
+    expect(infCols.items[0]).toEqual({ index: 0, column: 0, top: 0, left: 0, width: 0, height: 50 });
+    expect(infCols.totalHeight).toBe(50);
+  });
 });
 
 describe("sliceVirtualWindow", () => {
@@ -162,6 +212,26 @@ describe("sliceVirtualWindow", () => {
 
     const empty = sliceVirtualWindow(columns, totalHeight, 2000, -100, -50);
     expect(empty).toEqual({ items: [], totalHeight, startIndex: 0, endIndex: -1 });
+  });
+
+  it("normalizes non-finite viewportTop, viewportHeight, and totalHeight", () => {
+    const heights = Array.from({ length: 10 }, () => 100);
+    const { columns, totalHeight } = computeVirtualLayout(heights, {
+      itemCount: 10,
+      columnCount: 1,
+      columnWidth: 200,
+      rowGap: 0,
+      columnGap: 0,
+      estimatedItemHeight: 100,
+    });
+
+    const win = sliceVirtualWindow(columns, Number.NaN, Number.NaN, Number.NaN, 0);
+    expect(win.totalHeight).toBe(0);
+    expect(win.items.map((item) => item.index)).toEqual([0]);
+
+    const finite = sliceVirtualWindow(columns, totalHeight, Number.NEGATIVE_INFINITY, Number.POSITIVE_INFINITY, 0);
+    expect(finite.totalHeight).toBe(totalHeight);
+    expect(finite.items.map((item) => item.index)).toEqual([0]);
   });
 });
 

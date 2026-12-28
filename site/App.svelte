@@ -252,7 +252,7 @@ async function copyCode() {
       <span class="brand-mark">{@render mark()}</span>
       masonry
     </a>
-    <span class="version">v0.1.1</span>
+    <span class="version">v0.1.2</span>
 
     <nav class="header-nav" aria-label={t.headerNav}>
       <a href={base} aria-current={route.view === 'playground' ? 'page' : undefined}>{t.playground}</a>
